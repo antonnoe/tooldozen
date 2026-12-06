@@ -20,7 +20,8 @@ async function stand(d) {
 const plek = (soort, iso) => `<span data-stand="${soort}">${iso ? datumNL(iso) : "zie de tool"}</span>`;
 
 const dozen = readdirSync("dozen").filter((f) => f.endsWith(".json")).sort()
-  .map((f) => JSON.parse(readFileSync(`dozen/${f}`, "utf8")));
+  .map((f) => JSON.parse(readFileSync(`dozen/${f}`, "utf8")))
+  .sort((x, y) => (y.status === "premium") - (x.status === "premium"));
 
 for (const d of dozen) {
   for (const veld of ["slug", "naam", "kop", "belofte", "aanspreek", "status", "url", "bouwjaar", "model", "badges", "stappen", "inhoud", "bron", "bewaren", "typeplaatje", "regels"]) {
