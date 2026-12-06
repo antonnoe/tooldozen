@@ -22,7 +22,7 @@ De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met z
 - sitemap.xml, robots.txt, llms.txt (voor zoeken met AI).
 
 ## Vaste indeling van de zes kanten
-Voor: naam, kop, belofte, badges, Gratis-zegel, stappen. Achter: wat zit er in de doos. Links: waar de gegevens vandaan komen (Peil als de tool Peil gebruikt, anders de officiële bronnen). Rechts: hoe de gebruiker zijn werk bewaart. Boven: "Dit cadeau wordt u/je aangeboden door de abonnees van Infofrankrijk.com" en Word abonnee. Onder: typeplaatje met bouwjaar en model.
+Voor: naam, kop, belofte, badges, Gratis-zegel, stappen. Achter: wat zit er in de doos. Links: waar de gegevens vandaan komen (Peil als de tool Peil gebruikt, anders de officiële bronnen). Rechts: hoe de gebruiker zijn werk bewaart, plus op elke doos het blok "Als abonnee bewaar je je uitkomst ook in Mijn Dossier Frankrijk, op DossierFrankrijk.nl" met Word abonnee (besluit Anton 06-12-2026; build zet dit er zelf op). Op elke doos het 360°-icoon (build zet dit er zelf op). Boven: "Dit cadeau wordt u/je aangeboden door de abonnees van Infofrankrijk.com" en Word abonnee. Onder: typeplaatje met bouwjaar en model.
 
 ## Regels
 - Datums en de Peil-stand staan nooit met de hand in een doos: ze komen live uit de repo van de tool, anders verouderen ze bij elke update.

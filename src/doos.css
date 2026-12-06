@@ -52,6 +52,11 @@
 .doos-knoppen button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--bordeaux);background:#fff;color:var(--bordeaux);font:600 14px Mulish,system-ui,sans-serif;cursor:pointer}
 .doos-knoppen button[aria-pressed="true"]{background:var(--bordeaux);color:#fff}
 .doos-knoppen button:focus-visible,.knop-abonnee:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
-.draai-hint{position:absolute;right:calc(24px * var(--s));bottom:calc(8px * var(--s));display:flex;align-items:center;gap:6px;font:600 13px Mulish,system-ui,sans-serif;color:var(--grijs);pointer-events:none;transition:opacity .4s}
+.draai-hint{position:absolute;right:calc(20px * var(--s));top:calc(10px * var(--s));display:flex;align-items:center;gap:6px;font:600 13px Mulish,system-ui,sans-serif;color:var(--bordeaux);pointer-events:none;transition:opacity .4s}
+.draai-hint.vast{right:auto;left:0;top:0}
+.draai-hint.vast .icoon-360{width:34px;height:34px}
+.df{margin-top:auto;padding:8px 10px;background:var(--tint);border-radius:6px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.df p{font-size:12px !important;line-height:1.4 !important}
+.df-knop{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:16px;background:var(--bordeaux);color:#fff;font:700 12px Poppins,system-ui,sans-serif;text-decoration:none}
 .draai-hint.weg{opacity:0}
 @media (prefers-reduced-motion:reduce){.doos-blok{transition:none}}

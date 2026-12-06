@@ -1,6 +1,6 @@
 {
-  "slug": "woonplan",
-  "naam": "Mijn woonplan Frankrijk",
+  "slug": "woonkompas",
+  "naam": "Woonkompas",
   "kop": "Verken waar u wilt leven. Ontdek welke woning daarbij past.",
   "belofte": "Van leefwensen naar een concrete woonplek, in zeven stappen tot aan de klussen.",
   "aanspreek": "u",
@@ -61,14 +61,13 @@
     "label": "Bewaren",
     "titel": "Uw plan, uw bestand",
     "teksten": [
-      "Bewaar op dit apparaat, download uw dossier en importeer het later weer. Het bestand blijft ook buiten de tool bruikbaar.",
-      "Niets wordt vanzelf bewaard: u klikt zelf op Bewaar."
+      "Bewaar op dit apparaat of download uw plan als bestand. U kiest zelf wanneer."
     ]
   },
   "typeplaatje": [
     [
       "Product",
-      "Franse Zoekhulp"
+      "Woonkompas"
     ],
     [
       "Versie",
