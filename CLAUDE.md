@@ -10,6 +10,7 @@ De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met z
 - src/doos.css, src/doos.js: de doos zelf (draaien, kantelen, schalen). De inhoud staat als gewone HTML in de pagina; het script voegt alleen beweging toe.
 - src/site.css: toolpagina's en cadeaukast.
 - build.mjs: bouwt dist/ (node build.mjs). Controleert de verplichte velden.
+- scripts/check.py: controleert na een build of er tekst buiten een kant valt. Verplicht na elke wijziging aan een doos; zakt de controle, dan tekst inkorten (niet kleiner zetten).
 - scripts/og.py: maakt de deelplaatjes og/<slug>.png (1200x630) na een build. Plaatjes worden meegecommit.
 - api/stand.js: actuele datum van de laatste wijziging en de Peil-stand, rechtstreeks uit de repo van de tool (veld repo, en peil voor het bestand met PEIL_STAND). doos.js ververst die datums in de pagina; de build vult ze alvast in. Geen sleutel nodig.
 - vercel.json: build en frame-ancestors voor /embed/.

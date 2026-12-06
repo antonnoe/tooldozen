@@ -34,7 +34,8 @@
 .stappen li span{display:inline-flex;flex:0 0 20px;width:20px;height:20px;border-radius:10px;border:1px solid var(--goud-licht);align-items:center;justify-content:center;font-size:11px;color:var(--goud-licht)}
 .kant h2{font:700 22px Poppins,system-ui,sans-serif;color:var(--bordeaux)}
 .kant-links h2,.kant-rechts h2{font-size:18px;line-height:1.2}
-.inhoud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.inhoud{column-count:2;column-gap:22px}
+.inhoud>div{break-inside:avoid;margin-bottom:10px}
 .inhoud h3{margin:0 0 4px;font:700 13px Poppins,system-ui,sans-serif}
 .inhoud ul,.kant-links ul{padding-left:17px;font:400 12.5px/1.45 Mulish,system-ui,sans-serif;color:#333}
 :where(.kant p){font:400 12.5px/1.45 Mulish,system-ui,sans-serif;color:#333}
