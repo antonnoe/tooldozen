@@ -11,14 +11,46 @@
   "categorie": "Archief",
   "bouwjaar": 2026,
   "model": 2027,
-  "badges": ["Voorportaal", "Geijkt op Peil", "Data in de EU", "Zonder wachtwoord"],
+  "badges": [
+    "Voorportaal",
+    "Geijkt op Peil",
+    "Data in de EU",
+    "Zonder wachtwoord"
+  ],
   "stappenTitel": "Zes thema's",
-  "stappen": ["Wonen & Vastgoed", "Geld & Belasting", "Ondernemen", "Verzekeren", "Gezondheid & Zorg", "Bureaucratie & Papieren"],
+  "stappen": [
+    "Wonen & Vastgoed",
+    "Geld & Belasting",
+    "Ondernemen",
+    "Verzekeren",
+    "Gezondheid & Zorg",
+    "Bureaucratie & Papieren"
+  ],
   "stappenVanaf": 1,
   "inhoud": [
-    { "kop": "Alles op één plek", "items": ["Artikelen, links, notities en taken met deadline", "Uit Café Claude, Financieel Kompas en Nedergids, of zelf toegevoegd", "Nieuw binnen? Eerst het Voorportaal, jij kiest het thema"] },
-    { "kop": "Het dossier let op", "items": ["Deadlines oranje binnen 14 dagen, rood als ze verlopen", "Bolletjes tonen hoe oud een item is", "Melding als een waarde in Peil verandert"] },
-    { "kop": "Assistent op verzoek", "items": ["Helpt ordenen, beslist niets zelf", "Geen juridisch, fiscaal of medisch advies"] }
+    {
+      "kop": "Alles op één plek",
+      "items": [
+        "Artikelen, links, notities en taken met deadline",
+        "Uit Café Claude, Financieel Kompas en Nedergids, of zelf toegevoegd",
+        "Nieuw binnen? Eerst het Voorportaal, jij kiest het thema"
+      ]
+    },
+    {
+      "kop": "Het dossier let op",
+      "items": [
+        "Deadlines oranje binnen 14 dagen, rood als ze verlopen",
+        "Bolletjes tonen hoe oud een item is",
+        "Melding als een waarde in Peil verandert"
+      ]
+    },
+    {
+      "kop": "Assistent op verzoek",
+      "items": [
+        "Helpt ordenen, beslist niets zelf",
+        "Geen juridisch, fiscaal of medisch advies"
+      ]
+    }
   ],
   "bron": {
     "label": "Peil",
@@ -28,16 +60,37 @@
   "bewaren": {
     "label": "Veilig",
     "titel": "Veilig bewaard",
-    "teksten": ["Database in Ierland, binnen de EU, onder de AVG.", "Inloggen met een eenmalige link per e-mail.", "Niet verkocht, geen advertenties, niemand kijkt in je dossier."]
+    "teksten": [
+      "Database in Ierland, binnen de EU, onder de AVG.",
+      "Geen abonnee meer? Je dossier blijft gewoon toegankelijk in de basisvorm: lezen en zoeken, zonder nieuwe items, assistent of updates van parameters."
+    ]
   },
   "typeplaatje": [
-    ["Product", "DossierFrankrijk"],
-    ["Bouwjaar", "2026, model 2027"],
-    ["Uitgever", "Communities Abroad"],
-    ["Adres", "dossierfrankrijk.nl"]
+    [
+      "Product",
+      "DossierFrankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "dossierfrankrijk.nl"
+    ]
   ],
   "regels": [
-    ["Na opzegging", "je dossier blijft leesbaar en doorzoekbaar."],
-    ["Geen advies", "de assistent helpt ordenen, niet beslissen."]
+    [
+      "Inloggen",
+      "met een eenmalige link per e-mail, zonder wachtwoord."
+    ],
+    [
+      "Geen advies",
+      "de assistent helpt ordenen, niet beslissen."
+    ]
   ]
 }
