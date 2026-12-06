@@ -1,0 +1,99 @@
+{
+  "slug": "correspondentie-assistent",
+  "concept": true,
+  "naam": "Correspondentie-assistent",
+  "kop": "Je Franse brief op basis van officiële bronnen",
+  "belofte": "Beantwoord een paar vragen en krijg een Franse brief. Niveau 1 en 2 zijn gratis, niveau 3 is voor abonnees.",
+  "aanspreek": "je",
+  "status": "premium",
+  "prijs": "€ 49 per jaar inclusief btw",
+  "url": "https://infofrankrijk.com/correspondentie-assistent/",
+  "categorie": "Dagelijks leven",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Geijkt op Peil",
+    "Alles klikbaar",
+    "Niveau 1 en 2 gratis",
+    "Niveau 3: abonnee"
+  ],
+  "stappenTitel": "Zo werkt het",
+  "stappen": [
+    "Kies de ontvanger",
+    "Kies het onderwerp",
+    "Beantwoord de vragen",
+    "Kies het niveau",
+    "Lees je brief",
+    "Verstuur hem zelf"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat je krijgt",
+      "items": [
+        "Een Franse brief met link naar het bronmodel",
+        "Niveau 1: vriendelijk verzoek, niveau 2: herinnering",
+        "Niveau 3: mise en demeure, voor abonnees"
+      ]
+    },
+    {
+      "kop": "Eerlijk gecontroleerd",
+      "items": [
+        "Zes controles op de brief, ook of hij volledig Frans is",
+        "Zonder geverifieerd model zie je een waarschuwing"
+      ]
+    },
+    {
+      "kop": "Je blijft aan het stuur",
+      "items": [
+        "Online route eerst, brief als dat echt nodig is"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "De financiële parameters en berekeningsgrondslagen en termijnen die de tool gebruikt, staan in Peil.",
+    "items": [
+      "Modelbrieven van Service-Public.fr",
+      "Wetteksten van Légifrance",
+      "Consumentenvoorlichting van INC"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Je brieven",
+    "teksten": [
+      "Je gegevens en brieven blijven in je eigen browser.",
+      "Download een pdf of bewaar de brief in Mijn Dossier Frankrijk."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Correspondentie-assistent"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/correspondentie-assistent"
+    ]
+  ],
+  "regels": [
+    [
+      "Zelf versturen",
+      "de tool schrijft de brief, jij verstuurt hem."
+    ],
+    [
+      "Doorverwijzing",
+      "bij hoog risico, zoals discriminatie, verwijst de tool naar een specialist."
+    ]
+  ]
+}

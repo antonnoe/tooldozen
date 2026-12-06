@@ -1,0 +1,100 @@
+{
+  "slug": "cafeclaude",
+  "concept": true,
+  "naam": "Café Claude",
+  "kop": "Franse regels in helder Nederlands, met de score erbij",
+  "belofte": "Klik op je situatie en krijg een antwoord, gecontroleerd op officiële Franse bronnen. Het eerste antwoord is gratis.",
+  "aanspreek": "je",
+  "status": "premium",
+  "prijs": "€ 49 per jaar inclusief btw",
+  "url": "https://cafeclaude.fr/",
+  "categorie": "Dagelijks leven",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Geijkt op Peil",
+    "Officiële bronnen",
+    "Twee scores",
+    "Doorvragen: abonnee"
+  ],
+  "stappenTitel": "Zo werkt het",
+  "stappen": [
+    "Kies een domein",
+    "Kies je onderwerp",
+    "Klik je situatie",
+    "Lees je antwoord",
+    "Check score en bronnen",
+    "Vraag door (abonnee)"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat je krijgt",
+      "items": [
+        "Antwoord op basis van officiële Franse bronnen",
+        "Geld en belasting, wonen, verzekeren, ondernemen en meer",
+        "Je klikt, je typt niet"
+      ]
+    },
+    {
+      "kop": "Twee scores",
+      "items": [
+        "Vorm: acht automatische controles",
+        "Inhoud: een auditor toetst feiten, termijnen en bronnen"
+      ]
+    },
+    {
+      "kop": "Eerlijk over de grenzen",
+      "items": [
+        "Eerste antwoord gratis, doorvragen is voor abonnees",
+        "Keurt de auditor af, dan zie je geen antwoord"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "Staat er een waarde uit Peil in je antwoord, dan zie je dat met een Peil-stempel. Verandert die waarde, dan vervalt het bewaarde antwoord.",
+    "items": [
+      "Officiële bronnen wegen het zwaarst (.gouv.fr)",
+      "Bronnen en scores openbaar op cafeclaude.fr/kwaliteit",
+      "Frans recht, tenzij je vraag NL en FR raakt"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Je antwoord",
+    "teksten": [
+      "Abonnees bewaren een antwoord met één klik in Mijn Dossier Frankrijk.",
+      "Een pdf downloaden kan altijd."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Café Claude"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "cafeclaude.fr"
+    ]
+  ],
+  "regels": [
+    [
+      "Geen advies",
+      "Café Claude gebruikt AI, bij complexe zaken hoort een professional."
+    ],
+    [
+      "Bij twijfel",
+      "een afgekeurd antwoord wordt niet getoond."
+    ]
+  ]
+}
