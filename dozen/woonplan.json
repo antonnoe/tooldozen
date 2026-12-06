@@ -1,0 +1,44 @@
+{
+  "slug": "woonplan",
+  "naam": "Mijn woonplan Frankrijk",
+  "kop": "Verken waar u wilt leven. Ontdek welke woning daarbij past.",
+  "belofte": "Van leefwensen naar een concrete woonplek, in zeven stappen tot aan de klussen.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://franse-zoekhulp.vercel.app/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": ["7 stappen", "Officiële gegevens", "Dossier downloaden", "Zonder AI"],
+  "stappenTitel": "Woonroute",
+  "stappen": ["Waar wil ik wonen?", "Hoe wil ik wonen?", "Slimme Zoekhulp", "Woningen vergelijken", "Bezichtiging", "Aankoopproces", "Klussen en aanpassen"],
+  "stappenVanaf": 1,
+  "inhoud": [
+    { "kop": "Waar wilt u wonen", "items": ["Leefwensen: woonomgeving, reistijd, ziekenhuis, glasvezel, hitte, winter", "Regioverkenning op voorzieningen in bijna 35.000 gemeenten", "Kandidaatplaatsen bewaren, met straal en onderbouwing", "Harde eisen blijven harde eisen, geen ranglijst of totaalscore"] },
+    { "kop": "En dan het huis", "items": ["Zoekhulp met kant-en-klare zoekroutes naar huizensites", "Tot 50 woningen vergelijken, met de oorspronkelijke advertentietekst", "Bezichtiging, aankoopproces en klussen", "Links naar de dossiers van Infofrankrijk en de internetcheck"] }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Gebouwd op officiële gegevens",
+    "items": ["Hoe stedelijk of landelijk elke gemeente is (INSEE)", "Welke voorzieningen er zijn, zoals winkels en artsen (INSEE, 2025)", "Reistijden en omgeving (IGN, de Franse kaartendienst)", "Alle Franse gemeenten en postcodes (API Géo)"],
+    "tekst": "Bij elk gegeven staan de bron en de datum. Wat niet bekend is, vult de tool niet zelf in.",
+    "stand": "Laatst nagelopen: 5 november 2026"
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw plan, uw bestand",
+    "teksten": ["Bewaar op dit apparaat, download uw dossier en importeer het later weer. Het bestand blijft ook buiten de tool bruikbaar.", "Niets wordt vanzelf bewaard: u klikt zelf op Bewaar."]
+  },
+  "typeplaatje": [
+    ["Product", "Franse Zoekhulp"],
+    ["Versie", "1.0, zonder AI"],
+    ["Bouwjaar", "2026, model 2027"],
+    ["Laatst nagelopen", "5 november 2026"],
+    ["Uitgever", "Communities Abroad"],
+    ["Adres", "franse-zoekhulp.vercel.app"]
+  ],
+  "regels": [
+    ["Privacy", "uw gegevens blijven op uw eigen apparaat."],
+    ["Geen advies", "controleer wat u vindt altijd op de huizensite, bij de officiële bron en bij een deskundige."]
+  ]
+}

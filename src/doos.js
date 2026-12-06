@@ -1,0 +1,70 @@
+/* Tooldozen: draaien, kantelen en schalen. De inhoud staat al als gewone HTML in de pagina (goed voor zoekmachines); dit script voegt alleen beweging toe. */
+(function () {
+  "use strict";
+  var KANTEN = { voor: [0, 0], achter: [0, 180], links: [0, 90], rechts: [0, -90], boven: [-90, 0], onder: [90, 0], schuin: [-16, -32] };
+  var ingebed = false;
+  try { ingebed = window.self !== window.top; } catch (e) { ingebed = true; }
+
+  function schaal(doos) {
+    var ouder = doos.parentElement;
+    var breed = ouder ? ouder.clientWidth : 760;
+    var s = Math.min(1, breed / 760);
+    doos.style.setProperty("--s", String(s));
+  }
+
+  function hoogteMelden() {
+    if (!ingebed) return;
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    try { parent.postMessage({ bron: "tooldozen", type: "hoogte", hoogte: h }, "*"); } catch (e) {}
+  }
+
+  function maakDraaibaar(doos) {
+    var blok = doos.querySelector(".doos-blok");
+    var podium = doos.querySelector(".doos-podium");
+    var hint = doos.querySelector(".draai-hint");
+    var knoppen = doos.parentElement.querySelectorAll(".doos-knoppen button");
+    var ax = -16, ay = -32, sleep = null;
+
+    function zet() { blok.style.transform = "rotateX(" + ax + "deg) rotateY(" + ay + "deg)"; }
+    function hintWeg() { if (hint) hint.classList.add("weg"); }
+    function markeer(id) {
+      knoppen.forEach(function (k) { k.setAttribute("aria-pressed", k.dataset.kant === id ? "true" : "false"); });
+    }
+
+    knoppen.forEach(function (k) {
+      k.addEventListener("click", function () {
+        var doel = KANTEN[k.dataset.kant];
+        var verschil = ((doel[1] - ay) % 360 + 540) % 360 - 180;
+        ax = doel[0]; ay = ay + verschil; zet(); markeer(k.dataset.kant); hintWeg();
+      });
+    });
+
+    podium.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a")) return;
+      sleep = { x: e.clientX, y: e.clientY, ax: ax, ay: ay };
+      blok.classList.add("sleept");
+      try { podium.setPointerCapture(e.pointerId); } catch (err) {}
+      hintWeg();
+    });
+    podium.addEventListener("pointermove", function (e) {
+      if (!sleep) return;
+      ax = Math.max(-90, Math.min(90, sleep.ax - (e.clientY - sleep.y) * 0.4));
+      ay = sleep.ay + (e.clientX - sleep.x) * 0.4;
+      zet(); markeer("");
+    });
+    function los() { if (!sleep) return; sleep = null; blok.classList.remove("sleept"); }
+    podium.addEventListener("pointerup", los);
+    podium.addEventListener("pointercancel", los);
+  }
+
+  function start() {
+    var dozen = document.querySelectorAll(".doos");
+    dozen.forEach(function (d) {
+      schaal(d);
+      if (d.dataset.modus !== "kast") maakDraaibaar(d);
+    });
+    window.addEventListener("resize", function () { dozen.forEach(schaal); hoogteMelden(); });
+    hoogteMelden();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+Repo: tooldozen
+
+## Wat dit is
+De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met zes kanten, plus de cadeaukast met alle dozen naast elkaar. Statisch, zonder framework en zonder afhankelijkheden. Uitgever: Communities Abroad.
+
+## Opbouw
+- dozen/<slug>.json: de inhoud van één doos. Eén bestand per tool, de enige plek waar die tekst staat.
+- src/doos.css, src/doos.js: de doos zelf (draaien, kantelen, schalen). De inhoud staat als gewone HTML in de pagina; het script voegt alleen beweging toe.
+- src/site.css: toolpagina's en cadeaukast.
+- build.mjs: bouwt dist/ (node build.mjs). Controleert de verplichte velden.
+- scripts/og.py: maakt de deelplaatjes og/<slug>.png (1200x630) na een build. Plaatjes worden meegecommit.
+- vercel.json: build en frame-ancestors voor /embed/.
+
+## Wat er gebouwd wordt
+- /<slug>/: toolpagina met doos, knoppen per kant, knop naar de tool, metadata, JSON-LD (WebApplication), deelplaatje. Voor Google en voor delen op het forum, Facebook en LinkedIn.
+- /embed/<slug>/: alleen de doos, voor een iframe boven de tool op Infofrankrijk en in Infopoche. Meldt zijn hoogte met postMessage {bron:"tooldozen",type:"hoogte",hoogte}. Niet geïndexeerd.
+- /: de cadeaukast, 2 dozen per plank op mobiel, 4 vanaf 900 px.
+- sitemap.xml, robots.txt, llms.txt (voor zoeken met AI).
+
+## Vaste indeling van de zes kanten
+Voor: naam, kop, belofte, badges, Gratis-zegel, stappen. Achter: wat zit er in de doos. Links: waar de gegevens vandaan komen (Peil als de tool Peil gebruikt, anders de officiële bronnen). Rechts: hoe de gebruiker zijn werk bewaart. Boven: "Dit cadeau wordt u/je aangeboden door de abonnees van Infofrankrijk.com" en Word abonnee. Onder: typeplaatje met bouwjaar en model.
+
+## Regels
+- Alleen wat de tool echt kan. Elke tekst in een doos is nagelopen tegen de repo van de tool (CLAUDE.md, README, code) en de live pagina. Een koppeling (zoals Bewaar in DossierFrankrijk) komt pas op de doos als ze werkt; geen "binnenkort".
+- Aanspreekvorm per doos gelijk aan de tool (veld aanspreek: u of je).
+- Bedragen, percentages en datums uit Peil alleen zoals de tool ze uit Peil haalt; geen losse getallen.
+- Huisstijl: Poppins en Mulish, bordeaux #800000, goud #d4af37. Kopjes met kleine letters, komma's in plaats van lange streepjes.
+- Premiumdozen (tools alleen voor abonnees) hebben nog geen ontwerp; niet bouwen zonder goedgekeurde mock-up.

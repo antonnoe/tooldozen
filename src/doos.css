@@ -1,0 +1,56 @@
+/* Tooldozen van Infofrankrijk: één doos, zes kanten. Kleuren en lettertypen volgen de huisstijl van Infofrankrijk. */
+:root{--bordeaux:#800000;--bordeaux-donker:#5a0000;--goud:#d4af37;--goud-licht:#f1d98a;--tint:#f6ece8;--tekst:#232323;--grijs:#555555;--lijn:#e6e6e6}
+.doos{--s:1;position:relative;width:calc(760px * var(--s));height:calc(500px * var(--s));margin:0 auto}
+.doos-podium{position:absolute;left:50%;top:50%;width:760px;height:500px;margin:-250px 0 0 -380px;transform:scale(var(--s));display:flex;align-items:center;justify-content:center;perspective:1700px;touch-action:pan-y;user-select:none;cursor:grab}
+.doos-podium:active{cursor:grabbing}
+.doos-blok{position:relative;width:600px;height:320px;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-32deg);transition:transform 700ms cubic-bezier(.2,.7,.2,1)}
+.doos-blok.sleept{transition:none}
+.kant{position:absolute;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff;border:1px solid #d9c9c2;font-family:Mulish,system-ui,sans-serif;color:var(--tekst);text-align:left}
+.kant h2,.kant h3,.kant p,.kant ul{margin:0}
+.kant-voor{left:0;top:0;width:600px;height:320px;transform:translateZ(120px);display:flex}
+.kant-achter{left:0;top:0;width:600px;height:320px;transform:rotateY(180deg) translateZ(120px);padding:20px 26px;display:flex;flex-direction:column;gap:10px;border-top:10px solid var(--bordeaux)}
+.kant-rechts{left:180px;top:0;width:240px;height:320px;transform:rotateY(90deg) translateZ(300px)}
+.kant-links{left:180px;top:0;width:240px;height:320px;transform:rotateY(-90deg) translateZ(300px)}
+.kant-rechts,.kant-links{padding:20px 18px;display:flex;flex-direction:column;gap:9px;border-top:10px solid var(--bordeaux)}
+.kant-boven{text-align:center !important;left:0;top:40px;width:600px;height:240px;transform:rotateX(90deg) translateZ(160px);background:var(--bordeaux);border-color:var(--bordeaux-donker);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;text-align:center}
+.kant-onder{left:0;top:40px;width:600px;height:240px;transform:rotateX(-90deg) translateZ(160px);padding:18px 26px;display:flex;flex-direction:column;gap:10px;background:#fafafa}
+.voor-tekst{flex:1 1 auto;display:flex;flex-direction:column;gap:9px;padding:22px 22px 20px 26px;border-top:10px solid var(--bordeaux)}
+.voor-rij{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.merk{font:700 12px Mulish,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b4a40}
+.bouwjaar{padding:3px 8px;border:1px solid var(--bordeaux);border-radius:4px;font:700 11px Mulish,system-ui,sans-serif;color:var(--bordeaux)}
+.naam{font:700 40px/1.05 Poppins,system-ui,sans-serif;color:var(--bordeaux)}
+.naam.lang{font-size:28px}
+.kop{font:600 15px/1.3 Poppins,system-ui,sans-serif}
+.belofte{font:400 13.5px/1.45 Mulish,system-ui,sans-serif;color:#444}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:0;list-style:none}
+.badges li{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:14px;background:var(--tint);color:var(--bordeaux);font:700 12.5px Mulish,system-ui,sans-serif;white-space:nowrap}
+.voor-strook{flex:0 0 200px;background:var(--bordeaux);position:relative;display:flex;flex-direction:column;padding:22px 16px;gap:5px;box-sizing:border-box}
+.zegel{position:absolute;top:-14px;right:-14px;width:104px;height:104px;border-radius:52px;background:var(--goud);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 2px 6px rgba(0,0,0,.25);color:var(--bordeaux);text-align:center}
+.zegel b{font:700 20px/1 Poppins,system-ui,sans-serif}
+.zegel span{margin-top:3px;font:700 10px/1.1 Mulish,system-ui,sans-serif}
+.kant .strook-kop{margin:46px 0 4px !important;font:700 12px Mulish,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--goud-licht)}
+.stappen{list-style:none;padding:0;display:flex;flex-direction:column;gap:3px}
+.stappen li{display:flex;align-items:center;gap:8px;font:600 12.5px Mulish,system-ui,sans-serif;color:#fff}
+.stappen li span{display:inline-flex;flex:0 0 20px;width:20px;height:20px;border-radius:10px;border:1px solid var(--goud-licht);align-items:center;justify-content:center;font-size:11px;color:var(--goud-licht)}
+.kant h2{font:700 22px Poppins,system-ui,sans-serif;color:var(--bordeaux)}
+.kant-links h2,.kant-rechts h2{font-size:18px;line-height:1.2}
+.inhoud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.inhoud h3{margin:0 0 4px;font:700 13px Poppins,system-ui,sans-serif}
+.inhoud ul,.kant-links ul{padding-left:17px;font:400 12.5px/1.45 Mulish,system-ui,sans-serif;color:#333}
+:where(.kant p){font:400 12.5px/1.45 Mulish,system-ui,sans-serif;color:#333}
+.stand{margin-top:auto !important;padding:8px 10px;background:var(--tint);border-radius:6px;font-weight:700 !important;color:var(--bordeaux) !important}
+.boven-naam{font:700 30px Poppins,system-ui,sans-serif;color:#fff}
+.boven-lijn{width:64px;height:3px;background:var(--goud)}
+.kant-boven p{color:#fff;font:600 14px Mulish,system-ui,sans-serif}
+.knop-abonnee{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:22px;background:var(--goud);color:var(--bordeaux);font:700 15px Poppins,system-ui,sans-serif;text-decoration:none}
+.typeplaatje{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 24px;font:400 13px/1.4 Mulish,system-ui,sans-serif;color:#333}
+.regels{display:flex;flex-direction:column;gap:3px;margin-top:auto;padding-top:8px;border-top:1px solid var(--lijn)}
+.regels p{font-size:12px}
+.regels a{color:var(--bordeaux)}
+.doos-knoppen{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.doos-knoppen button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--bordeaux);background:#fff;color:var(--bordeaux);font:600 14px Mulish,system-ui,sans-serif;cursor:pointer}
+.doos-knoppen button[aria-pressed="true"]{background:var(--bordeaux);color:#fff}
+.doos-knoppen button:focus-visible,.knop-abonnee:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+.draai-hint{position:absolute;right:calc(24px * var(--s));bottom:calc(8px * var(--s));display:flex;align-items:center;gap:6px;font:600 13px Mulish,system-ui,sans-serif;color:var(--grijs);pointer-events:none;transition:opacity .4s}
+.draai-hint.weg{opacity:0}
+@media (prefers-reduced-motion:reduce){.doos-blok{transition:none}}
