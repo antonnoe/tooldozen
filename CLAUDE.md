@@ -11,6 +11,7 @@ De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met z
 - src/site.css: toolpagina's en cadeaukast.
 - build.mjs: bouwt dist/ (node build.mjs). Controleert de verplichte velden.
 - scripts/og.py: maakt de deelplaatjes og/<slug>.png (1200x630) na een build. Plaatjes worden meegecommit.
+- api/stand.js: actuele datum van de laatste wijziging en de Peil-stand, rechtstreeks uit de repo van de tool (veld repo, en peil voor het bestand met PEIL_STAND). doos.js ververst die datums in de pagina; de build vult ze alvast in. Geen sleutel nodig.
 - vercel.json: build en frame-ancestors voor /embed/.
 
 ## Wat er gebouwd wordt
@@ -23,6 +24,7 @@ De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met z
 Voor: naam, kop, belofte, badges, Gratis-zegel, stappen. Achter: wat zit er in de doos. Links: waar de gegevens vandaan komen (Peil als de tool Peil gebruikt, anders de officiële bronnen). Rechts: hoe de gebruiker zijn werk bewaart. Boven: "Dit cadeau wordt u/je aangeboden door de abonnees van Infofrankrijk.com" en Word abonnee. Onder: typeplaatje met bouwjaar en model.
 
 ## Regels
+- Datums en de Peil-stand staan nooit met de hand in een doos: ze komen live uit de repo van de tool, anders verouderen ze bij elke update.
 - Alleen wat de tool echt kan. Elke tekst in een doos is nagelopen tegen de repo van de tool (CLAUDE.md, README, code) en de live pagina. Een koppeling (zoals Bewaar in DossierFrankrijk) komt pas op de doos als ze werkt; geen "binnenkort".
 - Aanspreekvorm per doos gelijk aan de tool (veld aanspreek: u of je).
 - Bedragen, percentages en datums uit Peil alleen zoals de tool ze uit Peil haalt; geen losse getallen.

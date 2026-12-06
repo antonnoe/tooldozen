@@ -4,7 +4,7 @@ import json, os, glob, subprocess, time
 from playwright.sync_api import sync_playwright
 server = subprocess.Popen(["python3", "-m", "http.server", "8799", "-d", "dist"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
-css = "body{background:#4a0d0d}.balk,.doos-knoppen,.open,.draai-hint,h1,.sub{display:none!important}.pagina{padding:40px 0 0}"
+css = "body{background:#f3efec}.balk,.doos-knoppen,.open,.draai-hint,h1,.sub{display:none!important}.pagina{padding:40px 0 0}"
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"))

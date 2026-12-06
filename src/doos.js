@@ -57,10 +57,25 @@
     podium.addEventListener("pointercancel", los);
   }
 
+  var MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+  function datumNL(iso) { var p = iso.split("-"); return Number(p[2]) + " " + MAANDEN[Number(p[1]) - 1] + " " + p[0]; }
+  /* Actuele datums uit de repo van de tool; lukt het niet, dan blijft de waarde van de laatste build staan. */
+  function ververs(doos) {
+    var repo = doos.dataset.repo; if (!repo || !window.fetch) return;
+    var url = "/api/stand?repo=" + encodeURIComponent(repo) + (doos.dataset.peil ? "&peil=" + encodeURIComponent(doos.dataset.peil) : "");
+    fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      ["wijziging", "peil"].forEach(function (k) {
+        if (!d[k] || !/^\d{4}-\d{2}-\d{2}$/.test(d[k])) return;
+        doos.querySelectorAll('[data-stand="' + k + '"]').forEach(function (el) { el.textContent = datumNL(d[k]); });
+      });
+    }).catch(function () {});
+  }
+
   function start() {
     var dozen = document.querySelectorAll(".doos");
     dozen.forEach(function (d) {
-      schaal(d);
+      schaal(d); ververs(d);
       if (d.dataset.modus !== "kast") maakDraaibaar(d);
     });
     window.addEventListener("resize", function () { dozen.forEach(schaal); hoogteMelden(); });

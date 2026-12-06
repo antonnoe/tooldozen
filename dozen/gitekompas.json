@@ -9,37 +9,95 @@
   "categorie": "Ondernemen",
   "bouwjaar": 2026,
   "model": 2027,
-  "badges": ["7 stappen", "Dossier als pdf", "Bronnen met datum", "Geijkt op Peil"],
+  "badges": [
+    "7 stappen",
+    "Dossier als pdf",
+    "Bronnen met datum",
+    "Geijkt op Peil"
+  ],
   "stappenTitel": "Stappen",
-  "stappen": ["Voorblad", "Situatie", "Exploitatie", "Project", "Kosten en financiering", "Omzet", "Belasting", "Dossier"],
+  "stappen": [
+    "Voorblad",
+    "Situatie",
+    "Exploitatie",
+    "Project",
+    "Kosten en financiering",
+    "Omzet",
+    "Belasting",
+    "Dossier"
+  ],
   "stappenVanaf": 0,
   "inhoud": [
-    { "kop": "Begin waar jij staat", "items": ["Ik overweeg een gîte", "Ik ga een gîte starten", "Ik exploiteer al een gîte"] },
-    { "kop": "Zeven stappen", "tekst": "Situatie, exploitatie, project, kosten en financiering, omzet, belasting, dossier. Overslaan en later terugkomen kan altijd." },
-    { "kop": "Gereedschap onderweg", "items": ["Keuzehulpen bij fiscale residentie, sociaal stelsel, classificatie en LMNP of LMP", "Vergelijking micro-BIC en régime réel", "Controlelijsten ZFRR en btw", "Bij elke beslissing een status: vastgesteld, bevestigd, aanname, voorgenomen of onbekend", "Dossier met bronnen, als pdf of als tekst"] }
+    {
+      "kop": "Begin waar jij staat",
+      "items": [
+        "Ik overweeg een gîte",
+        "Ik ga een gîte starten",
+        "Ik exploiteer al een gîte"
+      ]
+    },
+    {
+      "kop": "Zeven stappen",
+      "tekst": "Situatie, exploitatie, project, kosten en financiering, omzet, belasting, dossier. Overslaan en later terugkomen kan altijd."
+    },
+    {
+      "kop": "Gereedschap onderweg",
+      "items": [
+        "Keuzehulpen bij fiscale residentie, sociaal stelsel, classificatie en LMNP of LMP",
+        "Vergelijking micro-BIC en régime réel",
+        "Controlelijsten ZFRR en btw",
+        "Bij elke beslissing een status: vastgesteld, bevestigd, aanname, voorgenomen of onbekend",
+        "Dossier met bronnen, als pdf of als tekst"
+      ]
+    }
   ],
   "bron": {
     "label": "Peil",
     "titel": "Geijkt op Peil",
     "tekst": "De financiële parameters en berekeningsgrondslagen komen uit Peil, het parameterregister van Communities Abroad.",
-    "items": ["Micro-BIC", "Minimumheffing niet-residenten", "Schijven inkomstenbelasting", "Vrijstelling ZFRR"],
-    "stand": "Stand Peil: 6 december 2026"
+    "items": [
+      "Micro-BIC",
+      "Minimumheffing niet-residenten",
+      "Schijven inkomstenbelasting",
+      "Vrijstelling ZFRR"
+    ]
   },
   "bewaren": {
     "label": "Bewaren",
     "titel": "Je dossier",
-    "teksten": ["Je invoer blijft in je eigen browser en gaat niet naar een server.", "Maak in stap 7 een pdf of kopieer het dossier als tekst, voor jezelf of je boekhouder."]
+    "teksten": [
+      "Je invoer blijft in je eigen browser en gaat niet naar een server.",
+      "Maak in stap 7 een pdf of kopieer het dossier als tekst, voor jezelf of je boekhouder."
+    ]
   },
   "typeplaatje": [
-    ["Product", "GîteKompas FR"],
-    ["Bouwjaar", "2026, model 2027"],
-    ["Laatste wijziging", "6 december 2026"],
-    ["Stand Peil", "6 december 2026"],
-    ["Uitgever", "Communities Abroad"],
-    ["Adres", "infofrankrijk.com/gitekompas"]
+    [
+      "Product",
+      "GîteKompas FR"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/gitekompas"
+    ]
   ],
   "regels": [
-    ["Privacy", "je invoer blijft in je eigen browser en gaat niet naar een server."],
-    ["Geen fiscaal advies", "neem je dossier mee naar je boekhouder of comptable."]
-  ]
+    [
+      "Privacy",
+      "je invoer blijft in je eigen browser en gaat niet naar een server."
+    ],
+    [
+      "Geen fiscaal advies",
+      "neem je dossier mee naar je boekhouder of comptable."
+    ]
+  ],
+  "repo": "antonnoe/gitekompas-fr",
+  "peil": "peil-config.js"
 }

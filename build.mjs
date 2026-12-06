@@ -8,15 +8,28 @@ const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const lijst = (items) => "<ul>" + items.map((i) => `<li>${esc(i)}</li>`).join("") + "</ul>";
 
+const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const datumNL = (iso) => { const [j, m, d] = iso.split("-").map(Number); return `${d} ${MAANDEN[m - 1]} ${j}`; };
+async function stand(d) {
+  const uit = { wijziging: null, peil: null };
+  try { const r = await fetch(`https://api.github.com/repos/${d.repo}/commits?per_page=1`, { headers: { "User-Agent": "tooldozen" } }); if (r.ok) uit.wijziging = (await r.json())?.[0]?.commit?.committer?.date?.slice(0, 10) || null; } catch (e) {}
+  if (d.peil) { try { const r = await fetch(`https://raw.githubusercontent.com/${d.repo}/HEAD/${d.peil}`); if (r.ok) { const m = (await r.text()).match(/PEIL_STAND\s*=\s*["'](\d{4}-\d{2}-\d{2})["']/); uit.peil = m ? m[1] : null; } } catch (e) {} }
+  return uit;
+}
+const plek = (soort, iso) => `<span data-stand="${soort}">${iso ? datumNL(iso) : "zie de tool"}</span>`;
+
 const dozen = readdirSync("dozen").filter((f) => f.endsWith(".json")).sort()
   .map((f) => JSON.parse(readFileSync(`dozen/${f}`, "utf8")));
 
 for (const d of dozen) {
-  for (const veld of ["slug", "naam", "kop", "belofte", "aanspreek", "status", "url", "bouwjaar", "model", "badges", "stappen", "inhoud", "bron", "bewaren", "typeplaatje", "regels"]) {
+  for (const veld of ["repo", "slug", "naam", "kop", "belofte", "aanspreek", "status", "url", "bouwjaar", "model", "badges", "stappen", "inhoud", "bron", "bewaren", "typeplaatje", "regels"]) {
     if (d[veld] === undefined) throw new Error(`${d.slug || "?"}: veld ${veld} ontbreekt`);
   }
+  if (!/^antonnoe\/[A-Za-z0-9._-]+$/.test(d.repo)) throw new Error(`${d.slug}: repo moet antonnoe/<naam> zijn`);
   if (!/^[a-z0-9-]+$/.test(d.slug)) throw new Error(`${d.slug}: slug alleen kleine letters, cijfers en streepjes`);
 }
+
+for (const d of dozen) d.stand = await stand(d);
 
 function cadeau(d) {
   return `Dit cadeau wordt ${d.aanspreek === "u" ? "u" : "je"} aangeboden door de abonnees van Infofrankrijk.com`;
@@ -28,7 +41,7 @@ function doosHtml(d, modus) {
   const stappen = d.stappen.map((s, i) => `<li><span>${i + vanaf}</span>${esc(s)}</li>`).join("");
   const inhoud = d.inhoud.map((b) => `<div><h3>${esc(b.kop)}</h3>${b.items ? lijst(b.items) : `<p>${esc(b.tekst)}</p>`}</div>`).join("");
   const bron = d.bron;
-  return `<div class="doos" data-modus="${modus}"><div class="doos-podium"><div class="doos-blok">
+  return `<div class="doos" data-modus="${modus}" data-repo="${d.repo}"${d.peil ? ` data-peil="${esc(d.peil)}"` : ""}><div class="doos-podium"><div class="doos-blok">
 <section class="kant kant-voor" aria-label="Voorkant">
 <div class="voor-tekst">
 <div class="voor-rij"><span class="merk">Infofrankrijk</span><span class="bouwjaar">Bouwjaar ${d.bouwjaar}, model ${d.model}</span></div>
@@ -44,10 +57,10 @@ function doosHtml(d, modus) {
 </div>
 </section>
 <section class="kant kant-achter" aria-label="Achterkant"><h2>Wat zit er in de doos</h2><div class="inhoud">${inhoud}</div></section>
-<section class="kant kant-links" aria-label="${esc(bron.label)}"><h2>${esc(bron.titel)}</h2>${bron.tekst ? `<p>${esc(bron.tekst)}</p>` : ""}${bron.items ? lijst(bron.items) : ""}${bron.stand ? `<p class="stand">${esc(bron.stand)}</p>` : ""}</section>
+<section class="kant kant-links" aria-label="${esc(bron.label)}"><h2>${esc(bron.titel)}</h2>${bron.tekst ? `<p>${esc(bron.tekst)}</p>` : ""}${bron.items ? lijst(bron.items) : ""}${d.peil ? `<p class="stand">Stand Peil: ${plek("peil", d.stand.peil)}</p>` : ""}</section>
 <section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}</section>
 <section class="kant kant-boven" aria-label="Bovenkant"><p class="boven-naam">${esc(d.naam)}</p><div class="boven-lijn"></div><p>Een tool van Infofrankrijk</p><p>${esc(cadeau(d))}</p>${link("Word abonnee", "knop-abonnee")}</section>
-<section class="kant kant-onder" aria-label="Typeplaatje"><p class="merk">Typeplaatje</p><div class="typeplaatje">${d.typeplaatje.map(([k, v]) => `<div><strong>${esc(k)}</strong> ${esc(v)}</div>`).join("")}</div>
+<section class="kant kant-onder" aria-label="Typeplaatje"><p class="merk">Typeplaatje</p><div class="typeplaatje">${d.typeplaatje.map(([k, v]) => `<div><strong>${esc(k)}</strong> ${esc(v)}</div>`).join("")}<div><strong>Laatste wijziging</strong> ${plek("wijziging", d.stand.wijziging)}</div>${d.peil ? `<div><strong>Stand Peil</strong> ${plek("peil", d.stand.peil)}</div>` : ""}</div>
 <div class="regels">${d.regels.map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join("")}<p><strong>Gratis:</strong> ${esc(cadeau(d))}. ${link("Word abonnee")}</p></div></section>
 </div></div>${modus === "kast" ? "" : `<div class="draai-hint" aria-hidden="true"><svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="17" cy="15" rx="15" ry="5"/><path d="M26 6l3 3-3 3"/><circle cx="29" cy="3" r="2"/></svg>Draai mij</div>`}</div>`;
 }
