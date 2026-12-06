@@ -5,7 +5,7 @@
   "belofte": "Zet je netto inkomen in Nederland en Frankrijk naast elkaar, alleen of samen, met pensioen, inkomen, gîte en vermogen.",
   "aanspreek": "je",
   "status": "gratis",
-  "url": "https://financieel-kompas-ai.vercel.app/",
+  "url": "https://infofrankrijk.com/financieel-kompas/",
   "categorie": "Geld en belasting",
   "bouwjaar": 2026,
   "model": 2027,
@@ -81,7 +81,7 @@
     ],
     [
       "Adres",
-      "financieel-kompas-ai.vercel.app"
+      "infofrankrijk.com/financieel-kompas"
     ]
   ],
   "regels": [

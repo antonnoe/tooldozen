@@ -5,7 +5,7 @@
   "belofte": "Kies een zorgsituatie en zie per stap wat Sécu en mutuelle vergoeden en wat je zelf betaalt. Een indicatie.",
   "aanspreek": "je",
   "status": "gratis",
-  "url": "https://zorgkompas-frankrijk.vercel.app/",
+  "url": "https://infofrankrijk.com/zorgkompas-frankrijk-de-zorgverlening-en-de-zorgverzekeraar/",
   "categorie": "Zorg",
   "bouwjaar": 2026,
   "model": 2027,
@@ -83,7 +83,7 @@
     ],
     [
       "Adres",
-      "zorgkompas-frankrijk.vercel.app"
+      "infofrankrijk.com"
     ]
   ],
   "regels": [
