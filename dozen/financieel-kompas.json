@@ -1,0 +1,99 @@
+{
+  "slug": "financieel-kompas",
+  "naam": "Financieel Kompas",
+  "kop": "Wat houdt u netto over in Frankrijk, vergeleken met Nederland?",
+  "belofte": "Zet uw netto inkomen in Nederland en Frankrijk naast elkaar, alleen of samen, met pensioen, inkomen, gîte en vermogen.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://financieel-kompas-ai.vercel.app/",
+  "categorie": "Geld en belasting",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "NL naast FR",
+    "Alleen of samen",
+    "Anoniem",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Stappen",
+  "stappen": [
+    "Start",
+    "Situatie",
+    "Pensioen",
+    "Inkomen",
+    "Gîte (bij verhuur)",
+    "Vermogen",
+    "Resultaat"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Twee routes",
+      "items": [
+        "Stap voor stap, met uitleg per onderwerp",
+        "Snel invullen, alle vragen per onderwerp op één scherm"
+      ]
+    },
+    {
+      "kop": "Wat er vergeleken wordt",
+      "items": [
+        "AOW, pensioen, lijfrente en inkomen",
+        "Belasting en sociale lasten in beide landen",
+        "Verhuur van een gîte, vermogen en gezin"
+      ]
+    },
+    {
+      "kop": "Gratis",
+      "tekst": "De berekening en de uitkomst. Wat u al invulde blijft staan als u van route wisselt."
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "De financiële parameters en berekeningsgrondslagen komen uit Peil, het parameterregister van Communities Abroad.",
+    "items": [
+      "Belastingschijven en sociale lasten, NL en FR",
+      "AOW, pensioenen en de CAK-bijdrage",
+      "Box 3 en vermogensheffing",
+      "Micro-ondernemer en verhuur"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw uitkomst",
+    "teksten": [
+      "Er wordt niets opgeslagen of verzonden.",
+      "Abonnees maken er een pdf van."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Financieel Kompas"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "financieel-kompas-ai.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "anoniem, uw invoer wordt niet opgeslagen of verzonden."
+    ],
+    [
+      "Geen fiscaal advies",
+      "een educatieve schatting, bij grote vermogens of twijfel hoort een specialist."
+    ]
+  ],
+  "repo": "antonnoe/financieel-kompas-ai",
+  "peil": "script.js"
+}

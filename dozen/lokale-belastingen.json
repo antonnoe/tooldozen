@@ -1,0 +1,94 @@
+{
+  "repo": "antonnoe/lokale-belastingen-fr",
+  "slug": "lokale-belastingen",
+  "naam": "Lokale belastingen",
+  "kop": "Wat kost uw huis aan lokale belasting?",
+  "belofte": "Uit één getal van uw aanslag rekent de tool taxe foncière, huisvuilbelasting en taxe d'habitation per jaar uit.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://lokale-belastingen-fr.vercel.app/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Per gemeente",
+    "Taxe foncière, TEOM",
+    "Tweede woning",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Stappen",
+  "stappen": [
+    "Gemeente",
+    "Revenu cadastral",
+    "Gebruik op 1 januari",
+    "Vergelijken met aanslag",
+    "Uitkomst per jaar"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat u invult",
+      "items": [
+        "Gemeente, via postcode of plaatsnaam",
+        "Revenu cadastral uit de kolom Base van uw aanslag",
+        "Alleen een aanslag taxe d'habitation? De tool rekent terug",
+        "Hoofdverblijf, tweede woning of leeg, met of zonder verhuur"
+      ]
+    },
+    {
+      "kop": "Wat u krijgt",
+      "items": [
+        "Taxe foncière, huisvuilbelasting, taxe d'habitation en opslag",
+        "Beheerskosten en totaal per jaar en per maand",
+        "Vergelijking met het totaal op uw aanslag"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "De tarieven komen uit de DGFiP-dataset. De financiële parameters en berekeningsgrondslagen komen uit Peil, het parameterregister van Communities Abroad.",
+    "items": [
+      "Tarieven per gemeente (DGFiP-dataset)",
+      "Beheerskosten (frais de gestion)",
+      "Herwaardering van de huurwaarde",
+      "Bezwaartermijn"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Op uw toestel",
+    "teksten": [
+      "Uw invoer en tot vijf berekeningen blijven op uw toestel.",
+      "Of zet de berekening in DossierFrankrijk."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Lokale belastingen FR"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "lokale-belastingen-fr.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw invoer blijft op uw toestel."
+    ],
+    [
+      "Raming",
+      "het bedrag op uw aanslag kan enkele euro's afwijken."
+    ]
+  ]
+}

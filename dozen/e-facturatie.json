@@ -1,0 +1,95 @@
+{
+  "slug": "e-facturatie",
+  "naam": "E-facturatie Frankrijk",
+  "kop": "Geldt de Franse e-facturatie voor u, en welk platform past?",
+  "belofte": "Eerst ziet u of de verplichting op uw situatie van toepassing is, daarna vergelijkt u de aanbieders.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://e-facturatie-frankrijk.vercel.app/",
+  "categorie": "Ondernemen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Verplichting eerst",
+    "8 aanbieders",
+    "Bronnen met datum",
+    "Geen account"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Situatie kiezen",
+    "Dit verandert voor u",
+    "Welke oplossing past?",
+    "Aanbieders vergelijken"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Eerst de verplichting",
+      "items": [
+        "Ontvangen, versturen en e-reporting uitgelegd",
+        "Situaties zoals gîte, SCI, vereniging en micro-ondernemer",
+        "Per situatie wat er verandert en waarom"
+      ]
+    },
+    {
+      "kop": "Dan het platform",
+      "items": [
+        "Acht aanbieders vergeleken op prijs en functies",
+        "U kiest zelf wat voor u telt, de volgorde volgt"
+      ]
+    },
+    {
+      "kop": "Bij elk gegeven",
+      "tekst": "Staat de bron, met de datum waarop die is gelezen."
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Gelezen bij de bron",
+    "tekst": "Ingangsdata en de TPE-grens komen uit Peil.",
+    "items": [
+      "economie.gouv.fr, uitleg e-facturatie",
+      "Service-Public, fiches A15683 en A18953",
+      "BOFiP en DGFiP, ook voor verhuur en gîtes"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw antwoorden",
+    "teksten": [
+      "Er is geen account en er wordt niets bewaard.",
+      "Noteer de uitkomst zelf."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Keuzewijzer e-facturatie"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "e-facturatie-frankrijk.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "geen account, geen cookies en geen opslag van persoonsgegevens."
+    ],
+    [
+      "Geen fiscaal advies",
+      "een eerste indicatie, controleer uw situatie bij uw boekhouder of de Franse belastingdienst."
+    ]
+  ],
+  "repo": "antonnoe/e-facturatie-frankrijk",
+  "peil": "lib/peil.ts"
+}

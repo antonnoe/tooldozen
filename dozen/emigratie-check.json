@@ -1,0 +1,98 @@
+{
+  "slug": "emigratie-check",
+  "naam": "Scenario Check",
+  "kop": "Is uw verhuizing naar Frankrijk goed voorbereid?",
+  "belofte": "Beantwoord 19 vragen en zie uw risicoprofiel, met per aandachtspunt een aanbevolen actie.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://antonnoe.github.io/emigreren-naar-frankrijk-beslisboom/",
+  "categorie": "Verhuizen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "19 vragen",
+    "Groen, oranje, rood",
+    "Aanbevolen acties",
+    "Zonder AI"
+  ],
+  "stappenTitel": "Onderwerpen",
+  "stappen": [
+    "Huishouden",
+    "Wonen",
+    "Financiën",
+    "Werk en ondernemen",
+    "Zorg en verzekering",
+    "Onderwijs en logistiek",
+    "Integratie"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat er gevraagd wordt",
+      "items": [
+        "Huishouden, wonen, geld, werk, zorg en onderwijs",
+        "Taal, sociaal netwerk en een plan B bij terugkeer"
+      ]
+    },
+    {
+      "kop": "Wat u terugkrijgt",
+      "items": [
+        "Een uitkomst: groen, oranje of rood",
+        "De aandachtspunten waar uw antwoorden op wijzen",
+        "Aanbevolen acties, soms met een link naar een tool"
+      ]
+    },
+    {
+      "kop": "Wat het niet is",
+      "tekst": "Een eerste check met zeven vaste regels, geen berekening en geen advies."
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Zeven vaste regels",
+    "tekst": "Geen officiële gegevens: de uitkomst volgt uit zeven regels die uw antwoorden combineren.",
+    "items": [
+      "Verwijst door naar het Financieel Kompas",
+      "Verwijst door naar het Zorgkompas",
+      "Verwijst door naar Schooltijden en locaties",
+      "Verwijst door naar de Taalassistent"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw uitkomst",
+    "teksten": [
+      "Er wordt niets opgeslagen of verzonden.",
+      "Noteer uw uitkomst zelf."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Emigreren naar Frankrijk, Scenario Check"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "antonnoe.github.io/emigreren-naar-frankrijk-beslisboom"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw antwoorden blijven op uw scherm en gaan niet naar een server."
+    ],
+    [
+      "Geen advies",
+      "een eerste check, bespreek uw plannen met een deskundige."
+    ]
+  ],
+  "repo": "antonnoe/emigreren-naar-frankrijk-beslisboom"
+}

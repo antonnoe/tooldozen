@@ -1,0 +1,97 @@
+{
+  "slug": "erf-en-schenking",
+  "naam": "Erf en schenking",
+  "kop": "Wat betekent uw situatie voor Franse erf- en schenkbelasting?",
+  "belofte": "Scenariotool voor een Frans-Nederlandse situatie: van gezin en vermogen naar een doorgerekend scenario en rapport.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://antonnoe.github.io/erf-en-schenkingsrecht-nl-fr/",
+  "categorie": "Erfrecht",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "6 stappen",
+    "Rapport als pdf",
+    "Bronnen zichtbaar",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Stappen",
+  "stappen": [
+    "Gezin",
+    "Aanknopingspunten",
+    "Vermogen (indicatief)",
+    "Wensen en testament",
+    "Scenario",
+    "Rapport"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat u invult",
+      "items": [
+        "Gezin, woonland en banden met Frankrijk",
+        "Indicatief vermogen, wensen en testament"
+      ]
+    },
+    {
+      "kop": "Wat u terugkrijgt",
+      "items": [
+        "Een scenario met Franse tarieven en aftrek",
+        "Vergelijking met de gunstigste verdeling",
+        "Controles en waarschuwingen bij uw situatie"
+      ]
+    },
+    {
+      "kop": "Wat de tool niet doet",
+      "tekst": "Bedrijfsvermogen wordt niet doorgerekend. De tool meldt zelf wat hij niet kan doorrekenen."
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "Financiële parameters en berekeningsgrondslagen uit Peil, het register van Communities Abroad.",
+    "items": [
+      "Tarieven bij schenken en erven in rechte lijn",
+      "Aftrek voor echtgenoot en PACS-partner",
+      "Niet-verwanten en stiefkinderen"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw scenario",
+    "teksten": [
+      "Uw invoer blijft in uw eigen browser.",
+      "Maak een pdf van het rapport."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Erf- en schenkingsrecht NL/FR"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "antonnoe.github.io/erf-en-schenkingsrecht-nl-fr"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw invoer blijft in uw eigen browser en gaat niet naar een server."
+    ],
+    [
+      "Geen fiscaal advies",
+      "educatieve simulatie, laat grote of internationale situaties nalopen door een notaris of fiscalist."
+    ]
+  ],
+  "repo": "antonnoe/erf-en-schenkingsrecht-nl-fr",
+  "peil": "app.js"
+}

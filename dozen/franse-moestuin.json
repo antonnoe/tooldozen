@@ -1,0 +1,93 @@
+{
+  "repo": "antonnoe/moestuin-fr",
+  "slug": "franse-moestuin",
+  "naam": "De Franse moestuin",
+  "kop": "Wat zaai, plant en oogst je deze maand, in jouw klimaatzone?",
+  "belofte": "Een jaarkalender per klimaatzone, met juridisch luik, traditionele rassen, woordenlijst en actuele waterrestricties.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "url": "https://moestuin-fr.vercel.app/",
+  "categorie": "Tuin",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Vijf klimaatzones",
+    "Twaalf maanden",
+    "Waterrestricties",
+    "Woordenlijst NL-FR"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Klimaatkaart",
+    "Maandpagina's",
+    "Juridisch",
+    "Variétés anciennes",
+    "Woordenlijst",
+    "Jaarkalender als pdf"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Jouw zone, jouw maand",
+      "items": [
+        "Kies je departement, de zone wordt onthouden",
+        "Per maand wat je zaait, plant, oogst en onderhoudt",
+        "Seizoensrecepten bij elke maand"
+      ]
+    },
+    {
+      "kop": "Meer dan de kalender",
+      "items": [
+        "Juridisch: erfgrens, regenwater, droogte, compost, glyfosaat",
+        "Traditionele Franse rassen met links naar zaadhandels",
+        "Zoekbare woordenlijst Nederlands, Frans en Latijn",
+        "Waterrestricties per departement uit Propluvia"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Waar het vandaan komt",
+    "tekst": "Wetgeving komt van Légifrance, de waterrestricties van Propluvia.",
+    "items": [
+      "Légifrance en .gouv.fr, voor het juridisch luik",
+      "Propluvia via data.gouv.fr, voor waterrestricties"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Je kalender",
+    "teksten": [
+      "Je zone en departement blijven in je eigen browser.",
+      "Hang de jaarkalender op: download de A3-pdf."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "De Franse moestuin"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "moestuin-fr.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "je keuze blijft in je browser, er is geen account."
+    ],
+    [
+      "Juridisch",
+      "het luik is een samenvatting, lees de wettekst op Légifrance."
+    ]
+  ]
+}

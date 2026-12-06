@@ -1,0 +1,94 @@
+{
+  "repo": "antonnoe/energiebesparing-subsidie-en-fiscale-regelingen",
+  "slug": "subsidie-routeplanner",
+  "naam": "Subsidie-routeplanner",
+  "kop": "Welk loket, in welke volgorde, voor uw energierenovatie",
+  "belofte": "Een pre-check voor MaPrimeRénov', CEE, éco-PTZ en btw 5,5%: wat past, wat mag combineren en waar meldt u zich.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://antonnoe.github.io/energiebesparing-subsidie-en-fiscale-regelingen/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Stoplicht",
+    "Combinaties",
+    "Zonder bedragen",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Locatie",
+    "Situatiecheck",
+    "Stoplicht",
+    "Combinaties",
+    "Lokaal en EU",
+    "Actieplan"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat de tool doet",
+      "items": [
+        "Postcode naar gemeente, département en regio",
+        "Stoplicht per regeling: kansrijk, check nodig of risico",
+        "Waarschuwing voor timing: niet te vroeg tekenen of starten",
+        "Welke regelingen wel en niet te combineren zijn"
+      ]
+    },
+    {
+      "kop": "Wat de tool niet doet",
+      "items": [
+        "Geen subsidiebedragen en geen aanvraag",
+        "Verwijst altijd naar een France Rénov'-adviseur"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "De financiële parameters en berekeningsgrondslagen komen uit Peil, het parameterregister van Communities Abroad.",
+    "items": [
+      "Ouderdom van de woning per regeling",
+      "Termijn voor de toezegging bij CEE",
+      "Btw-tarief voor renovatie"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw actieplan",
+    "teksten": [
+      "Uw invoer blijft in uw eigen browser.",
+      "Het actieplan kopieert u met één klik als tekst."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Subsidie-routeplanner"
+    ],
+    [
+      "Versie",
+      "1.1"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw postcode gaat alleen naar de gemeentelijst van de Franse overheid."
+    ],
+    [
+      "Geen garantie",
+      "laat de uitkomst altijd bevestigen door France Rénov'."
+    ]
+  ],
+  "peil": "script.js"
+}

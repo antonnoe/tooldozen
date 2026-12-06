@@ -1,0 +1,87 @@
+{
+  "slug": "rechtsvorm-kiezen",
+  "naam": "Rechtsvorm kiezen",
+  "kop": "De juiste rechtsvorm voor uw onderneming in Frankrijk",
+  "belofte": "Vijf vragen naar een eerste oriëntatie: welke Franse rechtsvorm past, welke is het alternatief en waarom andere niet.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "url": "https://antonnoe.github.io/De-rechtspersoon-checker/",
+  "categorie": "Ondernemen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "5 vragen",
+    "Keuze en alternatief",
+    "Uitleg per vorm",
+    "Zonder AI"
+  ],
+  "stappenTitel": "Vragen",
+  "stappen": [
+    "Alleen of samen",
+    "Je activiteit",
+    "Groeiambitie",
+    "Aansprakelijkheid",
+    "Sociale zekerheid"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Franse logica",
+      "tekst": "Niet de namen, maar de logica verschilt van Nederland. Het sociale regime hangt af van je rechtsvorm."
+    },
+    {
+      "kop": "Wat je terugkrijgt",
+      "items": [
+        "Een hoofdkeuze en een alternatief, met kernpunten",
+        "Waarom de andere rechtsvormen minder logisch zijn",
+        "EI, EURL, SASU, SARL en SAS"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Een praktisch besliskader",
+    "tekst": "Geen koppeling met officiële gegevens: het kader is gebaseerd op ervaring met Nederlandse ondernemers in Frankrijk.",
+    "items": [
+      "Vaste beslisregels per antwoord",
+      "Uitleg per vorm"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Je uitkomst",
+    "teksten": [
+      "Er wordt niets opgeslagen of verzonden.",
+      "Noteer je uitkomst zelf."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Rechtsvorm kiezen in Frankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "antonnoe.github.io/De-rechtspersoon-checker"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "je antwoorden blijven op je scherm en gaan niet naar een server."
+    ],
+    [
+      "Geen fiscaal advies",
+      "een eerste oriëntatie, bespreek je keuze met een Franse accountant of jurist."
+    ]
+  ],
+  "repo": "antonnoe/De-rechtspersoon-checker"
+}

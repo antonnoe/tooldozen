@@ -1,0 +1,93 @@
+{
+  "repo": "antonnoe/bosbranden",
+  "slug": "brandrisico",
+  "naam": "Brandrisico Frankrijk",
+  "kop": "Waar is het brandgevaar hoog, en waar waait de rook heen?",
+  "belofte": "Brandgevaar per departement, satellietwaarnemingen van hittebronnen, officiële meldingen en de windbaan van rook.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://bosbranden.vercel.app/",
+  "categorie": "Veiligheid",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Per departement",
+    "Hittebronnen 24 uur",
+    "Rookpaden",
+    "FR-Alert"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Start",
+    "Kaart",
+    "Rookpaden",
+    "Nieuws",
+    "Uitleg en bronnen"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Kaart en postcode",
+      "items": [
+        "Gevaarniveau per departement, morgen en overmorgen",
+        "Postcode-check, een postcode is optioneel",
+        "Hittebronnen van 24 uur, geen bevestigde brand"
+      ]
+    },
+    {
+      "kop": "Rook en meldingen",
+      "items": [
+        "Windbaan vanaf hittebronnen, op leefniveau en hoogte",
+        "Officiële FR-Alert-meldingen op de kaart",
+        "Nieuws en uitleg bij de bronnen"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Officiële bronnen",
+    "tekst": "Het gevaarniveau verschijnt alleen van 1 juni tot en met 30 september.",
+    "items": [
+      "Météo-France, Météo des forêts en Vigilance",
+      "NASA FIRMS, satellietwaarnemingen",
+      "FR-Alert, officiële meldingen",
+      "Open-Meteo, wind voor de rookpaden"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Een live kaart",
+    "teksten": [
+      "Er wordt niets bewaard.",
+      "Open de kaart opnieuw voor de actuele stand."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Brandrisico Frankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "bosbranden.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "een postcode invullen is optioneel."
+    ],
+    [
+      "Bij gevaar",
+      "bel 18 of 112 (114 voor doven en slechthorenden) en volg FR-Alert."
+    ]
+  ]
+}

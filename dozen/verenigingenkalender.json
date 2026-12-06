@@ -1,0 +1,96 @@
+{
+  "slug": "verenigingenkalender",
+  "naam": "Verenigingenkalender",
+  "kop": "Wat doen de Nederlandse verenigingen in Frankrijk?",
+  "belofte": "Evenementen, verenigingen, kaart en nieuws van Nederlandstalige verenigingen in Frankrijk, drie keer per week bijgewerkt.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://antonnoe.github.io/verenigingen-kalender/",
+  "categorie": "Gemeenschap",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "4 weergaven",
+    "3 keer per week",
+    "Met bronlink",
+    "Filter op regio"
+  ],
+  "stappenTitel": "Weergaven",
+  "stappen": [
+    "Evenementenkalender",
+    "Verenigingen",
+    "Kaart",
+    "Nieuws"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Evenementenkalender",
+      "items": [
+        "Filter op regio, maand en type",
+        "Sociaal, sportief, cultureel, informatief, kerkdienst en meer"
+      ]
+    },
+    {
+      "kop": "Kaart en nieuws",
+      "items": [
+        "Kaart met het werkgebied van elke vereniging",
+        "Recente berichten uit de nieuwsfeeds van verenigingen"
+      ]
+    },
+    {
+      "kop": "Hoe het werkt",
+      "items": [
+        "Automatisch verzameld op maandag, woensdag en vrijdag",
+        "Bij elk evenement staat de bron van de vereniging"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Van de verenigingen zelf",
+    "tekst": "Een correctie op de site van de vereniging werkt vanzelf door in de kalender.",
+    "items": [
+      "Openbare agenda's op de sites van de verenigingen",
+      "Nieuwsfeeds van de verenigingen",
+      "Werkgebied per vereniging op de kaart"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Alleen kijken",
+    "teksten": [
+      "U bewaart hier niets, er is geen inlog.",
+      "De bron blijft de site van de vereniging."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Verenigingenkalender"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "antonnoe.github.io/verenigingen-kalender"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "er staan geen telefoonnummers, e-mailadressen of namen van particulieren in."
+    ],
+    [
+      "Controleer",
+      "tijd en plaats altijd bij de vereniging zelf, via de bronlink."
+    ]
+  ],
+  "repo": "antonnoe/verenigingen-kalender"
+}

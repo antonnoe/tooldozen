@@ -1,0 +1,95 @@
+{
+  "repo": "antonnoe/fr-auto-import-tool",
+  "slug": "auto-importeren",
+  "naam": "Auto importeren",
+  "kop": "Uw Nederlandse auto inschrijven in Frankrijk, stap voor stap",
+  "belofte": "Beantwoord een korte intake en zie uw route, wat eerst moet, de documenten en een voorzichtige kostenschatting.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://fr-auto-import-tool.vercel.app/",
+  "categorie": "Auto",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Drie voertuigtypen",
+    "Actieplan per stap",
+    "Kostenschatting 2026",
+    "Teksten in het Frans"
+  ],
+  "stappenTitel": "Stappen",
+  "stappen": [
+    "Uw situatie",
+    "Uw route",
+    "Voertuiggegevens",
+    "Kostenschatting"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Uw situatie en route",
+      "items": [
+        "Personenauto, camper tot 3,5 ton of aanhanger",
+        "Zelf indienen, via een professional of eerst hulp zoeken",
+        "Blokkades, zoals quitus fiscal of contrôle technique"
+      ]
+    },
+    {
+      "kop": "Voor uw dossier",
+      "items": [
+        "Per stap: wat, waar, documenten en veelgemaakte fout",
+        "Mail- en telefoonteksten in het Frans",
+        "Voorzichtige kostenschatting met gegevens van 2026"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Officiële bronnen",
+    "tekst": "De kosten komen uit de tarieven van 2026, de aanvraag loopt via de overheid.",
+    "items": [
+      "Service-Public, kosten van de carte grise 2026",
+      "Regionale tarieven per cheval fiscal, 2026",
+      "ANTS, DREAL, belastingdienst en France Services"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw antwoorden",
+    "teksten": [
+      "Er is geen opslaan of pdf.",
+      "Kopieer de Franse teksten en noteer de stappen zelf."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Auto importeren"
+    ],
+    [
+      "Versie",
+      "MVP"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "fr-auto-import-tool.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "er is geen database en geen eigen server voor uw antwoorden."
+    ],
+    [
+      "Geen garantie",
+      "controleer uw dossier altijd bij ANTS of de belastingdienst."
+    ]
+  ]
+}

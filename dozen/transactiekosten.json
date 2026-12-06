@@ -1,0 +1,96 @@
+{
+  "repo": "antonnoe/Vastgoedtransactie",
+  "slug": "transactiekosten",
+  "naam": "Transactiekosten",
+  "kop": "Wat kost kopen, wat houdt u over bij verkopen?",
+  "belofte": "Drie vragen en u ziet al een bedrag: de kosten bij koop, of wat een verkoop netto oplevert na de meerwaardebelasting.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://infofrankrijk.com/vastgoed-transactiekosten/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Kopen en verkopen",
+    "Per département",
+    "Met meerwaarde",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Vragen",
+  "stappen": [
+    "Kopen of verkopen",
+    "Postcode en koopsom",
+    "Bestaand of nieuwbouw",
+    "Hoofdverblijf of niet",
+    "Aankoop destijds",
+    "Bezitsduur",
+    "Kosten en makelaar",
+    "Uitkomst"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat u uitrekent",
+      "items": [
+        "Koop: notaris, overdrachtsbelasting per département, makelaar",
+        "Verkoop: wat u netto overhoudt na de meerwaardebelasting",
+        "Of allebei, in één overzicht"
+      ]
+    },
+    {
+      "kop": "Wat er meetelt",
+      "items": [
+        "Bestaande bouw, nieuwbouw en bouwgrond",
+        "Forfait of werkelijke kosten, het gunstigste telt",
+        "Hoofdverblijf, bezitsduur en aantal verkopers"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "Financiële parameters en berekeningsgrondslagen uit Peil, het register van Communities Abroad.",
+    "items": [
+      "Overdrachtsbelasting (DMTO) per département",
+      "Notaristarieven en vaste heffingen",
+      "Meerwaarde: tarieven, aftrek en forfaits"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw invoer",
+    "teksten": [
+      "Er wordt niets opgeslagen: uw invoer blijft in uw browser.",
+      "Sluit u de pagina, dan begint u opnieuw."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Transactiekosten Frankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/vastgoed-transactiekosten"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw invoer gaat niet naar een server."
+    ],
+    [
+      "Geen advies",
+      "laat uw uitkomst nakijken door uw notaris."
+    ]
+  ],
+  "peil": "peil.js"
+}

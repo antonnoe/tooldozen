@@ -1,0 +1,93 @@
+{
+  "repo": "antonnoe/internetverbinding",
+  "slug": "internetverbinding",
+  "naam": "Internetverbinding",
+  "kop": "Welk internet kunt u op uw adres in Frankrijk krijgen?",
+  "belofte": "Zoek uw adres, bekijk de officiële ARCEP-kaart en zie welke aanbieders en alternatieven bij u passen.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://internetverbinding.vercel.app/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Adres zoeken",
+    "ARCEP-kaart",
+    "Fibre, DSL, Starlink",
+    "Tv en vpn"
+  ],
+  "stappenTitel": "Stappen",
+  "stappen": [
+    "Adres zoeken",
+    "Kaart openen",
+    "Kleur aanvinken",
+    "Aanbieders"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat u doet",
+      "items": [
+        "Adres typen, de tool zoekt het in de Franse adresbank",
+        "De ARCEP-kaart opent op uw adres",
+        "U vinkt aan wat u zag: fibre, DSL of grijs"
+      ]
+    },
+    {
+      "kop": "Wat u krijgt",
+      "items": [
+        "Fibre: links naar Orange, SFR, Bouygues en Free",
+        "DSL: ADSL-aanbieders en Starlink als alternatief",
+        "Grijs: Starlink en informatie over 4G en 5G",
+        "Extra: Nederlandse tv en vpn-diensten"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Waar de gegevens vandaan komen",
+    "tekst": "Adres en kaart komen van de Franse overheid, het aanbod van de aanbieders zelf.",
+    "items": [
+      "Adresbank van de Franse overheid",
+      "ARCEP, de kaart van uw verbinding",
+      "Overheidsinformatie over 4G en 5G",
+      "Sites van de aanbieders"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw uitkomst",
+    "teksten": [
+      "Er wordt niets bewaard.",
+      "Noteer de kleur op de kaart en de aanbieder die u kiest."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Internetverbinding"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "internetverbinding.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw adres gaat naar de adresbank van de Franse overheid en de ARCEP-kaart."
+    ],
+    [
+      "Controle",
+      "vraag de aanbieder zelf of de aansluiting op uw adres kan."
+    ]
+  ]
+}

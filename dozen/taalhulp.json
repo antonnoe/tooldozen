@@ -1,0 +1,99 @@
+{
+  "slug": "taalhulp",
+  "naam": "TaalHulp FR",
+  "kop": "Praktisch Frans, geen cursus maar wél hulp",
+  "belofte": "Kies je situatie en krijg de zinnen, tips en woorden die je nodig hebt, met uitspraak. Of zoek een begrip op.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "url": "https://taalhulp-fr.vercel.app/",
+  "categorie": "Taal",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "14 situaties",
+    "Begrippenkaarten",
+    "Met uitspraak",
+    "Werkt als app"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Zoekbalk",
+    "Ik ga ergens heen",
+    "Begrippen opzoeken",
+    "Begrippenkaarten",
+    "Mijn lijstjes"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Ik ga ergens heen",
+      "items": [
+        "Situaties als mairie, bank, dokter, auto en buren",
+        "Doelzinnen, taaltips en een voorbereidingschecklist",
+        "Tik op een zin voor uitspraak, of toon hem groot"
+      ]
+    },
+    {
+      "kop": "Een woord zoeken",
+      "items": [
+        "Begrippen per domein, zoeken zonder accenten",
+        "Kaart: Franse termen, wat het is, anders dan in NL",
+        "Zet kaarten op een lijstje, bijvoorbeeld voor de dokter"
+      ]
+    },
+    {
+      "kop": "Meenemen",
+      "items": [
+        "Lijstje afdrukken of naar jezelf sturen",
+        "Te installeren als app op je telefoon"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Van situatie tot begrip",
+    "tekst": "Elke kaart toont zijn bron. Alleen gecontroleerde kaarten worden getoond, bedragen staan er niet in.",
+    "items": [
+      "Situaties met doelzinnen en tips, gemaakt voor deze tool",
+      "Begrippenkaarten met bronvermelding",
+      "Woordenlijsten van Infofrankrijk en Nederlanders.fr"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Je lijstjes",
+    "teksten": [
+      "Lijstjes staan alleen op dit toestel.",
+      "Druk ze af of stuur ze naar jezelf."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "TaalHulp FR"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "taalhulp-fr.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "je lijstjes blijven op je eigen apparaat en gaan niet naar een server."
+    ],
+    [
+      "Geen vertaaladvies",
+      "bij officiële of juridische stukken: vraag een beëdigd vertaler of de instantie zelf."
+    ]
+  ],
+  "repo": "antonnoe/taalhulp-fr"
+}

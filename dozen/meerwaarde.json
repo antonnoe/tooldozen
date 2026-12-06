@@ -1,0 +1,97 @@
+{
+  "repo": "antonnoe/Plus-Value-Calculator",
+  "slug": "meerwaarde",
+  "naam": "Meerwaardecalculator",
+  "kop": "De belasting op uw winst bij verkoop van Frans vastgoed",
+  "belofte": "Vul koop en verkoop in en zie de plus-value immobilière: inkomstenbelasting, sociale lasten en surtaxe, met pdf-rapport.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://infofrankrijk.com/plus-value-calculator/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Pdf-rapport",
+    "Forfaits automatisch",
+    "Uitleg per veld",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Type en hoofdverblijf",
+    "Sociale lasten",
+    "Aankoop en verkrijging",
+    "Kosten en forfaits",
+    "Verkoop en verkoopkosten",
+    "Adres, optioneel",
+    "Berekening",
+    "Pdf-rapport"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat u invult",
+      "items": [
+        "Woning of bouwgrond, hoofdverblijf of niet",
+        "Gekocht, geërfd of geschonken, met de data",
+        "Kosten en verbeteringen, of de forfaits"
+      ]
+    },
+    {
+      "kop": "Wat u ziet",
+      "items": [
+        "Aftrek voor bezitsduur, bij inkomstenbelasting en sociale lasten",
+        "Uitsplitsing per heffing, met surtaxe en totaal",
+        "Keuze van het tarief sociale lasten bij De Ruyter"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "De financiële parameters en berekeningsgrondslagen komen uit Peil, het parameterregister van Communities Abroad.",
+    "items": [
+      "Tarief inkomstenbelasting op de meerwaarde",
+      "Aftrek per bezitsjaar, belasting en sociale lasten",
+      "Forfaits voor aankoopkosten en verbouwing",
+      "Surtaxe op hoge meerwaarden"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw rapport",
+    "teksten": [
+      "Download uw berekening als pdf of druk hem af.",
+      "De tool onthoudt niets na het sluiten."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Meerwaardecalculator FR"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/plus-value-calculator"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "alleen voor de pdf gaat uw invoer naar de server van de tool."
+    ],
+    [
+      "Indicatief",
+      "de notaris maakt de officiële berekening en aangifte."
+    ]
+  ],
+  "peil": "pv-regels.js"
+}

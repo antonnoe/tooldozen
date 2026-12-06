@@ -1,0 +1,100 @@
+{
+  "slug": "erfrechtgids",
+  "naam": "Erfrechtgids Frankrijk",
+  "kop": "Wonen en erven in Frankrijk: wat u moet regelen",
+  "belofte": "Uitleg over erfrecht, testament en rechtskeuze voor Nederlanders en Belgen, met een scanner in drie vragen.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://antonnoe.github.io/erfrecht-en-testament/",
+  "categorie": "Erfrecht",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "8 onderdelen",
+    "Scanner, 3 vragen",
+    "Wetsartikelen erbij",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Basisregel",
+    "Rechtskeuze",
+    "Testament",
+    "Samengesteld gezin",
+    "Erfgenaam in NL",
+    "Bewijs (EVE)",
+    "EU-gids (pdf)",
+    "Doe de check"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "De gids",
+      "items": [
+        "Welk erfrecht geldt, ook voor uw bezit in Nederland",
+        "Rechtskeuze en testament, met de drie routes",
+        "Samengestelde gezinnen en de 60% val bij stiefkinderen"
+      ]
+    },
+    {
+      "kop": "Erven en bewijzen",
+      "items": [
+        "Erven uit Frankrijk als u in Nederland woont",
+        "De Europese erfrechtverklaring voor de bank"
+      ]
+    },
+    {
+      "kop": "Erfrecht Scanner",
+      "tekst": "Drie vragen over woonplaats, burgerlijke staat en kinderen, met direct uw grootste risico's."
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "De financiële parameters en berekeningsgrondslagen komen uit Peil, het parameterregister van Communities Abroad.",
+    "items": [
+      "Erfdeel en woonrecht van de langstlevende",
+      "Vrijstellingen en tarieven, ook voor stiefkinderen",
+      "Aftrek per kind en per ouder",
+      "Wetsartikelen en EU-verordening 650/2012"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw antwoorden",
+    "teksten": [
+      "De scanner bewaart niets.",
+      "De EU-gids download u als pdf bij Europa.eu."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Erfrechtgids Frankrijk & Scanner"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "antonnoe.github.io/erfrecht-en-testament"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw antwoorden in de scanner blijven in uw browser en gaan niet naar een server."
+    ],
+    [
+      "Geen fiscaal advies",
+      "de scanner geeft een eerste indicatie, bespreek uw situatie met een notaris."
+    ]
+  ],
+  "repo": "antonnoe/erfrecht-en-testament",
+  "peil": "index.html"
+}

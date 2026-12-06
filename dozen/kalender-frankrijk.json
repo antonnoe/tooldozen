@@ -1,0 +1,89 @@
+{
+  "slug": "kalender-frankrijk",
+  "naam": "Kalender Frankrijk",
+  "kop": "De data die ertoe doen voor Nederlanders en Belgen in Frankrijk",
+  "belofte": "Feestdagen, schoolvakanties, fiscale data, betaaldagen en meer in één kalender, ook voor je eigen agenda-app.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "url": "https://infofrankrijk.com/kalender-frankrijk/",
+  "categorie": "Dagelijks leven",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Maand en week",
+    "Eigen agenda-app",
+    "Bron per datum",
+    "Dagelijks ververst"
+  ],
+  "stappenTitel": "Zo gebruik je het",
+  "stappen": [
+    "Kies maand of week",
+    "Filter op rubriek",
+    "Klik voor details",
+    "Zet in je agenda"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Rubrieken",
+      "items": [
+        "Fiscale kalender, uitkeringen en pensioen",
+        "Feestdagen en ponts, school en gezin",
+        "Wonen en seizoen, zorg, stemmen en Nederland",
+        "Franse tradities, verenigingen, moestuin"
+      ]
+    },
+    {
+      "kop": "Bij elke datum",
+      "tekst": "De bron en de datum van controle. Een datum die niet vaststaat, heet gebruikelijk."
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Officiële bronnen en eigen jaarkalender",
+    "tekst": "Google-kalenders zijn alleen een aanvulling, nooit de enige bron van een wettelijke feestdag.",
+    "items": [
+      "calendrier.api.gouv.fr, feestdagen",
+      "data.education.gouv.fr, schoolvakanties",
+      "Fiscale kalender Frankrijk van Infofrankrijk",
+      "Eigen jaarkalender, met bron per datum"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "In je eigen agenda",
+    "teksten": [
+      "Zet een rubriek of de hele kalender als abonnement in je agenda-app.",
+      "Hij werkt zichzelf bij."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Kalender Frankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/kalender-frankrijk"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "de kalender slaat niets op in je browser."
+    ],
+    [
+      "Geen fiscaal advies",
+      "de fiscale data zijn een hulpmiddel, controleer ze bij de officiële bron."
+    ]
+  ],
+  "repo": "antonnoe/kalender-frankrijk"
+}

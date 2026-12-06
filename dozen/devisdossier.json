@@ -1,0 +1,94 @@
+{
+  "repo": "antonnoe/devisdossier-frankrijk",
+  "slug": "devisdossier",
+  "naam": "DevisDossier",
+  "kop": "De zakelijke transactie in Frankrijk, van offerte tot betaling",
+  "belofte": "Controleer factuur, offerte en oplevering, en kies de juiste stap bij een betaling die uitblijft.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://infofrankrijk.com/zakelijke-transactie-van-offerte-tot-incasso/",
+  "categorie": "Ondernemen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "3 checklists",
+    "Incassoroute",
+    "Officiële modellen",
+    "Zonder account"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Factuurcheck",
+    "Offertecheck",
+    "Opleveringscheck",
+    "Incassoroute",
+    "Modelbrieven",
+    "Bronnen"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Controleren",
+      "items": [
+        "Factuur: verplichte vermeldingen en B2B-risico's",
+        "Offerte: akkoord, prijsopbouw en bewijswaarde",
+        "Oplevering: réserves, hersteltermijn en bijlagen"
+      ]
+    },
+    {
+      "kop": "Betalen en incasseren",
+      "items": [
+        "Incassoroute: relance, mise en demeure, procedure",
+        "Links naar de officiële modelbrieven van Service-Public",
+        "De tool schrijft zelf geen brieven, tegen juridische fouten"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Officiële Franse bronnen",
+    "tekst": "Bij de controles staat de bron. Het bronregister toont wanneer ze zijn nagelopen.",
+    "items": [
+      "Service-Public Entreprendre",
+      "INC, overzicht van de devis-regels",
+      "Légifrance",
+      "DGCCRF, misleidende praktijken"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Niets bewaard",
+    "teksten": [
+      "Er is geen account en er wordt niets opgeslagen.",
+      "Noteer de uitkomst zelf."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "DevisDossier Frankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/zakelijke-transactie-van-offerte-tot-incasso"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "geen account en geen opslag van persoonsgegevens."
+    ],
+    [
+      "Geen advies",
+      "vraag bij hoge bedragen of betwisting een Franse jurist."
+    ]
+  ]
+}

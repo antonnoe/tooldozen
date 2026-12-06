@@ -1,0 +1,93 @@
+{
+  "repo": "antonnoe/vastgoed-analyse",
+  "slug": "vastgoed-analyse",
+  "naam": "Vastgoed analyseren",
+  "kop": "Prijzen en risico's per adres, uit officiële gegevens",
+  "belofte": "Zoek een adres en zie de prijs per m², de risico's, het perceel en de bestemming, plus energie en internet in de buurt.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://infofrankrijk.com/vastgoed-in-frankrijk-analyseren-per-adres-prijzen-risicos-dpe-plu/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Prijs per m²",
+    "Risico's per adres",
+    "Officiële gegevens",
+    "Zonder account"
+  ],
+  "stappenTitel": "Tabbladen",
+  "stappen": [
+    "Overzicht",
+    "Prijzen",
+    "Risico's",
+    "Kadaster",
+    "Energie"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Zoek een adres",
+      "items": [
+        "Adres opzoeken via de Franse adressendatabase (BAN)",
+        "Prijzen: mediaan per m² binnen 5 km, vanaf 10 verkopen"
+      ]
+    },
+    {
+      "kop": "Wat u ziet",
+      "items": [
+        "Risico's: overstroming, aardbeving, radon, klei, SEVESO",
+        "Perceel, sectie en bestemmingsplan (PLU), waar bekend",
+        "Energielabels in de buurt en internetdekking",
+        "Geen losse verkopen: alleen statistiek"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Officiële gegevens",
+    "tekst": "Is een bron niet bereikbaar, dan staat dat er, nooit als 'geen risico'.",
+    "items": [
+      "Verkopen: DVF (data.gouv.fr)",
+      "Risico's: Géorisques",
+      "Perceel en plan: IGN en Géoportail de l'Urbanisme",
+      "Energie en internet: ADEME en ARCEP"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Niets bewaard",
+    "teksten": [
+      "Het dashboard bewaart niets en logt geen adressen.",
+      "Open de officiële rapporten via de links."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Vastgoed Analyse Dashboard"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/vastgoed-in-frankrijk-analyseren-per-adres-prijzen-risicos-dpe-plu"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "adressen worden niet bewaard of gelogd."
+    ],
+    [
+      "Geen taxatie",
+      "de prijs per m² is een indicatie, geen waardebepaling."
+    ]
+  ]
+}

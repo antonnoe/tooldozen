@@ -1,0 +1,93 @@
+{
+  "repo": "antonnoe/controle-technique-zoeker",
+  "slug": "keuringscentra",
+  "naam": "Keuringscentra",
+  "kop": "Zoek een contrôle technique-station en vergelijk de tarieven",
+  "belofte": "Zoek op postcode, plaats of regio en vergelijk de prijs van keuring en contre-visite per voertuig en brandstof.",
+  "aanspreek": "u",
+  "status": "gratis",
+  "url": "https://controle-technique-zoeker.vercel.app/",
+  "categorie": "Auto",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Open data",
+    "Prijzen per voertuig",
+    "Sorteren op prijs",
+    "Gegevens per station"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Plaats of postcode",
+    "Regio",
+    "Voertuig",
+    "Brandstof",
+    "Maximumprijs",
+    "Sorteren"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Zoeken en filteren",
+      "items": [
+        "Postcode, begin van een postcode of plaatsnaam",
+        "Regio, voertuigtype en brandstof",
+        "Maximumprijs van 50 tot 100 euro"
+      ]
+    },
+    {
+      "kop": "Per keuringsstation",
+      "items": [
+        "Tarief van de keuring en van de contre-visite",
+        "Adres, telefoonnummer en website, als bekend",
+        "Sorteren op prijs, naam of postcode"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Open data van de overheid",
+    "tekst": "De tarieven komen rechtstreeks uit de open data van de Franse overheid.",
+    "items": [
+      "data.economie.gouv.fr",
+      "Dataset prix-controle-technique",
+      "Opgehaald op het moment van zoeken"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Uw zoekopdracht",
+    "teksten": [
+      "Er wordt niets bewaard.",
+      "Telefoon en website staan bij elk station, om te bellen."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Keuringscentra Frankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "controle-technique-zoeker.vercel.app"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "uw zoekopdracht gaat alleen naar de open data van de Franse overheid."
+    ],
+    [
+      "Tarieven",
+      "bel het station voor het actuele tarief en een afspraak."
+    ]
+  ]
+}
