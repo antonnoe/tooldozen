@@ -60,31 +60,28 @@
 .df-knop{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:16px;background:var(--bordeaux);color:#fff;font:700 12px Poppins,system-ui,sans-serif;text-decoration:none}
 .draai-hint.weg{opacity:0}
 @media (prefers-reduced-motion:reduce){.doos-blok{transition:none}}
-/* Premiumdoos: zwart en bordeaux met bladgoud en glans. */
-.premium .kant{background:linear-gradient(150deg,#160404 0%,#3a0909 45%,#6b0000 100%);border:1px solid #b8912a;color:#f6ece8}
-.premium .kant::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 44%,rgba(255,255,255,.04) 50%,transparent 62%);background-size:260% 100%;animation:glans 6s ease-in-out infinite}
+/* Premiumdoos: glanzend zwart met bladgoud, contrast met de bordeaux dozen en de lichte kast. */
+.premium .kant{background:linear-gradient(150deg,#050505 0%,#1b1b1d 55%,#0b0b0c 100%);border:1px solid #c9a23a;color:#f3f0e8}
+.premium .kant::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 44%,rgba(255,255,255,.05) 50%,transparent 62%);background-size:260% 100%;animation:glans 6s ease-in-out infinite}
 @keyframes glans{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
-.premium .voor-tekst,.premium .kant-achter,.premium .kant-links,.premium .kant-rechts{border-top-color:#d4af37}
-.premium .naam,.premium .kant h2,.premium .boven-naam{background:linear-gradient(100deg,#9c7a1c,#f7e7a1 35%,#d4af37 55%,#fff4c9 70%,#b8912a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.premium .merk,.premium .strook-kop{color:#e9cf7a !important}
+.premium .voor-tekst,.premium .kant-achter,.premium .kant-links,.premium .kant-rechts{border-top:10px solid #d4af37}
+.premium .naam,.premium .kant h2,.premium .kant-boven .boven-naam{background:linear-gradient(100deg,#a8831f,#fbefb4 35%,#d4af37 55%,#fff6d2 70%,#b8912a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.premium .merk{color:#d9bf6c !important}
 .premium .bouwjaar{border-color:#d4af37;color:#f1d98a}
 .premium .kop,.premium .inhoud h3,.premium .typeplaatje strong,.premium .regels strong{color:#fff}
-.premium :where(.kant p),.premium .belofte,.premium .inhoud ul,.premium .typeplaatje,.premium .regels p{color:#efe3dc}
-.premium .badges li{background:rgba(212,175,55,.16);color:#f7e7a1;border:1px solid rgba(212,175,55,.55)}
-.premium .voor-strook{background:linear-gradient(160deg,#0b0202,#2a0606)}
-.premium .stappen li span{border-color:#d4af37;color:#f1d98a}
-.premium .kant-boven{background:radial-gradient(circle at 30% 20%,#4a0d0d,#0e0202)}
-.premium .kant-onder{background:linear-gradient(150deg,#1c0505,#3a0909)}
-.premium .regels{border-top-color:rgba(212,175,55,.4)}
+.premium :where(.kant p),.premium .belofte,.premium .inhoud ul,.premium .typeplaatje,.premium .regels p{color:#e8e3d6}
+.premium .badges li{background:rgba(212,175,55,.14);color:#f7e7a1;border:1px solid rgba(212,175,55,.6)}
+.premium .voor-strook{background:linear-gradient(160deg,#f7e7a1,#d4af37 45%,#a8831f)}
+.premium .strook-kop{color:#1b1b1d !important}
+.premium .stappen li{color:#111}
+.premium .stappen li span{border-color:#111;color:#111}
+.premium .kant-boven{background:radial-gradient(circle at 30% 20%,#2a2a2d,#050505)}
+.premium .kant-onder{background:linear-gradient(150deg,#0b0b0c,#1b1b1d)}
+.premium .regels{border-top-color:rgba(212,175,55,.45)}
 .premium .regels a{color:#f1d98a}
-.zegel.ster{background:radial-gradient(circle at 35% 30%,#fff4c9,#d4af37 45%,#8a6a16);box-shadow:0 0 0 3px rgba(212,175,55,.35),0 4px 12px rgba(0,0,0,.5);color:#3a0909}
+.zegel.ster{background:radial-gradient(circle at 35% 30%,#2a2a2d,#050505 70%);box-shadow:0 0 0 3px #d4af37,0 4px 12px rgba(0,0,0,.5);color:#f1d98a}
 .zegel.ster b{font-size:16px}
-.premium-pagina{background:radial-gradient(circle at 50% 30%,#3a0909,#0e0202 70%)}
-.premium-pagina h1{background:linear-gradient(100deg,#9c7a1c,#f7e7a1 40%,#d4af37 60%,#fff4c9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.premium-pagina .sub{color:#efe3dc}
-.premium-pagina .doos-knoppen button{background:transparent;border-color:#d4af37;color:#f1d98a}
-.premium-pagina .doos-knoppen button[aria-pressed="true"]{background:#d4af37;color:#3a0909}
-.premium-pagina .knop-open{background:linear-gradient(100deg,#b8912a,#f7e7a1 50%,#d4af37);color:#3a0909}
-.premium-pagina .draai-hint{color:#f1d98a}
+.premium-pagina .doos-knoppen button{border-color:#1b1b1d;color:#1b1b1d}
+.premium-pagina .doos-knoppen button[aria-pressed="true"]{background:#1b1b1d;color:#f1d98a}
+.premium-pagina .knop-open{background:linear-gradient(100deg,#1b1b1d,#050505);color:#f1d98a;box-shadow:inset 0 0 0 2px #d4af37}
 @media (prefers-reduced-motion:reduce){.premium .kant::after{animation:none}}
-.premium-pagina .icoon-360 text{stroke:#1a0404}
