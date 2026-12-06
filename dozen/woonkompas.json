@@ -1,9 +1,9 @@
 {
   "slug": "woonkompas",
   "naam": "Woonkompas",
-  "kop": "Verken waar u wilt leven. Ontdek welke woning daarbij past.",
+  "kop": "Verken waar je wilt leven. Ontdek welke woning daarbij past.",
   "belofte": "Van leefwensen naar een concrete woonplek, in zeven stappen tot aan de klussen.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://franse-zoekhulp.vercel.app/",
   "categorie": "Wonen",
@@ -28,7 +28,7 @@
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Waar wilt u wonen",
+      "kop": "Waar wil je wonen",
       "items": [
         "Leefwensen: woonomgeving, reistijd, ziekenhuis, glasvezel, hitte, winter",
         "Regioverkenning op voorzieningen in bijna 35.000 gemeenten",
@@ -59,9 +59,9 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw plan, uw bestand",
+    "titel": "Je plan, je bestand",
     "teksten": [
-      "Bewaar op dit apparaat of download uw plan als bestand. U kiest zelf wanneer."
+      "Bewaar op dit apparaat of download je plan als bestand. Je kiest zelf wanneer."
     ]
   },
   "typeplaatje": [
@@ -89,11 +89,11 @@
   "regels": [
     [
       "Privacy",
-      "uw gegevens blijven op uw eigen apparaat."
+      "je gegevens blijven op je eigen apparaat."
     ],
     [
       "Geen advies",
-      "controleer wat u vindt altijd op de huizensite, bij de officiële bron en bij een deskundige."
+      "controleer wat je vindt altijd op de huizensite, bij de officiële bron en bij een deskundige."
     ]
   ],
   "repo": "antonnoe/franse-zoekhulp"

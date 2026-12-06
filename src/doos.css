@@ -40,7 +40,7 @@
 .inhoud ul,.kant-links ul{padding-left:17px;font:400 12.5px/1.45 Mulish,system-ui,sans-serif;color:#333}
 :where(.kant p){font:400 12.5px/1.45 Mulish,system-ui,sans-serif;color:#333}
 .stand{margin-top:auto !important;padding:8px 10px;background:var(--tint);border-radius:6px;font-weight:700 !important;color:var(--bordeaux) !important}
-.boven-naam{font:700 30px Poppins,system-ui,sans-serif;color:#fff}
+.kant-boven .boven-naam{font:700 30px Poppins,system-ui,sans-serif;color:#fff}
 .boven-lijn{width:64px;height:3px;background:var(--goud)}
 .kant-boven p{color:#fff;font:600 14px Mulish,system-ui,sans-serif}
 .knop-abonnee{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:22px;background:var(--goud);color:var(--bordeaux);font:700 15px Poppins,system-ui,sans-serif;text-decoration:none}
@@ -60,3 +60,31 @@
 .df-knop{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:16px;background:var(--bordeaux);color:#fff;font:700 12px Poppins,system-ui,sans-serif;text-decoration:none}
 .draai-hint.weg{opacity:0}
 @media (prefers-reduced-motion:reduce){.doos-blok{transition:none}}
+/* Premiumdoos: zwart en bordeaux met bladgoud en glans. */
+.premium .kant{background:linear-gradient(150deg,#160404 0%,#3a0909 45%,#6b0000 100%);border:1px solid #b8912a;color:#f6ece8}
+.premium .kant::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 44%,rgba(255,255,255,.04) 50%,transparent 62%);background-size:260% 100%;animation:glans 6s ease-in-out infinite}
+@keyframes glans{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+.premium .voor-tekst,.premium .kant-achter,.premium .kant-links,.premium .kant-rechts{border-top-color:#d4af37}
+.premium .naam,.premium .kant h2,.premium .boven-naam{background:linear-gradient(100deg,#9c7a1c,#f7e7a1 35%,#d4af37 55%,#fff4c9 70%,#b8912a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.premium .merk,.premium .strook-kop{color:#e9cf7a !important}
+.premium .bouwjaar{border-color:#d4af37;color:#f1d98a}
+.premium .kop,.premium .inhoud h3,.premium .typeplaatje strong,.premium .regels strong{color:#fff}
+.premium :where(.kant p),.premium .belofte,.premium .inhoud ul,.premium .typeplaatje,.premium .regels p{color:#efe3dc}
+.premium .badges li{background:rgba(212,175,55,.16);color:#f7e7a1;border:1px solid rgba(212,175,55,.55)}
+.premium .voor-strook{background:linear-gradient(160deg,#0b0202,#2a0606)}
+.premium .stappen li span{border-color:#d4af37;color:#f1d98a}
+.premium .kant-boven{background:radial-gradient(circle at 30% 20%,#4a0d0d,#0e0202)}
+.premium .kant-onder{background:linear-gradient(150deg,#1c0505,#3a0909)}
+.premium .regels{border-top-color:rgba(212,175,55,.4)}
+.premium .regels a{color:#f1d98a}
+.zegel.ster{background:radial-gradient(circle at 35% 30%,#fff4c9,#d4af37 45%,#8a6a16);box-shadow:0 0 0 3px rgba(212,175,55,.35),0 4px 12px rgba(0,0,0,.5);color:#3a0909}
+.zegel.ster b{font-size:16px}
+.premium-pagina{background:radial-gradient(circle at 50% 30%,#3a0909,#0e0202 70%)}
+.premium-pagina h1{background:linear-gradient(100deg,#9c7a1c,#f7e7a1 40%,#d4af37 60%,#fff4c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.premium-pagina .sub{color:#efe3dc}
+.premium-pagina .doos-knoppen button{background:transparent;border-color:#d4af37;color:#f1d98a}
+.premium-pagina .doos-knoppen button[aria-pressed="true"]{background:#d4af37;color:#3a0909}
+.premium-pagina .knop-open{background:linear-gradient(100deg,#b8912a,#f7e7a1 50%,#d4af37);color:#3a0909}
+.premium-pagina .draai-hint{color:#f1d98a}
+@media (prefers-reduced-motion:reduce){.premium .kant::after{animation:none}}
+.premium-pagina .icoon-360 text{stroke:#1a0404}

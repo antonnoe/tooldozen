@@ -4,7 +4,7 @@
   "naam": "Locatieanalyse",
   "kop": "Is dit een plek om te bouwen? Check bestemming en risico's",
   "belofte": "Zoek een adres of klik op de kaart en zie perceel, bestemmingsplan en risico's, uit officiële Franse gegevens.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://infofrankrijk.com/locatie-en-omgevingsanalyse/",
   "categorie": "Wonen",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "kop": "Wat u ziet",
+      "kop": "Wat je ziet",
       "items": [
         "Perceel en gemeente uit het kadaster",
         "Zone in het bestemmingsplan (PLU), waar beschikbaar",
@@ -59,7 +59,7 @@
     "label": "Bewaren",
     "titel": "Niets bewaard",
     "teksten": [
-      "De tool bewaart niets. Noteer uw bevindingen zelf,",
+      "De tool bewaart niets. Noteer je bevindingen zelf,",
       "of open de officiële rapporten via de links."
     ]
   },

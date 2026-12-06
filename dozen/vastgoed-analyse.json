@@ -4,7 +4,7 @@
   "naam": "Vastgoed analyseren",
   "kop": "Prijzen en risico's per adres, uit officiële gegevens",
   "belofte": "Zoek een adres en zie de prijs per m², de risico's, het perceel en de bestemming, plus energie en internet in de buurt.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://infofrankrijk.com/vastgoed-in-frankrijk-analyseren-per-adres-prijzen-risicos-dpe-plu/",
   "categorie": "Wonen",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "kop": "Wat u ziet",
+      "kop": "Wat je ziet",
       "items": [
         "Risico's: overstroming, aardbeving, radon, klei, SEVESO",
         "Perceel, sectie en bestemmingsplan (PLU), waar bekend",

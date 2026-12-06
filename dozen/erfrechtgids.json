@@ -1,9 +1,9 @@
 {
   "slug": "erfrechtgids",
   "naam": "Erfrechtgids Frankrijk",
-  "kop": "Wonen en erven in Frankrijk: wat u moet regelen",
+  "kop": "Wonen en erven in Frankrijk: wat je moet regelen",
   "belofte": "Uitleg over erfrecht, testament en rechtskeuze voor Nederlanders en Belgen, met een scanner in drie vragen.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://antonnoe.github.io/erfrecht-en-testament/",
   "categorie": "Erfrecht",
@@ -31,7 +31,7 @@
     {
       "kop": "De gids",
       "items": [
-        "Welk erfrecht geldt, ook voor uw bezit in Nederland",
+        "Welk erfrecht geldt, ook voor je bezit in Nederland",
         "Rechtskeuze en testament, met de drie routes",
         "Samengestelde gezinnen en de 60% val bij stiefkinderen"
       ]
@@ -39,13 +39,13 @@
     {
       "kop": "Erven en bewijzen",
       "items": [
-        "Erven uit Frankrijk als u in Nederland woont",
+        "Erven uit Frankrijk als je in Nederland woont",
         "De Europese erfrechtverklaring voor de bank"
       ]
     },
     {
       "kop": "Erfrecht Scanner",
-      "tekst": "Drie vragen over woonplaats, burgerlijke staat en kinderen, met direct uw grootste risico's."
+      "tekst": "Drie vragen over woonplaats, burgerlijke staat en kinderen, met direct je grootste risico's."
     }
   ],
   "bron": {
@@ -61,10 +61,10 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw antwoorden",
+    "titel": "Je antwoorden",
     "teksten": [
       "De scanner bewaart niets.",
-      "De EU-gids download u als pdf bij Europa.eu."
+      "De EU-gids download je als pdf bij Europa.eu."
     ]
   },
   "typeplaatje": [
@@ -88,11 +88,11 @@
   "regels": [
     [
       "Privacy",
-      "uw antwoorden in de scanner blijven in uw browser en gaan niet naar een server."
+      "je antwoorden in de scanner blijven in je browser en gaan niet naar een server."
     ],
     [
       "Geen fiscaal advies",
-      "de scanner geeft een eerste indicatie, bespreek uw situatie met een notaris."
+      "de scanner geeft een eerste indicatie, bespreek je situatie met een notaris."
     ]
   ],
   "repo": "antonnoe/erfrecht-en-testament",

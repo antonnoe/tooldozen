@@ -2,9 +2,9 @@
   "repo": "antonnoe/fr-auto-import-tool",
   "slug": "auto-importeren",
   "naam": "Auto importeren",
-  "kop": "Uw Nederlandse auto inschrijven in Frankrijk, stap voor stap",
-  "belofte": "Beantwoord een korte intake en zie uw route, wat eerst moet, de documenten en een voorzichtige kostenschatting.",
-  "aanspreek": "u",
+  "kop": "Jouw Nederlandse auto inschrijven in Frankrijk, stap voor stap",
+  "belofte": "Beantwoord een korte intake en zie je route, wat eerst moet, de documenten en een voorzichtige kostenschatting.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://fr-auto-import-tool.vercel.app/",
   "categorie": "Auto",
@@ -18,15 +18,15 @@
   ],
   "stappenTitel": "Stappen",
   "stappen": [
-    "Uw situatie",
-    "Uw route",
+    "Je situatie",
+    "Je route",
     "Voertuiggegevens",
     "Kostenschatting"
   ],
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Uw situatie en route",
+      "kop": "Je situatie en route",
       "items": [
         "Personenauto, camper tot 3,5 ton of aanhanger",
         "Zelf indienen, via een professional of eerst hulp zoeken",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "kop": "Voor uw dossier",
+      "kop": "Voor je dossier",
       "items": [
         "Per stap: wat, waar, documenten en veelgemaakte fout",
         "Mail- en telefoonteksten in het Frans",
@@ -54,7 +54,7 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw antwoorden",
+    "titel": "Je antwoorden",
     "teksten": [
       "Er is geen opslaan of pdf.",
       "Kopieer de Franse teksten en noteer de stappen zelf."
@@ -85,11 +85,11 @@
   "regels": [
     [
       "Privacy",
-      "er is geen database en geen eigen server voor uw antwoorden."
+      "er is geen database en geen eigen server voor je antwoorden."
     ],
     [
       "Geen garantie",
-      "controleer uw dossier altijd bij ANTS of de belastingdienst."
+      "controleer je dossier altijd bij ANTS of de belastingdienst."
     ]
   ]
 }

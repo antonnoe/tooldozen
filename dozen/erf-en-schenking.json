@@ -1,9 +1,9 @@
 {
   "slug": "erf-en-schenking",
   "naam": "Erf en schenking",
-  "kop": "Wat betekent uw situatie voor Franse erf- en schenkbelasting?",
+  "kop": "Wat betekent je situatie voor Franse erf- en schenkbelasting?",
   "belofte": "Scenariotool voor een Frans-Nederlandse situatie: van gezin en vermogen naar een doorgerekend scenario en rapport.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://antonnoe.github.io/erf-en-schenkingsrecht-nl-fr/",
   "categorie": "Erfrecht",
@@ -27,18 +27,18 @@
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Wat u invult",
+      "kop": "Wat je invult",
       "items": [
         "Gezin, woonland en banden met Frankrijk",
         "Indicatief vermogen, wensen en testament"
       ]
     },
     {
-      "kop": "Wat u terugkrijgt",
+      "kop": "Wat je terugkrijgt",
       "items": [
         "Een scenario met Franse tarieven en aftrek",
         "Vergelijking met de gunstigste verdeling",
-        "Controles en waarschuwingen bij uw situatie"
+        "Controles en waarschuwingen bij je situatie"
       ]
     },
     {
@@ -58,9 +58,9 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw scenario",
+    "titel": "Je scenario",
     "teksten": [
-      "Uw invoer blijft in uw eigen browser.",
+      "Je invoer blijft in je eigen browser.",
       "Maak een pdf van het rapport."
     ]
   },
@@ -85,7 +85,7 @@
   "regels": [
     [
       "Privacy",
-      "uw invoer blijft in uw eigen browser en gaat niet naar een server."
+      "je invoer blijft in je eigen browser en gaat niet naar een server."
     ],
     [
       "Geen fiscaal advies",

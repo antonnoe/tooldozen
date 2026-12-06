@@ -1,9 +1,9 @@
 {
   "slug": "emigratie-check",
   "naam": "Scenario Check",
-  "kop": "Is uw verhuizing naar Frankrijk goed voorbereid?",
-  "belofte": "Beantwoord 19 vragen en zie uw risicoprofiel, met per aandachtspunt een aanbevolen actie.",
-  "aanspreek": "u",
+  "kop": "Is je verhuizing naar Frankrijk goed voorbereid?",
+  "belofte": "Beantwoord 19 vragen en zie je risicoprofiel, met per aandachtspunt een aanbevolen actie.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://antonnoe.github.io/emigreren-naar-frankrijk-beslisboom/",
   "categorie": "Verhuizen",
@@ -35,10 +35,10 @@
       ]
     },
     {
-      "kop": "Wat u terugkrijgt",
+      "kop": "Wat je terugkrijgt",
       "items": [
         "Een uitkomst: groen, oranje of rood",
-        "De aandachtspunten waar uw antwoorden op wijzen",
+        "De aandachtspunten waar je antwoorden op wijzen",
         "Aanbevolen acties, soms met een link naar een tool"
       ]
     },
@@ -50,7 +50,7 @@
   "bron": {
     "label": "Bronnen",
     "titel": "Zeven vaste regels",
-    "tekst": "Geen officiële gegevens: de uitkomst volgt uit zeven regels die uw antwoorden combineren.",
+    "tekst": "Geen officiële gegevens: de uitkomst volgt uit zeven regels die je antwoorden combineren.",
     "items": [
       "Verwijst door naar het Financieel Kompas",
       "Verwijst door naar het Zorgkompas",
@@ -60,10 +60,10 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw uitkomst",
+    "titel": "Je uitkomst",
     "teksten": [
       "Er wordt niets opgeslagen of verzonden.",
-      "Noteer uw uitkomst zelf."
+      "Noteer je uitkomst zelf."
     ]
   },
   "typeplaatje": [
@@ -87,11 +87,11 @@
   "regels": [
     [
       "Privacy",
-      "uw antwoorden blijven op uw scherm en gaan niet naar een server."
+      "je antwoorden blijven op je scherm en gaan niet naar een server."
     ],
     [
       "Geen advies",
-      "een eerste check, bespreek uw plannen met een deskundige."
+      "een eerste check, bespreek je plannen met een deskundige."
     ]
   ],
   "repo": "antonnoe/emigreren-naar-frankrijk-beslisboom"

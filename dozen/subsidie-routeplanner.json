@@ -2,9 +2,9 @@
   "repo": "antonnoe/energiebesparing-subsidie-en-fiscale-regelingen",
   "slug": "subsidie-routeplanner",
   "naam": "Subsidie-routeplanner",
-  "kop": "Welk loket, in welke volgorde, voor uw energierenovatie",
-  "belofte": "Een pre-check voor MaPrimeRénov', CEE, éco-PTZ en btw 5,5%: wat past, wat mag combineren en waar meldt u zich.",
-  "aanspreek": "u",
+  "kop": "Welk loket, in welke volgorde, voor je energierenovatie",
+  "belofte": "Een pre-check voor MaPrimeRénov', CEE, éco-PTZ en btw 5,5%: wat past, wat mag combineren en waar je je meldt.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://antonnoe.github.io/energiebesparing-subsidie-en-fiscale-regelingen/",
   "categorie": "Wonen",
@@ -56,10 +56,10 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw actieplan",
+    "titel": "Je actieplan",
     "teksten": [
-      "Uw invoer blijft in uw eigen browser.",
-      "Het actieplan kopieert u met één klik als tekst."
+      "Je invoer blijft in je eigen browser.",
+      "Het actieplan kopieer je met één klik als tekst."
     ]
   },
   "typeplaatje": [
@@ -83,7 +83,7 @@
   "regels": [
     [
       "Privacy",
-      "uw postcode gaat alleen naar de gemeentelijst van de Franse overheid."
+      "je postcode gaat alleen naar de gemeentelijst van de Franse overheid."
     ],
     [
       "Geen garantie",

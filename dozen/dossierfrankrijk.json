@@ -1,0 +1,43 @@
+{
+  "slug": "dossierfrankrijk",
+  "concept": true,
+  "naam": "Mijn Dossier Frankrijk",
+  "kop": "Je persoonlijke dossier voor wonen in Frankrijk",
+  "belofte": "Bewaar adviezen, artikelen, notities en taken per thema. Het dossier let op deadlines, verouderde informatie en tegenstrijdigheden.",
+  "aanspreek": "je",
+  "status": "premium",
+  "prijs": "€ 49 per jaar inclusief btw",
+  "url": "https://www.dossierfrankrijk.nl/",
+  "categorie": "Archief",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": ["Voorportaal", "Geijkt op Peil", "Data in de EU", "Zonder wachtwoord"],
+  "stappenTitel": "Zes thema's",
+  "stappen": ["Wonen & Vastgoed", "Geld & Belasting", "Ondernemen", "Verzekeren", "Gezondheid & Zorg", "Bureaucratie & Papieren"],
+  "stappenVanaf": 1,
+  "inhoud": [
+    { "kop": "Alles op één plek", "items": ["Artikelen, links, notities en taken met deadline", "Uit Café Claude, Financieel Kompas en Nedergids, of zelf toegevoegd", "Nieuw binnen? Eerst het Voorportaal, jij kiest het thema"] },
+    { "kop": "Het dossier let op", "items": ["Deadlines oranje binnen 14 dagen, rood als ze verlopen", "Bolletjes tonen hoe oud een item is", "Melding als een waarde in Peil verandert"] },
+    { "kop": "Assistent op verzoek", "items": ["Helpt ordenen, beslist niets zelf", "Geen juridisch, fiscaal of medisch advies"] }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "Cijfers komen uit Peil, met bron en controledatum. Verandert een waarde, dan zie je dat bij het item en vernieuw je het via de bron."
+  },
+  "bewaren": {
+    "label": "Veilig",
+    "titel": "Veilig bewaard",
+    "teksten": ["Database in Ierland, binnen de EU, onder de AVG.", "Inloggen met een eenmalige link per e-mail.", "Niet verkocht, geen advertenties, niemand kijkt in je dossier."]
+  },
+  "typeplaatje": [
+    ["Product", "DossierFrankrijk"],
+    ["Bouwjaar", "2026, model 2027"],
+    ["Uitgever", "Communities Abroad"],
+    ["Adres", "dossierfrankrijk.nl"]
+  ],
+  "regels": [
+    ["Na opzegging", "je dossier blijft leesbaar en doorzoekbaar."],
+    ["Geen advies", "de assistent helpt ordenen, niet beslissen."]
+  ]
+}

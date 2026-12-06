@@ -2,9 +2,9 @@
   "repo": "antonnoe/Plus-Value-Calculator",
   "slug": "meerwaarde",
   "naam": "Meerwaardecalculator",
-  "kop": "De belasting op uw winst bij verkoop van Frans vastgoed",
+  "kop": "De belasting op je winst bij verkoop van Frans vastgoed",
   "belofte": "Vul koop en verkoop in en zie de plus-value immobilière: inkomstenbelasting, sociale lasten en surtaxe, met pdf-rapport.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://infofrankrijk.com/plus-value-calculator/",
   "categorie": "Wonen",
@@ -30,7 +30,7 @@
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Wat u invult",
+      "kop": "Wat je invult",
       "items": [
         "Woning of bouwgrond, hoofdverblijf of niet",
         "Gekocht, geërfd of geschonken, met de data",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "kop": "Wat u ziet",
+      "kop": "Wat je ziet",
       "items": [
         "Aftrek voor bezitsduur, bij inkomstenbelasting en sociale lasten",
         "Uitsplitsing per heffing, met surtaxe en totaal",
@@ -59,9 +59,9 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw rapport",
+    "titel": "Je rapport",
     "teksten": [
-      "Download uw berekening als pdf of druk hem af.",
+      "Download je berekening als pdf of druk hem af.",
       "De tool onthoudt niets na het sluiten."
     ]
   },
@@ -86,7 +86,7 @@
   "regels": [
     [
       "Privacy",
-      "alleen voor de pdf gaat uw invoer naar de server van de tool."
+      "alleen voor de pdf gaat je invoer naar de server van de tool."
     ],
     [
       "Indicatief",

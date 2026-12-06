@@ -12,6 +12,7 @@ const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augus
 const datumNL = (iso) => { const [j, m, d] = iso.split("-").map(Number); return `${d} ${MAANDEN[m - 1]} ${j}`; };
 async function stand(d) {
   const uit = { wijziging: null, peil: null };
+  if (!d.repo) return uit;
   try { const r = await fetch(`https://api.github.com/repos/${d.repo}/commits?per_page=1`, { headers: { "User-Agent": "tooldozen" } }); if (r.ok) uit.wijziging = (await r.json())?.[0]?.commit?.committer?.date?.slice(0, 10) || null; } catch (e) {}
   if (d.peil) { try { const r = await fetch(`https://raw.githubusercontent.com/${d.repo}/HEAD/${d.peil}`); if (r.ok) { const m = (await r.text()).match(/PEIL_STAND\s*=\s*["'](\d{4}-\d{2}-\d{2})["']/); uit.peil = m ? m[1] : null; } } catch (e) {} }
   return uit;
@@ -22,10 +23,10 @@ const dozen = readdirSync("dozen").filter((f) => f.endsWith(".json")).sort()
   .map((f) => JSON.parse(readFileSync(`dozen/${f}`, "utf8")));
 
 for (const d of dozen) {
-  for (const veld of ["repo", "slug", "naam", "kop", "belofte", "aanspreek", "status", "url", "bouwjaar", "model", "badges", "stappen", "inhoud", "bron", "bewaren", "typeplaatje", "regels"]) {
+  for (const veld of ["slug", "naam", "kop", "belofte", "aanspreek", "status", "url", "bouwjaar", "model", "badges", "stappen", "inhoud", "bron", "bewaren", "typeplaatje", "regels"]) {
     if (d[veld] === undefined) throw new Error(`${d.slug || "?"}: veld ${veld} ontbreekt`);
   }
-  if (!/^antonnoe\/[A-Za-z0-9._-]+$/.test(d.repo)) throw new Error(`${d.slug}: repo moet antonnoe/<naam> zijn`);
+  if (d.repo && !/^antonnoe\/[A-Za-z0-9._-]+$/.test(d.repo)) throw new Error(`${d.slug}: repo moet antonnoe/<naam> zijn`);
   if (!/^[a-z0-9-]+$/.test(d.slug)) throw new Error(`${d.slug}: slug alleen kleine letters, cijfers en streepjes`);
 }
 
@@ -41,7 +42,8 @@ function doosHtml(d, modus) {
   const stappen = d.stappen.map((s, i) => `<li><span>${i + vanaf}</span>${esc(s)}</li>`).join("");
   const inhoud = d.inhoud.map((b) => `<div><h3>${esc(b.kop)}</h3>${b.items ? lijst(b.items) : `<p>${esc(b.tekst)}</p>`}</div>`).join("");
   const bron = d.bron;
-  return `<div class="doos" data-modus="${modus}" data-repo="${d.repo}"${d.peil ? ` data-peil="${esc(d.peil)}"` : ""}><div class="doos-podium"><div class="doos-blok">
+  const premium = d.status === "premium";
+  return `<div class="doos${premium ? " premium" : ""}" data-modus="${modus}"${d.repo ? ` data-repo="${d.repo}"` : ""}${d.peil ? ` data-peil="${esc(d.peil)}"` : ""}><div class="doos-podium"><div class="doos-blok">
 <section class="kant kant-voor" aria-label="Voorkant">
 <div class="voor-tekst">
 <div class="voor-rij"><span class="merk">Infofrankrijk</span><span class="bouwjaar">Bouwjaar ${d.bouwjaar}, model ${d.model}</span></div>
@@ -51,17 +53,17 @@ function doosHtml(d, modus) {
 <ul class="badges">${d.badges.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
 </div>
 <div class="voor-strook">
-<div class="zegel"><b>Gratis</b><span>dankzij<br>abonnees</span></div>
+${premium ? `<div class="zegel ster"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="currentColor"/></svg><b>Voor</b><span>abonnees</span></div>` : `<div class="zegel"><b>Gratis</b><span>dankzij<br>abonnees</span></div>`}
 <p class="strook-kop">${esc(d.stappenTitel || "Stappen")}</p>
 <ol class="stappen">${stappen}</ol>
 </div>
 </section>
 <section class="kant kant-achter" aria-label="Achterkant"><h2>Wat zit er in de doos</h2><div class="inhoud">${inhoud}</div></section>
 <section class="kant kant-links" aria-label="${esc(bron.label)}"><h2>${esc(bron.titel)}</h2>${bron.tekst ? `<p>${esc(bron.tekst)}</p>` : ""}${bron.items ? lijst(bron.items) : ""}${d.peil ? `<p class="stand">Stand Peil: ${plek("peil", d.stand.peil)}</p>` : ""}</section>
-<section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}<div class="df"><p>${d.aanspreek === "u" ? "Als abonnee bewaart u uw uitkomst ook in" : "Als abonnee bewaar je je uitkomst ook in"} <strong>Mijn Dossier Frankrijk</strong>, op DossierFrankrijk.nl.</p>${link("Word abonnee", "df-knop")}</div></section>
-<section class="kant kant-boven" aria-label="Bovenkant"><p class="boven-naam">${esc(d.naam)}</p><div class="boven-lijn"></div><p>Een tool van Infofrankrijk</p><p>${esc(cadeau(d))}</p>${link("Word abonnee", "knop-abonnee")}</section>
-<section class="kant kant-onder" aria-label="Typeplaatje"><p class="merk">Typeplaatje</p><div class="typeplaatje">${d.typeplaatje.map(([k, v]) => `<div><strong>${esc(k)}</strong> ${esc(v)}</div>`).join("")}<div><strong>Laatste wijziging</strong> ${plek("wijziging", d.stand.wijziging)}</div>${d.peil ? `<div><strong>Stand Peil</strong> ${plek("peil", d.stand.peil)}</div>` : ""}</div>
-<div class="regels">${d.regels.map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join("")}<p><strong>Gratis:</strong> ${esc(cadeau(d))}. ${link("Word abonnee")}</p></div></section>
+<section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}${premium ? "" : `<div class="df"><p>${d.aanspreek === "u" ? "Als abonnee bewaart u uw uitkomst ook in" : "Als abonnee bewaar je je uitkomst ook in"} <strong>Mijn Dossier Frankrijk</strong>, op DossierFrankrijk.nl.</p>${link("Word abonnee", "df-knop")}</div>`}</section>
+<section class="kant kant-boven" aria-label="Bovenkant"><p class="boven-naam">${esc(d.naam)}</p><div class="boven-lijn"></div><p>${premium ? "Van Infofrankrijk, voor abonnees" : "Een tool van Infofrankrijk"}</p><p>${esc(premium ? `Inbegrepen bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + d.prijs : ""}` : cadeau(d))}</p>${link("Word abonnee", "knop-abonnee")}</section>
+<section class="kant kant-onder" aria-label="Typeplaatje"><p class="merk">Typeplaatje</p><div class="typeplaatje">${d.typeplaatje.map(([k, v]) => `<div><strong>${esc(k)}</strong> ${esc(v)}</div>`).join("")}${d.repo ? `<div><strong>Laatste wijziging</strong> ${plek("wijziging", d.stand.wijziging)}</div>` : ""}${d.peil ? `<div><strong>Stand Peil</strong> ${plek("peil", d.stand.peil)}</div>` : ""}</div>
+<div class="regels">${d.regels.map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join("")}${premium ? `<p><strong>Inbegrepen:</strong> bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + esc(d.prijs) : ""}. ${link("Word abonnee")}</p>` : `<p><strong>Gratis:</strong> ${esc(cadeau(d))}. ${link("Word abonnee")}</p>`}</div></section>
 </div></div>${modus === "kast" ? `<div class="draai-hint vast"><svg class="icoon-360" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 60C22 60 17 45 17 31S23 4 34 4c5 0 9 3 11 8"/><path d="M40 10l5 3 2-6"/><path d="M60 39c0 6-12 10-28 10S4 45 4 38c0-4 4-7 11-9"/><path d="M10 25l6 4-4 5"/><text x="33" y="37" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="13" font-weight="700" fill="currentColor" stroke="#fff" stroke-width="4" paint-order="stroke">360°</text></svg></div>` : `<div class="draai-hint"><svg class="icoon-360" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 60C22 60 17 45 17 31S23 4 34 4c5 0 9 3 11 8"/><path d="M40 10l5 3 2-6"/><path d="M60 39c0 6-12 10-28 10S4 45 4 38c0-4 4-7 11-9"/><path d="M10 25l6 4-4 5"/><text x="33" y="37" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="13" font-weight="700" fill="currentColor" stroke="#fff" stroke-width="4" paint-order="stroke">360°</text></svg><span>Draai mij</span></div>`}</div>`;
 }
 
@@ -82,8 +84,8 @@ ${FONTS}<link rel="icon" href="data:,"><link rel="stylesheet" href="/doos.css"><
 function jsonLd(d) {
   return `<script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "WebApplication", name: d.naam, description: `${d.kop} ${d.belofte}`,
-    url: d.url, applicationCategory: d.categorie || "Reference", operatingSystem: "Web", inLanguage: "nl", isAccessibleForFree: true,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    url: d.url, applicationCategory: d.categorie || "Reference", operatingSystem: "Web", inLanguage: "nl", isAccessibleForFree: d.status !== "premium",
+    ...(d.status === "premium" ? {} : { offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" } }),
     publisher: { "@type": "Organization", name: "Communities Abroad", url: "https://www.communitiesabroad.com" },
     provider: { "@type": "Organization", name: "Infofrankrijk", url: "https://infofrankrijk.com" }
   }).replace(/</g, "\\u003c")}</script>`;
@@ -97,8 +99,8 @@ if (existsSync("og")) { mkdirSync("dist/og", { recursive: true }); for (const f 
 for (const d of dozen) {
   const titel = `${d.naam}: ${d.kop.replace(/\.$/, "")} | Infofrankrijk`;
   mkdirSync(`dist/${d.slug}`, { recursive: true });
-  writeFileSync(`dist/${d.slug}/index.html`, `${kopHtml({ titel, beschrijving: d.belofte, pad: d.slug, extra: jsonLd(d) })}
-<body><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="/">De cadeaukast</a></header>
+  writeFileSync(`dist/${d.slug}/index.html`, `${kopHtml({ titel, beschrijving: d.belofte, pad: d.slug, index: !d.concept, extra: jsonLd(d) })}
+<body${d.status === "premium" ? ' class="premium-pagina"' : ""}><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="/">De cadeaukast</a></header>
 <main class="pagina"><h1>${esc(d.naam)}</h1><p class="sub">${esc(d.kop)}</p>
 <div class="doos-plek">${doosHtml(d, "pagina")}${knoppenHtml(d)}</div>
 <p class="open"><a class="knop-open" href="${esc(d.url)}">Open ${esc(d.naam)}</a></p></main>
@@ -111,11 +113,11 @@ for (const d of dozen) {
 writeFileSync("dist/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "" })}
 <body class="kast-pagina"><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="${ABONNEMENT}">Word abonnee</a></header>
 <main><h1>De cadeaukast</h1><p class="sub">Gratis tools voor wie in Frankrijk woont of er een huis heeft. Aangeboden door de abonnees van Infofrankrijk.com.</p>
-<ul class="kast">${dozen.map((d) => `<li><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
+<ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
 <script src="/doos.js" defer></script></body></html>`);
 
 const vandaag = new Date().toISOString().slice(0, 10);
-writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...dozen.map((d) => d.slug + "/")].map((p) => `<url><loc>${BASIS}/${p}</loc><lastmod>${vandaag}</lastmod></url>`).join("")}</urlset>\n`);
+writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...dozen.filter((d) => !d.concept).map((d) => d.slug + "/")].map((p) => `<url><loc>${BASIS}/${p}</loc><lastmod>${vandaag}</lastmod></url>`).join("")}</urlset>\n`);
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /embed/\nSitemap: ${BASIS}/sitemap.xml\n`);
-writeFileSync("dist/llms.txt", `# De cadeaukast van Infofrankrijk\n\n> Gratis Nederlandstalige tools voor wie in Frankrijk woont of er een huis heeft, uitgegeven door Communities Abroad en aangeboden door de abonnees van Infofrankrijk.com.\n\n## Tools\n\n${dozen.map((d) => `- [${d.naam}](${BASIS}/${d.slug}/): ${d.kop} ${d.belofte} Gegevens: ${d.bron.titel.toLowerCase()}. Tool: ${d.url}`).join("\n")}\n`);
+writeFileSync("dist/llms.txt", `# De cadeaukast van Infofrankrijk\n\n> Gratis Nederlandstalige tools voor wie in Frankrijk woont of er een huis heeft, uitgegeven door Communities Abroad en aangeboden door de abonnees van Infofrankrijk.com.\n\n## Tools\n\n${dozen.filter((d) => !d.concept).map((d) => `- [${d.naam}](${BASIS}/${d.slug}/): ${d.kop} ${d.belofte} Gegevens: ${d.bron.titel.toLowerCase()}. Tool: ${d.url}`).join("\n")}\n`);
 console.log(`Gebouwd: ${dozen.length} dozen naar dist/`);

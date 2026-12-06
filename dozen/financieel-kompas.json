@@ -1,9 +1,9 @@
 {
   "slug": "financieel-kompas",
   "naam": "Financieel Kompas",
-  "kop": "Wat houdt u netto over in Frankrijk, vergeleken met Nederland?",
-  "belofte": "Zet uw netto inkomen in Nederland en Frankrijk naast elkaar, alleen of samen, met pensioen, inkomen, gîte en vermogen.",
-  "aanspreek": "u",
+  "kop": "Wat houd je netto over in Frankrijk, vergeleken met Nederland?",
+  "belofte": "Zet je netto inkomen in Nederland en Frankrijk naast elkaar, alleen of samen, met pensioen, inkomen, gîte en vermogen.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://financieel-kompas-ai.vercel.app/",
   "categorie": "Geld en belasting",
@@ -44,7 +44,7 @@
     },
     {
       "kop": "Gratis",
-      "tekst": "De berekening en de uitkomst. Wat u al invulde blijft staan als u van route wisselt."
+      "tekst": "De berekening en de uitkomst. Wat je al invulde blijft staan als je van route wisselt."
     }
   ],
   "bron": {
@@ -60,7 +60,7 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw uitkomst",
+    "titel": "Je uitkomst",
     "teksten": [
       "Er wordt niets opgeslagen of verzonden.",
       "Abonnees maken er een pdf van."
@@ -87,7 +87,7 @@
   "regels": [
     [
       "Privacy",
-      "anoniem, uw invoer wordt niet opgeslagen of verzonden."
+      "anoniem, je invoer wordt niet opgeslagen of verzonden."
     ],
     [
       "Geen fiscaal advies",

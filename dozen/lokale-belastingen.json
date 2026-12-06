@@ -2,9 +2,9 @@
   "repo": "antonnoe/lokale-belastingen-fr",
   "slug": "lokale-belastingen",
   "naam": "Lokale belastingen",
-  "kop": "Wat kost uw huis aan lokale belasting?",
-  "belofte": "Uit één getal van uw aanslag rekent de tool taxe foncière, huisvuilbelasting en taxe d'habitation per jaar uit.",
-  "aanspreek": "u",
+  "kop": "Wat kost je huis aan lokale belasting?",
+  "belofte": "Uit één getal van je aanslag rekent de tool taxe foncière, huisvuilbelasting en taxe d'habitation per jaar uit.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://lokale-belastingen-fr.vercel.app/",
   "categorie": "Wonen",
@@ -27,20 +27,20 @@
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Wat u invult",
+      "kop": "Wat je invult",
       "items": [
         "Gemeente, via postcode of plaatsnaam",
-        "Revenu cadastral uit de kolom Base van uw aanslag",
+        "Revenu cadastral uit de kolom Base van je aanslag",
         "Alleen een aanslag taxe d'habitation? De tool rekent terug",
         "Hoofdverblijf, tweede woning of leeg, met of zonder verhuur"
       ]
     },
     {
-      "kop": "Wat u krijgt",
+      "kop": "Wat je krijgt",
       "items": [
         "Taxe foncière, huisvuilbelasting, taxe d'habitation en opslag",
         "Beheerskosten en totaal per jaar en per maand",
-        "Vergelijking met het totaal op uw aanslag"
+        "Vergelijking met het totaal op je aanslag"
       ]
     }
   ],
@@ -57,9 +57,9 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Op uw toestel",
+    "titel": "Op je toestel",
     "teksten": [
-      "Uw invoer en tot vijf berekeningen blijven op uw toestel.",
+      "Je invoer en tot vijf berekeningen blijven op je toestel.",
       "Of zet de berekening in DossierFrankrijk."
     ]
   },
@@ -84,11 +84,11 @@
   "regels": [
     [
       "Privacy",
-      "uw invoer blijft op uw toestel."
+      "je invoer blijft op je toestel."
     ],
     [
       "Raming",
-      "het bedrag op uw aanslag kan enkele euro's afwijken."
+      "het bedrag op je aanslag kan enkele euro's afwijken."
     ]
   ]
 }

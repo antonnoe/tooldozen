@@ -4,7 +4,7 @@
   "naam": "Keuringscentra",
   "kop": "Zoek een contrôle technique-station en vergelijk de tarieven",
   "belofte": "Zoek op postcode, plaats of regio en vergelijk de prijs van keuring en contre-visite per voertuig en brandstof.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://controle-technique-zoeker.vercel.app/",
   "categorie": "Auto",
@@ -56,7 +56,7 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw zoekopdracht",
+    "titel": "Je zoekopdracht",
     "teksten": [
       "Er wordt niets bewaard.",
       "Telefoon en website staan bij elk station, om te bellen."
@@ -83,7 +83,7 @@
   "regels": [
     [
       "Privacy",
-      "uw zoekopdracht gaat alleen naar de open data van de Franse overheid."
+      "je zoekopdracht gaat alleen naar de open data van de Franse overheid."
     ],
     [
       "Tarieven",

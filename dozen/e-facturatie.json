@@ -1,9 +1,9 @@
 {
   "slug": "e-facturatie",
   "naam": "E-facturatie Frankrijk",
-  "kop": "Geldt de Franse e-facturatie voor u, en welk platform past?",
-  "belofte": "Eerst ziet u of de verplichting op uw situatie van toepassing is, daarna vergelijkt u de aanbieders.",
-  "aanspreek": "u",
+  "kop": "Geldt de Franse e-facturatie voor jou, en welk platform past?",
+  "belofte": "Eerst zie je of de verplichting op je situatie van toepassing is, daarna vergelijk je de aanbieders.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://e-facturatie-frankrijk.vercel.app/",
   "categorie": "Ondernemen",
@@ -18,7 +18,7 @@
   "stappenTitel": "Onderdelen",
   "stappen": [
     "Situatie kiezen",
-    "Dit verandert voor u",
+    "Dit verandert voor jou",
     "Welke oplossing past?",
     "Aanbieders vergelijken"
   ],
@@ -36,7 +36,7 @@
       "kop": "Dan het platform",
       "items": [
         "Acht aanbieders vergeleken op prijs en functies",
-        "U kiest zelf wat voor u telt, de volgorde volgt"
+        "Je kiest zelf wat voor jou telt, de volgorde volgt"
       ]
     },
     {
@@ -56,7 +56,7 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw antwoorden",
+    "titel": "Je antwoorden",
     "teksten": [
       "Er is geen account en er wordt niets bewaard.",
       "Noteer de uitkomst zelf."
@@ -87,7 +87,7 @@
     ],
     [
       "Geen fiscaal advies",
-      "een eerste indicatie, controleer uw situatie bij uw boekhouder of de Franse belastingdienst."
+      "een eerste indicatie, controleer je situatie bij je boekhouder of de Franse belastingdienst."
     ]
   ],
   "repo": "antonnoe/e-facturatie-frankrijk",

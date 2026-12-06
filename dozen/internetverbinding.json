@@ -2,9 +2,9 @@
   "repo": "antonnoe/internetverbinding",
   "slug": "internetverbinding",
   "naam": "Internetverbinding",
-  "kop": "Welk internet kunt u op uw adres in Frankrijk krijgen?",
-  "belofte": "Zoek uw adres, bekijk de officiële ARCEP-kaart en zie welke aanbieders en alternatieven bij u passen.",
-  "aanspreek": "u",
+  "kop": "Welk internet kun je op je adres in Frankrijk krijgen?",
+  "belofte": "Zoek je adres, bekijk de officiële ARCEP-kaart en zie welke aanbieders en alternatieven bij je passen.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://internetverbinding.vercel.app/",
   "categorie": "Wonen",
@@ -26,15 +26,15 @@
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Wat u doet",
+      "kop": "Wat je doet",
       "items": [
         "Adres typen, de tool zoekt het in de Franse adresbank",
-        "De ARCEP-kaart opent op uw adres",
-        "U vinkt aan wat u zag: fibre, DSL of grijs"
+        "De ARCEP-kaart opent op je adres",
+        "Je vinkt aan wat je zag: fibre, DSL of grijs"
       ]
     },
     {
-      "kop": "Wat u krijgt",
+      "kop": "Wat je krijgt",
       "items": [
         "Fibre: links naar Orange, SFR, Bouygues en Free",
         "DSL: ADSL-aanbieders en Starlink als alternatief",
@@ -49,17 +49,17 @@
     "tekst": "Adres en kaart komen van de Franse overheid, het aanbod van de aanbieders zelf.",
     "items": [
       "Adresbank van de Franse overheid",
-      "ARCEP, de kaart van uw verbinding",
+      "ARCEP, de kaart van je verbinding",
       "Overheidsinformatie over 4G en 5G",
       "Sites van de aanbieders"
     ]
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw uitkomst",
+    "titel": "Je uitkomst",
     "teksten": [
       "Er wordt niets bewaard.",
-      "Noteer de kleur op de kaart en de aanbieder die u kiest."
+      "Noteer de kleur op de kaart en de aanbieder die je kiest."
     ]
   },
   "typeplaatje": [
@@ -83,11 +83,11 @@
   "regels": [
     [
       "Privacy",
-      "uw adres gaat naar de adresbank van de Franse overheid en de ARCEP-kaart."
+      "je adres gaat naar de adresbank van de Franse overheid en de ARCEP-kaart."
     ],
     [
       "Controle",
-      "vraag de aanbieder zelf of de aansluiting op uw adres kan."
+      "vraag de aanbieder zelf of de aansluiting op je adres kan."
     ]
   ]
 }

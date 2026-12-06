@@ -2,9 +2,9 @@
   "repo": "antonnoe/energieportaal",
   "slug": "energieportaal",
   "naam": "EnergiePortaal",
-  "kop": "Wat kost de energie van uw Franse woning per jaar?",
-  "belofte": "Een korte intake en daarna een rapport met jaarkosten, DPE-indicatie en besparingskansen voor uw woning.",
-  "aanspreek": "u",
+  "kop": "Wat kost de energie van je Franse woning per jaar?",
+  "belofte": "Een korte intake en daarna een rapport met jaarkosten, DPE-indicatie en besparingskansen voor je woning.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://energieportaal-pbuv.vercel.app/",
   "categorie": "Wonen",
@@ -25,7 +25,7 @@
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Wat u invult",
+      "kop": "Wat je invult",
       "items": [
         "Klimaatzone, gebruik en gewenste temperatuur",
         "Isolatie van muren, dak, vloer en ramen",
@@ -34,19 +34,19 @@
       ]
     },
     {
-      "kop": "Wat u terugkrijgt",
+      "kop": "Wat je terugkrijgt",
       "items": [
         "Jaarkosten, kostenopbouw en energiebalans in kWh",
         "DPE-indicatie, geen officiële DPE",
         "Besparingskansen en overzicht van subsidies",
-        "Toelichting door AI, alleen op uw verzoek"
+        "Toelichting door AI, alleen op je verzoek"
       ]
     }
   ],
   "bron": {
     "label": "Bronnen",
     "titel": "Waar de gegevens vandaan komen",
-    "tekst": "Standaardprijzen zijn aannames met bron en jaar. Pas ze aan op uw factuur.",
+    "tekst": "Standaardprijzen zijn aannames met bron en jaar. Pas ze aan op je factuur.",
     "items": [
       "Météo-France, klimaatnormalen",
       "ADEME, rekenmethode van de DPE",
@@ -56,10 +56,10 @@
   },
   "bewaren": {
     "label": "Bewaren",
-    "titel": "Uw rapport",
+    "titel": "Je rapport",
     "teksten": [
-      "Uw invoer wordt niet bewaard.",
-      "Het rapport maakt u als pdf via afdrukken."
+      "Je invoer wordt niet bewaard.",
+      "Het rapport maak je als pdf via afdrukken."
     ]
   },
   "typeplaatje": [
@@ -87,7 +87,7 @@
   "regels": [
     [
       "Privacy",
-      "voor de toelichting door AI en het pdf-rapport gaan uw gegevens naar een server."
+      "voor de toelichting door AI en het pdf-rapport gaan je gegevens naar een server."
     ],
     [
       "Geen officiële DPE",

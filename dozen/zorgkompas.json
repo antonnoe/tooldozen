@@ -2,8 +2,8 @@
   "slug": "zorgkompas",
   "naam": "ZorgKompas Frankrijk",
   "kop": "Wat kost een zorgtraject in Frankrijk uit eigen zak?",
-  "belofte": "Kies een zorgsituatie en zie per stap wat Sécu en mutuelle vergoeden en wat u zelf betaalt. Een indicatie.",
-  "aanspreek": "u",
+  "belofte": "Kies een zorgsituatie en zie per stap wat Sécu en mutuelle vergoeden en wat je zelf betaalt. Een indicatie.",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://zorgkompas-frankrijk.vercel.app/",
   "categorie": "Zorg",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "kop": "Wat u instelt",
+      "kop": "Wat je instelt",
       "items": [
         "Mutuelle: geen, 100, 150, 200 of 300 procent",
         "Arts wel of niet OPTAM",
@@ -43,10 +43,10 @@
       ]
     },
     {
-      "kop": "Wat u ziet",
+      "kop": "Wat je ziet",
       "items": [
         "Per stap: totaal, Ameli, mutuelle en zelf betalen",
-        "Uw bijdrage met en zonder mutuelle"
+        "Je bijdrage met en zonder mutuelle"
       ]
     }
   ],
@@ -65,7 +65,7 @@
     "titel": "Niets bewaard",
     "teksten": [
       "De tool bewaart niets en maakt geen pdf.",
-      "De uitkomst blijft op uw scherm staan."
+      "De uitkomst blijft op je scherm staan."
     ]
   },
   "typeplaatje": [
@@ -89,11 +89,11 @@
   "regels": [
     [
       "Privacy",
-      "uw keuzes blijven in uw eigen browser en gaan niet naar een server."
+      "je keuzes blijven in je eigen browser en gaan niet naar een server."
     ],
     [
       "Geen advies",
-      "bedragen zijn indicatief, vraag uw arts, de CPAM of uw mutuelle naar uw eigen situatie."
+      "bedragen zijn indicatief, vraag je arts, de CPAM of je mutuelle naar je eigen situatie."
     ]
   ],
   "repo": "antonnoe/zorgkompas-frankrijk",

@@ -3,7 +3,7 @@
   "naam": "Verenigingenkalender",
   "kop": "Wat doen de Nederlandse verenigingen in Frankrijk?",
   "belofte": "Evenementen, verenigingen, kaart en nieuws van Nederlandstalige verenigingen in Frankrijk, drie keer per week bijgewerkt.",
-  "aanspreek": "u",
+  "aanspreek": "je",
   "status": "gratis",
   "url": "https://antonnoe.github.io/verenigingen-kalender/",
   "categorie": "Gemeenschap",
@@ -60,7 +60,7 @@
     "label": "Bewaren",
     "titel": "Alleen kijken",
     "teksten": [
-      "U bewaart hier niets, er is geen inlog.",
+      "Je bewaart hier niets, er is geen inlog.",
       "De bron blijft de site van de vereniging."
     ]
   },
