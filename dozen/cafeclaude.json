@@ -17,14 +17,14 @@
     "Twee scores",
     "Doorvragen: abonnee"
   ],
-  "stappenTitel": "Zo werkt het",
+  "stappenTitel": "Zes domeinen",
   "stappen": [
-    "Kies een domein",
-    "Kies je onderwerp",
-    "Klik je situatie",
-    "Lees je antwoord",
-    "Check score en bronnen",
-    "Vraag door (abonnee)"
+    "Ondernemen",
+    "Wonen & Leven",
+    "Geld & Belasting",
+    "Verzekeren",
+    "Gezondheid & Zorg",
+    "Bureaucratie & Papieren"
   ],
   "stappenVanaf": 1,
   "inhoud": [
@@ -32,7 +32,7 @@
       "kop": "Wat je krijgt",
       "items": [
         "Antwoord op basis van officiële Franse bronnen",
-        "Geld en belasting, wonen, verzekeren, ondernemen en meer",
+        "Kies een domein, een onderwerp en je situatie",
         "Je klikt, je typt niet"
       ]
     },
@@ -96,5 +96,6 @@
       "Bij twijfel",
       "een afgekeurd antwoord wordt niet getoond."
     ]
-  ]
+  ],
+  "stappenNoot": "Uitbreiding in 2027"
 }

@@ -56,7 +56,7 @@ function doosHtml(d, modus) {
 <div class="voor-strook">
 ${premium ? `<div class="zegel ster"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z" fill="currentColor"/></svg><b>Voor</b><span>abonnees</span></div>` : `<div class="zegel"><b>Gratis</b><span>dankzij<br>abonnees</span></div>`}
 <p class="strook-kop">${esc(d.stappenTitel || "Stappen")}</p>
-<ol class="stappen">${stappen}</ol>
+<ol class="stappen">${stappen}</ol>${d.stappenNoot ? `<p class="strook-noot">${esc(d.stappenNoot)}</p>` : ""}
 </div>
 </section>
 <section class="kant kant-achter" aria-label="Achterkant"><h2>Wat zit er in de doos</h2><div class="inhoud">${inhoud}</div></section>

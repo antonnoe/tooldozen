@@ -85,3 +85,5 @@
 .premium-pagina .doos-knoppen button[aria-pressed="true"]{background:#1b1b1d;color:#f1d98a}
 .premium-pagina .knop-open{background:linear-gradient(100deg,#1b1b1d,#050505);color:#f1d98a;box-shadow:inset 0 0 0 2px #d4af37}
 @media (prefers-reduced-motion:reduce){.premium .kant::after{animation:none}}
+.kant .strook-noot{margin-top:6px;font:italic 600 11.5px Mulish,system-ui,sans-serif;color:#f1d98a}
+.premium .kant .strook-noot{color:#1b1b1d}
