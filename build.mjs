@@ -117,6 +117,11 @@ writeFileSync("dist/index.html", `${kopHtml({ titel: "De cadeaukast van Infofran
 <ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
 <script src="/doos.js" defer></script></body></html>`);
 
+mkdirSync("dist/embed/kast", { recursive: true });
+writeFileSync("dist/embed/kast/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "embed/kast", index: false }).replace("<title>", '<base target="_top"><title>')}
+<body class="kast-pagina ingebed kast-ingebed"><main><ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li><a href="${BASIS}/${d.slug}/" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
+<script src="/doos.js" defer></script></body></html>`);
+
 const vandaag = new Date().toISOString().slice(0, 10);
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...dozen.filter((d) => !d.concept).map((d) => d.slug + "/")].map((p) => `<url><loc>${BASIS}/${p}</loc><lastmod>${vandaag}</lastmod></url>`).join("")}</urlset>\n`);
 writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nDisallow: /embed/\nSitemap: ${BASIS}/sitemap.xml\n`);

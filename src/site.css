@@ -23,3 +23,4 @@ body.ingebed{background:transparent}
 .kast .doos-podium{cursor:pointer}
 .kast a:hover .doos-blok,.kast a:focus-visible .doos-blok{transform:rotateX(-18deg) rotateY(-48deg)}
 .kast-naam{display:block;margin:6px 0 10px;font:700 15px Poppins,system-ui,sans-serif}
+.kast-ingebed main{padding-top:12px;padding-bottom:24px}

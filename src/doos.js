@@ -93,6 +93,7 @@
     });
     window.addEventListener("resize", function () { dozen.forEach(schaal); hoogteMelden(); });
     hoogteMelden();
+    if (ingebed && window.ResizeObserver) new ResizeObserver(hoogteMelden).observe(document.body);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
