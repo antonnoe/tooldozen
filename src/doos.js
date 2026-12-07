@@ -103,8 +103,79 @@
       }).catch(function () { clearTimeout(timer); });
   }
 
+
+  /* Geef dit cadeau: tool doorsturen. Op een telefoon het deelmenu, anders een eenvoudig venster met bewerkbaar bericht. */
+  var venster = null;
+  function cadeauLink(url) { return url + (url.indexOf("?") === -1 ? "?" : "&") + "cadeau=1"; }
+  function cadeauBericht(k) {
+    var link = cadeauLink(k.dataset.url);
+    var gratis = k.dataset.premium === "1" ? "een tool" : "een gratis tool";
+    return "Ik dacht aan je. Dit is " + gratis + " van Infofrankrijk: " + k.dataset.naam + ", " + k.dataset.kop.replace(/\.$/, "") + ". " + link;
+  }
+  function kopieer(tekst, tekstvak) {
+    var oud = function () { return new Promise(function (ok, fout) {
+      var t = tekstvak || document.createElement("textarea");
+      if (!tekstvak) { t.value = tekst; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); }
+      t.focus(); t.select();
+      var gelukt = false;
+      try { gelukt = document.execCommand("copy"); } catch (e) {}
+      if (!tekstvak) document.body.removeChild(t);
+      gelukt ? ok() : fout(new Error("kopieren mislukt"));
+    }); };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) return navigator.clipboard.writeText(tekst).catch(oud);
+    return oud();
+  }
+  function maakVenster() {
+    var v = document.createElement("dialog");
+    v.className = "cadeau-venster";
+    v.setAttribute("aria-labelledby", "cadeau-titel");
+    v.innerHTML = '<h2 id="cadeau-titel"></h2><label for="cadeau-tekst">Je bericht (pas het gerust aan)</label><textarea id="cadeau-tekst" rows="5"></textarea>' +
+      '<div class="cadeau-keuzes"><a class="c-wa" target="_blank" rel="noopener">WhatsApp</a><a class="c-mail" target="_blank" rel="noopener">E-mail</a><a class="c-fb" target="_blank" rel="noopener">Facebook</a><button type="button" class="c-kopie">Kopieer de link</button></div>' +
+      '<p class="cadeau-melding" role="status" aria-live="polite"></p><button type="button" class="cadeau-sluit">Sluiten</button>';
+    document.body.appendChild(v);
+    v.querySelector(".cadeau-sluit").addEventListener("click", function () { v.close(); });
+    v.addEventListener("click", function (e) { if (e.target === v) v.close(); });
+    return v;
+  }
+  function openVenster(k) {
+    if (!venster) venster = maakVenster();
+    var v = venster, tekst = v.querySelector("textarea"), link = cadeauLink(k.dataset.url), melding = v.querySelector(".cadeau-melding");
+    v.querySelector("h2").textContent = "Geef " + k.dataset.naam + " cadeau";
+    tekst.value = cadeauBericht(k); melding.textContent = "";
+    function zetLinks() {
+      var t = encodeURIComponent(tekst.value);
+      v.querySelector(".c-wa").href = "https://wa.me/?text=" + t;
+      v.querySelector(".c-mail").href = "mailto:?subject=" + encodeURIComponent("Een gratis tool van Infofrankrijk: " + k.dataset.naam) + "&body=" + t;
+      v.querySelector(".c-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
+    }
+    zetLinks(); tekst.oninput = zetLinks;
+    v.querySelector(".c-kopie").onclick = function () {
+      kopieer(link).then(function () { melding.textContent = "Gekopieerd"; }, function () { melding.textContent = "Kopiëren lukte niet, selecteer de link in het bericht."; });
+    };
+    /* In een iframe is het venster midden in de hele (hoge) frame onzichtbaar; zet het bij de knop. */
+    v.style.top = ""; v.style.margin = "";
+    if (ingebed) { v.style.margin = "0 auto"; v.style.top = Math.max(8, k.getBoundingClientRect().top - 60) + "px"; }
+    if (typeof v.showModal === "function") v.showModal(); else v.setAttribute("open", "");
+    tekst.focus();
+  }
+  function geefCadeau(k) {
+    if (navigator.share) {
+      var link = cadeauLink(k.dataset.url);
+      navigator.share({ title: k.dataset.naam + ", van Infofrankrijk", text: cadeauBericht(k).replace(" " + link, ""), url: link })
+        .catch(function (e) { if (!e || e.name !== "AbortError") openVenster(k); });
+    } else openVenster(k);
+  }
+  function cadeauStart() {
+    document.querySelectorAll("[data-cadeau]").forEach(function (k) { k.addEventListener("click", function () { geefCadeau(k); }); });
+    var zweef = document.querySelector(".knop-cadeau-zweef"), gewone = document.querySelector(".cadeau-rij .knop-cadeau");
+    if (zweef && gewone && window.IntersectionObserver) {
+      new IntersectionObserver(function (items) { zweef.hidden = items[0].isIntersecting; }).observe(gewone);
+    }
+  }
+
   function start() {
     verbergVerborgen();
+    cadeauStart();
     var dozen = document.querySelectorAll(".doos");
     dozen.forEach(function (d) {
       schaal(d); ververs(d);

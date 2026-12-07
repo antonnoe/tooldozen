@@ -33,6 +33,16 @@ for (const d of dozen) {
 
 for (const d of dozen) d.stand = await stand(d);
 
+
+const CADEAU_ICOON = (px) => `<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"></rect><path d="M3 13h18M12 9v12"></path><path d="M12 9C10 5 6 5 6 7.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"></path></svg>`.replace(/SZ/g, px);
+function cadeauData(d) {
+  return `data-cadeau data-naam="${esc(d.naam)}" data-kop="${esc(d.kop)}" data-url="${esc(d.url)}" data-premium="${d.status === "premium" ? "1" : "0"}"`;
+}
+function cadeauBlok(d, voor = "", zwevend = false) {
+  const regel = d.status === "premium" ? "Ken je iemand die hiermee geholpen is? Stuur het door." : "Ken je iemand die hiermee geholpen is? Stuur het door, het is gratis.";
+  return `<div class="cadeau-blok"><div class="cadeau-rij">${voor}<button type="button" class="knop-cadeau wiebel" ${cadeauData(d)}>${CADEAU_ICOON(22)}Geef dit cadeau</button></div><p class="cadeau-regel">${regel}</p></div>${zwevend ? `<button type="button" class="knop-cadeau-zweef wiebel" aria-label="Geef dit cadeau" hidden ${cadeauData(d)}>${CADEAU_ICOON(30)}</button>` : ""}`;
+}
+
 function cadeau(d) {
   return `Dit cadeau wordt ${d.aanspreek === "u" ? "u" : "je"} aangeboden door de abonnees van Infofrankrijk.com`;
 }
@@ -104,22 +114,22 @@ for (const d of dozen) {
 <body${d.status === "premium" ? ' class="premium-pagina"' : ""}><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="/">De cadeaukast</a></header>
 <main class="pagina"><h1>${esc(d.naam)}</h1><p class="sub">${esc(d.kop)}</p>
 <div class="doos-plek">${doosHtml(d, "pagina")}${knoppenHtml(d)}</div>
-<p class="open"><a class="knop-open" href="${esc(d.url)}">Open ${esc(d.naam)}</a></p></main>
+<div class="open">${cadeauBlok(d, `<a class="knop-open" href="${esc(d.url)}">Open ${esc(d.naam)}</a>`, true)}</div></main>
 <script src="/doos.js" defer></script></body></html>`);
   mkdirSync(`dist/embed/${d.slug}`, { recursive: true });
   writeFileSync(`dist/embed/${d.slug}/index.html`, `${kopHtml({ titel: d.naam, beschrijving: d.belofte, pad: `embed/${d.slug}`, index: false })}
-<body class="ingebed"><div class="doos-plek">${doosHtml(d, "embed")}${knoppenHtml(d)}</div><script src="/doos.js" defer></script></body></html>`);
+<body class="ingebed"><div class="doos-plek">${doosHtml(d, "embed")}${knoppenHtml(d)}</div><div class="embed-cadeau">${cadeauBlok(d)}</div><script src="/doos.js" defer></script></body></html>`);
 }
 
 writeFileSync("dist/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "" })}
 <body class="kast-pagina"><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="${ABONNEMENT}">Word abonnee</a></header>
 <main><h1>De cadeaukast</h1><p class="sub">Gratis tools voor wie in Frankrijk woont of er een huis heeft. Aangeboden door de abonnees van Infofrankrijk.com.</p>
-<ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
+<ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`).join("")}</ul></main>
 <script src="/doos.js" defer></script></body></html>`);
 
 mkdirSync("dist/embed/kast", { recursive: true });
 writeFileSync("dist/embed/kast/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "embed/kast", index: false }).replace("<title>", '<base target="_top"><title>')}
-<body class="kast-pagina ingebed kast-ingebed"><main><ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
+<body class="kast-pagina ingebed kast-ingebed"><main><ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`).join("")}</ul></main>
 <script src="/doos.js" defer></script></body></html>`);
 
 // Lijst voor de Cockpit (knop in/uit de kast): alleen niet-concept dozen.
