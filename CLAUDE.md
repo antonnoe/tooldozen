@@ -20,7 +20,7 @@ De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met z
 - Op de toolpagina en in de embed draait de doos bij binnenkomst langzaam (12 graden per seconde) en stopt bij de eerste aanraking of knop; uit bij prefers-reduced-motion. Reden: een testgebruiker zag niet dat de doos zelf te draaien is.
 - /embed/<slug>/: alleen de doos, voor een iframe boven de tool op Infofrankrijk en in Infopoche. Meldt zijn hoogte met postMessage {bron:"tooldozen",type:"hoogte",hoogte}. Niet geïndexeerd.
 - /embed/kast/: de hele cadeaukast als iframe, zonder kop en voet, noindex, niet in sitemap of llms.txt. Meldt zijn hoogte met postMessage {bron:"tooldozen",type:"hoogte",hoogte} bij laden en bij elke verandering (ResizeObserver). Alle links openen in het hoofdvenster (target="_top"). Toegestane afnemers (frame-ancestors in vercel.json, voor alle /embed/): infofrankrijk.com (ook www en subdomeinen), savoirfrance.fr (ook www), savoirfrance.vercel.app, infopoche.fr, nederlanders.fr en ning.com. Afnemers gebruiken /embed/kast/; / meldt zijn hoogte niet.
-- /: de cadeaukast, 2 dozen per plank op mobiel, 4 vanaf 900 px.
+- /: de cadeaukast, 2 dozen per plank op mobiel, 4 vanaf 900 px. De inbedversie /embed/kast/ gebruikt de volle breedte van de afnemer: 5 per plank vanaf 1400 px, 6 vanaf 1800 px (besluit Anton 07-12-2026, "geef de cadeaus de volle breedte").
 - sitemap.xml, robots.txt, llms.txt (voor zoeken met AI).
 
 ## Vaste indeling van de zes kanten

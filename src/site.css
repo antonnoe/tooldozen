@@ -23,4 +23,6 @@ body.ingebed{background:transparent}
 .kast .doos-podium{cursor:pointer}
 .kast a:hover .doos-blok,.kast a:focus-visible .doos-blok{transform:rotateX(-18deg) rotateY(-48deg)}
 .kast-naam{display:block;margin:6px 0 10px;font:700 15px Poppins,system-ui,sans-serif}
-.kast-ingebed main{padding-top:12px;padding-bottom:24px}
+.kast-ingebed main{max-width:none;padding-top:12px;padding-bottom:24px}
+@media (min-width:1400px){.kast-ingebed .kast{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1800px){.kast-ingebed .kast{grid-template-columns:repeat(6,minmax(0,1fr))}}
