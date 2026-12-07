@@ -93,3 +93,4 @@
 .premium .logo-voor{box-sizing:border-box;padding:6px;background:#fff;border-radius:12px}
 .logo-boven{width:58px;height:58px;border-radius:29px;background:#fff;display:flex;align-items:center;justify-content:center}
 .logo-boven img{width:42px;height:42px;object-fit:contain}
+.naam-tekst .naam{hyphens:auto;-webkit-hyphens:auto}
