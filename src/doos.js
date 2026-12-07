@@ -26,6 +26,17 @@
     var ax = -16, ay = -32, sleep = null;
 
     function zet() { blok.style.transform = "rotateX(" + ax + "deg) rotateY(" + ay + "deg)"; }
+    /* Langzaam draaien bij binnenkomst, zodat zichtbaar is dat de doos draait. Stopt bij de eerste aanraking. */
+    var auto = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var vorige = null;
+    function draai(t) {
+      if (!auto) return;
+      if (vorige !== null) { ay -= Math.min(t - vorige, 100) * 0.012; zet(); }
+      vorige = t;
+      requestAnimationFrame(draai);
+    }
+    function stopAuto() { if (!auto) return; auto = false; blok.classList.remove("sleept"); }
+    if (auto) { blok.classList.add("sleept"); requestAnimationFrame(draai); }
     function hintWeg() { if (hint) hint.classList.add("weg"); }
     function markeer(id) {
       knoppen.forEach(function (k) { k.setAttribute("aria-pressed", k.dataset.kant === id ? "true" : "false"); });
@@ -33,6 +44,7 @@
 
     knoppen.forEach(function (k) {
       k.addEventListener("click", function () {
+        stopAuto();
         var doel = KANTEN[k.dataset.kant];
         var verschil = ((doel[1] - ay) % 360 + 540) % 360 - 180;
         ax = doel[0]; ay = ay + verschil; zet(); markeer(k.dataset.kant); hintWeg();
@@ -40,6 +52,7 @@
     });
 
     podium.addEventListener("pointerdown", function (e) {
+      stopAuto();
       if (e.target.closest("a")) return;
       sleep = { x: e.clientX, y: e.clientY, ax: ax, ay: ay };
       blok.classList.add("sleept");

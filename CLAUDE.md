@@ -17,6 +17,7 @@ De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met z
 
 ## Wat er gebouwd wordt
 - /<slug>/: toolpagina met doos, knoppen per kant, knop naar de tool, metadata, JSON-LD (WebApplication), deelplaatje. Voor Google en voor delen op het forum, Facebook en LinkedIn.
+- Op de toolpagina en in de embed draait de doos bij binnenkomst langzaam (12 graden per seconde) en stopt bij de eerste aanraking of knop; uit bij prefers-reduced-motion. Reden: een testgebruiker zag niet dat de doos zelf te draaien is.
 - /embed/<slug>/: alleen de doos, voor een iframe boven de tool op Infofrankrijk en in Infopoche. Meldt zijn hoogte met postMessage {bron:"tooldozen",type:"hoogte",hoogte}. Niet geïndexeerd.
 - /: de cadeaukast, 2 dozen per plank op mobiel, 4 vanaf 900 px.
 - sitemap.xml, robots.txt, llms.txt (voor zoeken met AI).
