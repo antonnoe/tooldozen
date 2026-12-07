@@ -55,3 +55,11 @@ body.ingebed{background:transparent}
 .cadeau-keuzes .c-kopie{background:#fff;box-shadow:0 0 0 1px #800000;color:#800000}
 .cadeau-melding{min-height:20px;margin:8px 0 0;font-size:14px;font-weight:700;color:#1a6b2a}
 .cadeau-sluit{display:block;min-height:44px;padding:0 22px;border:0;border-radius:22px;background:#eee;font:700 14px Mulish,system-ui,sans-serif;cursor:pointer}
+.groot-paneel{position:absolute;left:0;right:0;margin:0 auto;width:min(860px,calc(100% - 16px));box-sizing:border-box;z-index:20;background:#f3efec;border-radius:14px;padding:52px 12px 20px;box-shadow:0 12px 40px rgba(0,0,0,.4);text-align:center}
+.groot-sluit{position:absolute;top:6px;right:8px;min-width:44px;min-height:44px;padding:0 22px;border:0;border-radius:22px;background:#800000;color:#fff;font:700 15px Mulish,system-ui,sans-serif;cursor:pointer}
+.groot-sluit:focus-visible,.groot-paneel .doos-knoppen button:focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+.groot-laden{margin:24px 0;font-size:15px;color:#444}
+.groot-acties{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:20px}
+.groot-acties>*{box-sizing:border-box;flex:0 0 260px;justify-content:center;text-align:center}
+@media (max-width:600px){.groot-acties>*{flex:1 1 100%}}
+.cadeau-venster.in-frame{z-index:30}

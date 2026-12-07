@@ -12,11 +12,14 @@
     doos.style.setProperty("--s", String(s));
   }
 
+  var paneel = null, paneelStop = null, paneelVan = null;
   function hoogteMelden() {
     if (!ingebed) return;
     var h = Math.ceil(document.body.getBoundingClientRect().height);
     /* Staat het cadeauvenster open, dan moet de frame minstens tot onder het venster reiken. */
     if (venster && venster.open) h = Math.max(h, Math.ceil(venster.getBoundingClientRect().bottom + window.pageYOffset + 24));
+    /* Zelfde voor het grote doosvenster in de inbedkast. */
+    if (paneel) h = Math.max(h, Math.ceil(paneel.getBoundingClientRect().bottom + window.pageYOffset + 24));
     try { parent.postMessage({ bron: "tooldozen", type: "hoogte", hoogte: h }, "*"); } catch (e) {}
   }
 
@@ -39,6 +42,7 @@
     }
     function stopAuto() { if (!auto) return; auto = false; blok.classList.remove("sleept"); }
     if (auto) { blok.classList.add("sleept"); requestAnimationFrame(draai); }
+    var stopFn = function () { auto = false; };
     function hintWeg() { if (hint) hint.classList.add("weg"); }
     function markeer(id) {
       knoppen.forEach(function (k) { k.setAttribute("aria-pressed", k.dataset.kant === id ? "true" : "false"); });
@@ -70,6 +74,7 @@
     function los() { if (!sleep) return; sleep = null; blok.classList.remove("sleept"); }
     podium.addEventListener("pointerup", los);
     podium.addEventListener("pointercancel", los);
+    return stopFn;
   }
 
   var MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
@@ -185,9 +190,83 @@
     }
   }
 
+  /* Inbedkast: een klik op een doos opent een groot, niet-modaal paneel binnen de iframe (een gecentreerd modaal venster valt in een iframe buiten beeld). De grote doos wordt pas bij het openen opgehaald uit /embed/<slug>/, zodat de kastpagina licht blijft. */
+  function sluitPaneel() {
+    if (!paneel) return;
+    if (paneelStop) paneelStop();
+    var van = paneelVan;
+    paneel.remove(); paneel = null; paneelStop = null; paneelVan = null;
+    hoogteMelden();
+    if (van) van.focus({ preventScroll: true });
+  }
+  function openPaneel(li) {
+    var a = li.querySelector("a"), cadeauKnop = li.querySelector("[data-cadeau]");
+    if (!a) return;
+    sluitPaneel();
+    var slug = li.dataset.slug, naam = cadeauKnop ? cadeauKnop.dataset.naam : slug, url = a.getAttribute("href");
+    var p = document.createElement("div");
+    p.className = "groot-paneel"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", naam);
+    p.innerHTML = '<button type="button" class="groot-sluit" aria-label="Sluiten">Sluiten</button><div class="groot-inhoud" aria-live="polite"><p class="groot-laden">Even laden...</p></div>' +
+      '<div class="groot-acties"><a class="knop-open" target="_top"></a></div>';
+    var open = p.querySelector(".knop-open"); open.href = url; open.textContent = "Open " + naam;
+    if (cadeauKnop) {
+      var g = document.createElement("button"); g.type = "button"; g.className = "knop-cadeau";
+      ["naam", "kop", "url", "premium"].forEach(function (k) { g.dataset[k] = cadeauKnop.dataset[k]; });
+      g.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"></rect><path d="M3 13h18M12 9v12"></path><path d="M12 9C10 5 6 5 6 7.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"></path></svg>Geef dit cadeau';
+      g.addEventListener("click", function () { geefCadeau(g); });
+      p.querySelector(".groot-acties").appendChild(g);
+    }
+    p.querySelector(".groot-sluit").addEventListener("click", sluitPaneel);
+    p.style.top = Math.max(0, Math.round(li.getBoundingClientRect().top + window.pageYOffset - 8)) + "px";
+    document.body.appendChild(p);
+    paneel = p; paneelVan = a;
+    if (window.ResizeObserver) new ResizeObserver(hoogteMelden).observe(p);
+    hoogteMelden();
+    p.querySelector(".groot-sluit").focus({ preventScroll: true });
+    p.scrollIntoView({ block: "nearest" });
+    function toon(doosPlek) {
+      if (paneel !== p) return;
+      var binnen = p.querySelector(".groot-inhoud");
+      binnen.innerHTML = ""; binnen.appendChild(doosPlek);
+      var d = doosPlek.querySelector(".doos");
+      schaal(d); ververs(d);
+      var stop = maakDraaibaar(d);
+      paneelStop = stop;
+      hoogteMelden(); p.scrollIntoView({ block: "nearest" }); setTimeout(hoogteMelden, 80);
+    }
+    function mislukt() {
+      if (paneel !== p) return;
+      p.querySelector(".groot-inhoud").innerHTML = '<p class="groot-laden">De doos laadde niet. Gebruik de knop hieronder om de tool te openen.</p>';
+      hoogteMelden();
+    }
+    if (!window.fetch || !window.DOMParser) return mislukt();
+    fetch("/embed/" + encodeURIComponent(slug) + "/").then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+      var plek = new DOMParser().parseFromString(t, "text/html").querySelector(".doos-plek");
+      if (!plek) return mislukt();
+      toon(document.importNode(plek, true));
+    }).catch(mislukt);
+  }
+  function paneelStart() {
+    var kast = document.querySelector(".kast-ingebed ul.kast"); if (!kast) return;
+    kast.addEventListener("click", function (e) {
+      var a = e.target.closest("li > a"); if (!a) return;
+      e.preventDefault(); openPaneel(a.parentElement);
+    });
+    kast.addEventListener("keydown", function (e) {
+      if (e.key !== " " && e.key !== "Spacebar") return;
+      var a = e.target.closest && e.target.closest("li > a"); if (!a || e.target !== a) return;
+      e.preventDefault(); openPaneel(a.parentElement);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !paneel || (venster && venster.open)) return;
+      sluitPaneel();
+    }, true);
+  }
+
   function start() {
     verbergVerborgen();
     cadeauStart();
+    paneelStart();
     var dozen = document.querySelectorAll(".doos");
     dozen.forEach(function (d) {
       schaal(d); ververs(d);
