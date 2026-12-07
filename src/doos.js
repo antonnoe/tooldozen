@@ -191,7 +191,9 @@
   }
 
   /* Inbedkast: een klik op een doos opent een groot, niet-modaal paneel binnen de iframe (een gecentreerd modaal venster valt in een iframe buiten beeld). De grote doos wordt pas bij het openen opgehaald uit /embed/<slug>/, zodat de kastpagina licht blijft. */
+  function sluitVenster() { if (venster && venster.open) venster.close(); }
   function sluitPaneel() {
+    sluitVenster();
     if (!paneel) return;
     if (paneelStop) paneelStop();
     var van = paneelVan;
@@ -202,6 +204,7 @@
   function openPaneel(li) {
     var a = li.querySelector("a"), cadeauKnop = li.querySelector("[data-cadeau]");
     if (!a) return;
+    sluitVenster();
     sluitPaneel();
     var slug = li.dataset.slug, naam = cadeauKnop ? cadeauKnop.dataset.naam : slug, url = a.getAttribute("href");
     var p = document.createElement("div");
