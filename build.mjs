@@ -114,13 +114,16 @@ for (const d of dozen) {
 writeFileSync("dist/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "" })}
 <body class="kast-pagina"><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="${ABONNEMENT}">Word abonnee</a></header>
 <main><h1>De cadeaukast</h1><p class="sub">Gratis tools voor wie in Frankrijk woont of er een huis heeft. Aangeboden door de abonnees van Infofrankrijk.com.</p>
-<ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
+<ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
 <script src="/doos.js" defer></script></body></html>`);
 
 mkdirSync("dist/embed/kast", { recursive: true });
 writeFileSync("dist/embed/kast/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "embed/kast", index: false }).replace("<title>", '<base target="_top"><title>')}
-<body class="kast-pagina ingebed kast-ingebed"><main><ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
+<body class="kast-pagina ingebed kast-ingebed"><main><ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a></li>`).join("")}</ul></main>
 <script src="/doos.js" defer></script></body></html>`);
+
+// Lijst voor de Cockpit (knop in/uit de kast): alleen niet-concept dozen.
+writeFileSync("dist/dozen.json", JSON.stringify({ dozen: dozen.filter((d) => !d.concept).map((d) => ({ slug: d.slug, naam: d.naam, status: d.status, url: d.url, pagina: `${BASIS}/${d.slug}/` })) }, null, 1) + "\n");
 
 const vandaag = new Date().toISOString().slice(0, 10);
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...dozen.filter((d) => !d.concept).map((d) => d.slug + "/")].map((p) => `<url><loc>${BASIS}/${p}</loc><lastmod>${vandaag}</lastmod></url>`).join("")}</urlset>\n`);
