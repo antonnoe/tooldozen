@@ -1,5 +1,10 @@
 // Bouwt de tooldozen-site uit dozen/*.json naar dist/. Geen afhankelijkheden: node build.mjs
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync, rmSync } from "node:fs";
+/* Logo per doos (besluit Anton 07-12-2026, optie 2): logos/<slug>.svg of .png, groot naast naam en kop, en in een witte cirkel op de bovenkant. Zonder logo blijft de doos zoals hij was. */
+function logoVan(d) {
+  for (const ext of ["svg", "png"]) if (existsSync(`logos/${d.slug}.${ext}`)) return `/logos/${d.slug}.${ext}`;
+  return "";
+}
 
 const BASIS = (process.env.BASIS_URL || "https://tooldozen.vercel.app").replace(/\/$/, "");
 const ABONNEMENT = "https://infofrankrijk.com/abonnement/";
@@ -58,8 +63,8 @@ function doosHtml(d, modus) {
 <section class="kant kant-voor" aria-label="Voorkant">
 <div class="voor-tekst">
 <div class="voor-rij"><span class="merk">Infofrankrijk</span><span class="bouwjaar">Bouwjaar ${d.bouwjaar}, model ${d.model}</span></div>
-<h2 class="naam${d.naam.length > 14 ? " lang" : ""}">${esc(d.naam)}</h2>
-<p class="kop">${esc(d.kop)}</p>
+${logoVan(d) ? `<div class="naam-blok"><img class="logo-voor" src="${logoVan(d)}" alt=""><div class="naam-tekst">` : ""}<h2 class="naam${d.naam.length > 14 ? " lang" : ""}">${esc(d.naam)}</h2>
+<p class="kop">${esc(d.kop)}</p>${logoVan(d) ? "</div></div>" : ""}
 <p class="belofte">${esc(d.belofte)}</p>
 <ul class="badges">${d.badges.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
 </div>
@@ -72,7 +77,7 @@ ${premium ? `<div class="zegel ster"><svg viewBox="0 0 24 24" width="30" height=
 <section class="kant kant-achter" aria-label="Achterkant"><h2>Wat zit er in de doos</h2><div class="inhoud">${inhoud}</div></section>
 <section class="kant kant-links" aria-label="${esc(bron.label)}"><h2>${esc(bron.titel)}</h2>${bron.tekst ? `<p>${esc(bron.tekst)}</p>` : ""}${bron.items ? lijst(bron.items) : ""}${d.peil ? `<p class="stand">Stand Peil: ${plek("peil", d.stand.peil)}</p>` : ""}</section>
 <section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}${premium ? "" : `<div class="df"><p>${d.aanspreek === "u" ? "Als abonnee bewaart u uw uitkomst ook in" : "Als abonnee bewaar je je uitkomst ook in"} <strong>Mijn Dossier Frankrijk</strong>, op DossierFrankrijk.nl.</p>${link("Word abonnee", "df-knop")}</div>`}</section>
-<section class="kant kant-boven" aria-label="Bovenkant"><p class="boven-naam">${esc(d.naam)}</p><div class="boven-lijn"></div><p>${premium ? "Van Infofrankrijk, voor abonnees" : "Een tool van Infofrankrijk"}</p><p>${esc(premium ? `Inbegrepen bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + d.prijs : ""}` : cadeau(d))}</p>${link("Word abonnee", "knop-abonnee")}</section>
+<section class="kant kant-boven" aria-label="Bovenkant">${logoVan(d) ? `<div class="logo-boven"><img src="${logoVan(d)}" alt=""></div>` : ""}<p class="boven-naam">${esc(d.naam)}</p><div class="boven-lijn"></div><p>${premium ? "Van Infofrankrijk, voor abonnees" : "Een tool van Infofrankrijk"}</p><p>${esc(premium ? `Inbegrepen bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + d.prijs : ""}` : cadeau(d))}</p>${link("Word abonnee", "knop-abonnee")}</section>
 <section class="kant kant-onder" aria-label="Typeplaatje"><p class="merk">Typeplaatje</p><div class="typeplaatje">${d.typeplaatje.map(([k, v]) => `<div><strong>${esc(k)}</strong> ${esc(v)}</div>`).join("")}${d.repo ? `<div><strong>Laatste wijziging</strong> ${plek("wijziging", d.stand.wijziging)}</div>` : ""}${d.peil ? `<div><strong>Stand Peil</strong> ${plek("peil", d.stand.peil)}</div>` : ""}</div>
 <div class="regels">${d.regels.map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join("")}${premium ? `<p><strong>Inbegrepen:</strong> bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + esc(d.prijs) : ""}. ${link("Word abonnee")}</p>` : `<p><strong>Gratis:</strong> ${esc(cadeau(d))}. ${link("Word abonnee")}</p>`}</div></section>
 </div></div>${modus === "kast" ? `<div class="draai-hint vast"><svg class="icoon-360" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 60C22 60 17 45 17 31S23 4 34 4c5 0 9 3 11 8"/><path d="M40 10l5 3 2-6"/><path d="M60 39c0 6-12 10-28 10S4 45 4 38c0-4 4-7 11-9"/><path d="M10 25l6 4-4 5"/><text x="33" y="37" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="13" font-weight="700" fill="currentColor" stroke="#fff" stroke-width="4" paint-order="stroke">360°</text></svg></div>` : `<div class="draai-hint"><svg class="icoon-360" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 60C22 60 17 45 17 31S23 4 34 4c5 0 9 3 11 8"/><path d="M40 10l5 3 2-6"/><path d="M60 39c0 6-12 10-28 10S4 45 4 38c0-4 4-7 11-9"/><path d="M10 25l6 4-4 5"/><text x="33" y="37" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="13" font-weight="700" fill="currentColor" stroke="#fff" stroke-width="4" paint-order="stroke">360°</text></svg><span>Draai mij</span></div>`}</div>`;
@@ -105,6 +110,7 @@ function jsonLd(d) {
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist", { recursive: true });
 for (const f of ["doos.css", "doos.js", "site.css"]) copyFileSync(`src/${f}`, `dist/${f}`);
+if (existsSync("logos")) { mkdirSync("dist/logos", { recursive: true }); for (const f of readdirSync("logos")) copyFileSync(`logos/${f}`, `dist/logos/${f}`); }
 if (existsSync("og")) { mkdirSync("dist/og", { recursive: true }); for (const f of readdirSync("og")) copyFileSync(`og/${f}`, `dist/og/${f}`); }
 
 for (const d of dozen) {

@@ -87,3 +87,9 @@
 @media (prefers-reduced-motion:reduce){.premium .kant::after{animation:none}}
 .kant .strook-noot{margin-top:6px;font:italic 600 11.5px Mulish,system-ui,sans-serif;color:#f1d98a}
 .premium .kant .strook-noot{color:#1b1b1d}
+.naam-blok{display:flex;align-items:center;gap:14px}
+.naam-tekst{display:flex;flex-direction:column;gap:6px;min-width:0}
+.logo-voor{flex:none;width:92px;height:92px;object-fit:contain}
+.premium .logo-voor{box-sizing:border-box;padding:6px;background:#fff;border-radius:12px}
+.logo-boven{width:58px;height:58px;border-radius:29px;background:#fff;display:flex;align-items:center;justify-content:center}
+.logo-boven img{width:42px;height:42px;object-fit:contain}
