@@ -15,6 +15,8 @@
   function hoogteMelden() {
     if (!ingebed) return;
     var h = Math.ceil(document.body.getBoundingClientRect().height);
+    /* Staat het cadeauvenster open, dan moet de frame minstens tot onder het venster reiken. */
+    if (venster && venster.open) h = Math.max(h, Math.ceil(venster.getBoundingClientRect().bottom + window.pageYOffset + 24));
     try { parent.postMessage({ bron: "tooldozen", type: "hoogte", hoogte: h }, "*"); } catch (e) {}
   }
 
@@ -129,12 +131,14 @@
     var v = document.createElement("dialog");
     v.className = "cadeau-venster";
     v.setAttribute("aria-labelledby", "cadeau-titel");
-    v.innerHTML = '<h2 id="cadeau-titel"></h2><label for="cadeau-tekst">Je bericht (pas het gerust aan)</label><textarea id="cadeau-tekst" rows="5"></textarea>' +
+    v.innerHTML = '<button type="button" class="cadeau-sluit">Sluiten</button><h2 id="cadeau-titel"></h2><label for="cadeau-tekst">Je bericht (pas het gerust aan)</label><textarea id="cadeau-tekst" rows="5"></textarea>' +
       '<div class="cadeau-keuzes"><a class="c-wa" target="_blank" rel="noopener">WhatsApp</a><a class="c-mail" target="_blank" rel="noopener">E-mail</a><a class="c-fb" target="_blank" rel="noopener">Facebook</a><button type="button" class="c-kopie">Kopieer de link</button></div>' +
-      '<p class="cadeau-melding" role="status" aria-live="polite"></p><button type="button" class="cadeau-sluit">Sluiten</button>';
+      '<p class="cadeau-melding" role="status" aria-live="polite"></p>';
     document.body.appendChild(v);
     v.querySelector(".cadeau-sluit").addEventListener("click", function () { v.close(); });
     v.addEventListener("click", function (e) { if (e.target === v) v.close(); });
+    v.addEventListener("close", hoogteMelden);
+    v.addEventListener("keydown", function (e) { if (e.key === "Escape") v.close(); });
     return v;
   }
   function openVenster(k) {
@@ -148,15 +152,23 @@
       v.querySelector(".c-mail").href = "mailto:?subject=" + encodeURIComponent("Een gratis tool van Infofrankrijk: " + k.dataset.naam) + "&body=" + t;
       v.querySelector(".c-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
     }
-    zetLinks(); tekst.oninput = zetLinks;
+    zetLinks(); tekst.oninput = zetLinks; tekst.onmouseup = hoogteMelden;
     v.querySelector(".c-kopie").onclick = function () {
       kopieer(link).then(function () { melding.textContent = "Gekopieerd"; }, function () { melding.textContent = "Kopiëren lukte niet, selecteer de link in het bericht."; });
     };
-    /* In een iframe is het venster midden in de hele (hoge) frame onzichtbaar; zet het bij de knop. */
-    v.style.top = ""; v.style.margin = "";
-    if (ingebed) { v.style.margin = "0 auto"; v.style.top = Math.max(8, k.getBoundingClientRect().top - 60) + "px"; }
-    if (typeof v.showModal === "function") v.showModal(); else v.setAttribute("open", "");
-    tekst.focus();
+    /* In een iframe valt een gecentreerd venster buiten beeld: direct onder de knop tonen, niet-modaal, en de hoogte melden. */
+    v.style.top = ""; v.style.margin = ""; v.classList.toggle("in-frame", ingebed);
+    if (ingebed) {
+      v.style.top = Math.round(k.getBoundingClientRect().bottom + window.pageYOffset + 8) + "px";
+      v.show();
+      hoogteMelden();
+      tekst.focus({ preventScroll: true });
+      v.scrollIntoView({ block: "nearest" });
+      setTimeout(hoogteMelden, 60);
+    } else {
+      if (typeof v.showModal === "function") v.showModal(); else v.setAttribute("open", "");
+      tekst.focus();
+    }
   }
   function geefCadeau(k) {
     if (navigator.share) {
