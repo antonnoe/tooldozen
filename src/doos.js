@@ -5,10 +5,10 @@
   var ingebed = false;
   try { ingebed = window.self !== window.top; } catch (e) { ingebed = true; }
 
-  function schaal(doos) {
+  function schaal(doos, max) {
     var ouder = doos.parentElement;
     var breed = ouder ? ouder.clientWidth : 760;
-    var s = Math.min(1, breed / 760);
+    var s = Math.min(max || 1, breed / 760);
     doos.style.setProperty("--s", String(s));
   }
 
@@ -232,7 +232,7 @@
       var binnen = p.querySelector(".groot-inhoud");
       binnen.innerHTML = ""; binnen.appendChild(doosPlek);
       var d = doosPlek.querySelector(".doos");
-      schaal(d); ververs(d);
+      schaal(d, 1.6); ververs(d);
       var stop = maakDraaibaar(d);
       paneelStop = stop;
       hoogteMelden(); p.scrollIntoView({ block: "nearest" }); setTimeout(hoogteMelden, 80);
