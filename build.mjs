@@ -158,7 +158,7 @@ writeFileSync("dist/embed/kast/index.html", `${kopHtml({ titel: "De cadeaukast v
 <script src="/doos.js" defer></script></body></html>`);
 
 // Lijst voor de Cockpit (knop in/uit de kast): alleen niet-concept dozen.
-writeFileSync("dist/dozen.json", JSON.stringify({ dozen: dozen.filter((d) => !d.concept).map((d) => ({ slug: d.slug, naam: d.naam, status: d.status, url: d.url, pagina: `${BASIS}/${d.slug}/` })) }, null, 1) + "\n");
+writeFileSync("dist/dozen.json", JSON.stringify({ dozen: dozen.filter((d) => !d.concept).map((d) => ({ slug: d.slug, naam: d.naam, status: d.status, categorie: d.categorie || "", url: d.url, pagina: `${BASIS}/${d.slug}/` })) }, null, 1) + "\n");
 
 const vandaag = new Date().toISOString().slice(0, 10);
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...dozen.filter((d) => !d.concept).map((d) => d.slug + "/")].map((p) => `<url><loc>${BASIS}/${p}</loc><lastmod>${vandaag}</lastmod></url>`).join("")}</urlset>\n`);
