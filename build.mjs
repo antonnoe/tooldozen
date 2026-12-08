@@ -104,11 +104,11 @@ function knoppenHtml(d) {
 }
 
 function kopHtml({ titel, beschrijving, pad, index = true, extra = "" }) {
-  const og = pad && existsSync(`og/${pad.replace(/\//g, "")}.png`) ? `<meta property="og:image" content="${BASIS}/og/${pad.replace(/\//g, "")}.png">` : "";
+  const og = pad && existsSync(`og/${pad.replace(/\//g, "")}.png`) ? `<meta property="og:image" content="${BASIS}/og/${pad.replace(/\//g, "")}.png"><meta property="og:image:secure_url" content="${BASIS}/og/${pad.replace(/\//g, "")}.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(titel)}"><meta name="twitter:card" content="summary_large_image">` : "";
   return `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titel)}</title><meta name="description" content="${esc(beschrijving)}">
 ${index ? `<link rel="canonical" href="${BASIS}/${pad ? pad + "/" : ""}">` : '<meta name="robots" content="noindex">'}
-<meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschrijving)}"><meta property="og:type" content="website"><meta property="og:url" content="${BASIS}/${pad ? pad + "/" : ""}">${og}
+<meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschrijving)}"><meta property="og:type" content="website"><meta property="og:site_name" content="Infofrankrijk"><meta property="og:locale" content="nl_NL"><meta property="og:url" content="${BASIS}/${pad ? pad + "/" : ""}">${og}
 ${FONTS}<link rel="icon" href="data:,"><link rel="stylesheet" href="/doos.css"><link rel="stylesheet" href="/site.css">${extra}</head>`;
 }
 

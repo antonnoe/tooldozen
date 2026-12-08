@@ -143,6 +143,22 @@
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) return navigator.clipboard.writeText(tekst).catch(oud);
     return oud();
   }
+  /* Forum: de doos als plaatje met link, als opgemaakte inhoud (text/html), zodat een teksteditor zoals die van NING hem als plaatje plakt. */
+  function kopieerPlaatje(k) {
+    var link = cadeauLink(k), naam = k.dataset.naam;
+    var html = '<a href="' + link + '"><img src="' + DOZEN + '/og/' + k.dataset.slug + '.png" alt="' + naam.replace(/"/g, "&quot;") + ', een cadeau van Infofrankrijk" width="600"></a><br><a href="' + link + '">' + naam.replace(/</g, "&lt;") + ': open de doos</a>';
+    return new Promise(function (ok, fout) {
+      var d = document.createElement("div");
+      d.contentEditable = "true"; d.innerHTML = html; d.style.position = "fixed"; d.style.left = "-9999px"; d.style.top = "0";
+      document.body.appendChild(d);
+      var r = document.createRange(); r.selectNodeContents(d);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var gelukt = false;
+      try { gelukt = document.execCommand("copy"); } catch (e) {}
+      sel.removeAllRanges(); d.remove();
+      gelukt ? ok() : fout(new Error("kopieren mislukt"));
+    });
+  }
   function maakVenster() {
     var v = document.createElement("dialog");
     v.className = "cadeau-venster";
@@ -159,7 +175,8 @@
       '<input type="text" name="website" tabindex="-1" autocomplete="off" class="cv-pot" aria-hidden="true">' +
       '<button type="submit" class="knop-cadeau">Verstuur het cadeau</button><p class="cv-melding" role="status" aria-live="polite"></p>' +
       '<p class="cv-klein">Het adres van de ontvanger gebruiken we alleen om dit cadeau te bezorgen.</p></form>' +
-      '<h3>Of stuur de doos zelf</h3><div class="cadeau-keuzes"><a class="c-wa" target="_blank" rel="noopener">WhatsApp</a><a class="c-fb" target="_blank" rel="noopener">Facebook</a><button type="button" class="c-meer">Signal en meer</button><button type="button" class="c-kopie">Kopieer de link</button></div>' +
+      '<h3>Of stuur de doos zelf</h3><div class="cadeau-keuzes"><a class="c-wa" target="_blank" rel="noopener">WhatsApp</a><a class="c-fb" target="_blank" rel="noopener">Facebook</a><a class="c-li" target="_blank" rel="noopener">LinkedIn</a><button type="button" class="c-meer">Signal en meer</button><a class="c-meer-tab" target="_blank" rel="noopener">Signal en meer &#8599;</a><button type="button" class="c-kopie">Kopieer de link</button></div>' +
+      '<h3>Op een forum, zoals Nederlanders.fr</h3><button type="button" class="c-forum">Kopieer de doos als plaatje met link</button><p class="cv-klein">Plak hem daarna gewoon in je bericht.</p>' +
       '<h3>Op je eigen website</h3><button type="button" class="c-embed">Kopieer de embedcode</button>' +
       '<p class="cadeau-melding" role="status" aria-live="polite"></p>';
     document.body.appendChild(v);
@@ -178,14 +195,21 @@
     var tekst = cadeauBericht(k);
     v.querySelector(".c-wa").href = "https://wa.me/?text=" + encodeURIComponent(tekst);
     v.querySelector(".c-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
-    var meer = v.querySelector(".c-meer");
-    meer.hidden = !navigator.share;
+    v.querySelector(".c-li").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(link);
+    var meer = v.querySelector(".c-meer"), meerTab = v.querySelector(".c-meer-tab");
+    /* In een iframe mag het deelmenu meestal niet (de afnemer moet het toestaan): dan een nieuw tabblad met de doospagina, waar het wel werkt. */
+    meer.hidden = !navigator.share || ingebed;
+    meerTab.hidden = !(navigator.share && ingebed);
+    meerTab.href = DOZEN + "/" + k.dataset.slug + "/?geef=1";
     meer.onclick = function () {
       navigator.share({ title: k.dataset.naam + ", een cadeau van Infofrankrijk", text: tekst.replace(" " + link, ""), url: link })
         .catch(function (e) { if (e && e.name !== "AbortError") melding.textContent = "Delen lukte hier niet. Kopieer de link."; });
     };
     v.querySelector(".c-kopie").onclick = function () {
       kopieer(link).then(function () { melding.textContent = "Link gekopieerd: " + link; }, function () { melding.textContent = "Kopiëren lukte niet: " + link; });
+    };
+    v.querySelector(".c-forum").onclick = function () {
+      kopieerPlaatje(k).then(function () { melding.textContent = "Gekopieerd. Plak het in je bericht op het forum: de doos verschijnt als plaatje met de link."; }, function () { melding.textContent = "Kopiëren lukte niet. Plak dan de link: " + link; });
     };
     v.querySelector(".c-embed").onclick = function () {
       kopieer(embedCode(k)).then(function () { melding.textContent = "Embedcode gekopieerd. Plak hem als HTML op je website."; }, function () { melding.textContent = "Kopiëren lukte niet."; });
@@ -240,6 +264,8 @@
     if (zweef && gewone && window.IntersectionObserver) {
       new IntersectionObserver(function (items) { zweef.hidden = items[0].isIntersecting; }).observe(gewone);
     }
+    /* ?geef=1: vanuit een iframe hierheen gestuurd om te delen; open het cadeauvenster meteen. */
+    if (gewone && /[?&]geef=1/.test(location.search)) geefCadeau(gewone);
   }
 
   /* Inbedkast: een klik op een doos opent een groot, niet-modaal paneel binnen de iframe (een gecentreerd modaal venster valt in een iframe buiten beeld). De grote doos wordt pas bij het openen opgehaald uit /embed/<slug>/, zodat de kastpagina licht blijft. */
