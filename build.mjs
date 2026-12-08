@@ -7,6 +7,7 @@ function logoVan(d) {
 }
 
 const BASIS = (process.env.BASIS_URL || "https://tooldozen.vercel.app").replace(/\/$/, "");
+const CADEAU_BASIS = "https://savoirfrance.fr/cadeau";
 const ABONNEMENT = "https://infofrankrijk.com/abonnement/";
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">';
 
@@ -41,7 +42,7 @@ for (const d of dozen) d.stand = await stand(d);
 
 const CADEAU_ICOON = (px) => `<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"></rect><path d="M3 13h18M12 9v12"></path><path d="M12 9C10 5 6 5 6 7.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"></path></svg>`.replace(/SZ/g, px);
 function cadeauData(d) {
-  return `data-cadeau data-naam="${esc(d.naam)}" data-kop="${esc(d.kop)}" data-url="${esc(d.url)}" data-premium="${d.status === "premium" ? "1" : "0"}"`;
+  return `data-cadeau data-slug="${esc(d.slug)}" data-naam="${esc(d.naam)}" data-kop="${esc(d.kop)}" data-url="${esc(d.url)}" data-premium="${d.status === "premium" ? "1" : "0"}"`;
 }
 function cadeauBlok(d, voor = "", zwevend = false) {
   const regel = d.status === "premium" ? "Ken je iemand die hiermee geholpen is? Stuur het door." : "Ken je iemand die hiermee geholpen is? Stuur het door, het is gratis.";
@@ -122,6 +123,24 @@ for (const d of dozen) {
 <div class="doos-plek">${doosHtml(d, "pagina")}${knoppenHtml(d)}</div>
 <div class="open">${cadeauBlok(d, `<a class="knop-open" href="${esc(d.url)}">Open ${esc(d.naam)}</a>`, true)}</div></main>
 <script src="/doos.js" defer></script></body></html>`);
+  mkdirSync(`dist/cadeau/${d.slug}`, { recursive: true });
+  const cadeauKop = kopHtml({ titel: `Een cadeau voor je: ${d.naam}`, beschrijving: `${d.kop} Open de doos en ontdek wat erin zit.`, pad: d.slug, index: false })
+    .replace(/href="\/(doos|site)\.css"/g, `href="${BASIS}/$1.css"`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${CADEAU_BASIS}/${d.slug}/">`);
+  writeFileSync(`dist/cadeau/${d.slug}/index.html`, `${cadeauKop}
+<body class="cadeau-pagina${d.status === "premium" ? " premium-pagina" : ""}" data-slug="${esc(d.slug)}"><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a></header>
+<main class="pagina"><p class="cadeau-ontvangen">${CADEAU_ICOON(22)}<span>Je hebt een cadeau gekregen</span></p><h1>${esc(d.naam)}</h1><p class="sub">${esc(d.kop)}</p>
+<div class="doos-plek">${doosHtml(d, "pagina").replace(/src="\/logos\//g, `src="${BASIS}/logos/`)}${knoppenHtml(d)}</div>
+<div class="open"><a class="knop-open" href="${esc(d.url)}">Open ${esc(d.naam)}</a></div>
+<form class="cadeau-keus" novalidate><h2>Blijf op de hoogte, als je dat wilt</h2>
+<label class="cv-veld">Je e-mailadres<input type="email" name="email" autocomplete="email" required></label>
+<label class="cv-vink"><input type="checkbox" name="nieuwsbrief"> Stuur me de nieuwsbrief van Nederlanders.fr</label>
+<label class="cv-vink"><input type="checkbox" name="nlfr"> Ik wil lid worden van Nederlanders.fr</label>
+<label class="cv-vink"><input type="checkbox" name="abonnement"> Vertel me over het abonnement op Infofrankrijk</label>
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="cv-pot" aria-hidden="true">
+<button type="submit" class="knop-open">Bewaar mijn keuze</button><p class="cv-melding" role="status" aria-live="polite"></p>
+<p class="cv-klein">Je kiest zelf. Zonder keuze bewaren we niets.</p></form></main>
+<script src="${BASIS}/doos.js" defer></script></body></html>`);
   mkdirSync(`dist/embed/${d.slug}`, { recursive: true });
   writeFileSync(`dist/embed/${d.slug}/index.html`, `${kopHtml({ titel: d.naam, beschrijving: d.belofte, pad: `embed/${d.slug}`, index: false })}
 <body class="ingebed"><div class="doos-plek">${doosHtml(d, "embed")}${knoppenHtml(d)}</div><div class="embed-cadeau">${cadeauBlok(d)}</div><script src="/doos.js" defer></script></body></html>`);

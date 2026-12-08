@@ -111,13 +111,19 @@
   }
 
 
-  /* Geef dit cadeau: tool doorsturen. Op een telefoon het deelmenu, anders een eenvoudig venster met bewerkbaar bericht. */
+  /* Geef dit cadeau: de doos doorsturen, niet de tool (besluit Anton 08-12-2026). De link wijst naar de cadeaupagina met de doos
+     (savoirfrance.fr/cadeau/<slug>/). Kanalen: e-mail (wij bezorgen, gever en ontvanger in de Cockpit), WhatsApp, Facebook,
+     Signal en meer (deelmenu), link kopiëren en een embedcode. */
   var venster = null;
-  function cadeauLink(url) { return url + (url.indexOf("?") === -1 ? "?" : "&") + "cadeau=1"; }
+  var COCKPIT = "https://antonnoe-antons-cockpit-private.vercel.app";
+  var DOZEN = "https://tooldozen.vercel.app";
+  function cadeauLink(k) { return "https://savoirfrance.fr/cadeau/" + k.dataset.slug + "/"; }
   function cadeauBericht(k) {
-    var link = cadeauLink(k.dataset.url);
     var gratis = k.dataset.premium === "1" ? "een tool" : "een gratis tool";
-    return "Ik dacht aan je. Dit is " + gratis + " van Infofrankrijk: " + k.dataset.naam + ", " + k.dataset.kop.replace(/\.$/, "") + ". " + link;
+    return "Ik dacht aan je. Dit is " + gratis + " van Infofrankrijk: " + k.dataset.naam + ", " + k.dataset.kop.replace(/\.$/, "") + ". Open de doos: " + cadeauLink(k);
+  }
+  function embedCode(k) {
+    return '<iframe src="' + DOZEN + '/embed/' + k.dataset.slug + '/" title="' + k.dataset.naam.replace(/"/g, "&quot;") + ', een tool van Infofrankrijk" style="width:100%;max-width:760px;height:600px;border:0" loading="lazy"></iframe>';
   }
   function kopieer(tekst, tekstvak) {
     var oud = function () { return new Promise(function (ok, fout) {
@@ -126,7 +132,7 @@
       t.focus(); t.select();
       var gelukt = false;
       try { gelukt = document.execCommand("copy"); } catch (e) {}
-      if (!tekstvak) document.body.removeChild(t);
+      if (!tekstvak) t.remove();
       gelukt ? ok() : fout(new Error("kopieren mislukt"));
     }); };
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) return navigator.clipboard.writeText(tekst).catch(oud);
@@ -136,8 +142,20 @@
     var v = document.createElement("dialog");
     v.className = "cadeau-venster";
     v.setAttribute("aria-labelledby", "cadeau-titel");
-    v.innerHTML = '<button type="button" class="cadeau-sluit">Sluiten</button><h2 id="cadeau-titel"></h2><label for="cadeau-tekst">Je bericht (pas het gerust aan)</label><textarea id="cadeau-tekst" rows="5"></textarea>' +
-      '<div class="cadeau-keuzes"><a class="c-wa" target="_blank" rel="noopener">WhatsApp</a><a class="c-mail" target="_blank" rel="noopener">E-mail</a><a class="c-fb" target="_blank" rel="noopener">Facebook</a><button type="button" class="c-kopie">Kopieer de link</button></div>' +
+    v.innerHTML = '<button type="button" class="cadeau-sluit">Sluiten</button><h2 id="cadeau-titel"></h2>' +
+      '<form class="cv-mail" novalidate><h3>Per e-mail, wij bezorgen de doos</h3>' +
+      '<label class="cv-veld">Je naam<input name="gever_naam" autocomplete="name" required></label>' +
+      '<label class="cv-veld">Je e-mailadres<input type="email" name="gever_email" autocomplete="email" required></label>' +
+      '<label class="cv-veld">E-mailadres van de ontvanger<input type="email" name="ontvanger_email" required></label>' +
+      '<label class="cv-veld">Je bericht (pas het gerust aan)<textarea name="bericht" rows="3"></textarea></label>' +
+      '<label class="cv-vink"><input type="checkbox" name="nieuwsbrief"> Stuur mij de nieuwsbrief van Nederlanders.fr</label>' +
+      '<label class="cv-vink"><input type="checkbox" name="nlfr"> Ik wil lid worden van Nederlanders.fr</label>' +
+      '<label class="cv-vink"><input type="checkbox" name="abonnement"> Vertel mij over het abonnement op Infofrankrijk</label>' +
+      '<input type="text" name="website" tabindex="-1" autocomplete="off" class="cv-pot" aria-hidden="true">' +
+      '<button type="submit" class="knop-cadeau">Verstuur het cadeau</button><p class="cv-melding" role="status" aria-live="polite"></p>' +
+      '<p class="cv-klein">Het adres van de ontvanger gebruiken we alleen om dit cadeau te bezorgen.</p></form>' +
+      '<h3>Of stuur de doos zelf</h3><div class="cadeau-keuzes"><a class="c-wa" target="_blank" rel="noopener">WhatsApp</a><a class="c-fb" target="_blank" rel="noopener">Facebook</a><button type="button" class="c-meer">Signal en meer</button><button type="button" class="c-kopie">Kopieer de link</button></div>' +
+      '<h3>Op je eigen website</h3><button type="button" class="c-embed">Kopieer de embedcode</button>' +
       '<p class="cadeau-melding" role="status" aria-live="polite"></p>';
     document.body.appendChild(v);
     v.querySelector(".cadeau-sluit").addEventListener("click", function () { v.close(); });
@@ -148,18 +166,39 @@
   }
   function openVenster(k) {
     if (!venster) venster = maakVenster();
-    var v = venster, tekst = v.querySelector("textarea"), link = cadeauLink(k.dataset.url), melding = v.querySelector(".cadeau-melding");
+    var v = venster, link = cadeauLink(k), melding = v.querySelector(".cadeau-melding"), f = v.querySelector(".cv-mail"), fm = f.querySelector(".cv-melding");
     v.querySelector("h2").textContent = "Geef " + k.dataset.naam + " cadeau";
-    tekst.value = cadeauBericht(k); melding.textContent = "";
-    function zetLinks() {
-      var t = encodeURIComponent(tekst.value);
-      v.querySelector(".c-wa").href = "https://wa.me/?text=" + t;
-      v.querySelector(".c-mail").href = "mailto:?subject=" + encodeURIComponent("Een gratis tool van Infofrankrijk: " + k.dataset.naam) + "&body=" + t;
-      v.querySelector(".c-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
-    }
-    zetLinks(); tekst.oninput = zetLinks; tekst.onmouseup = hoogteMelden;
+    f.bericht.value = "Ik dacht aan je. Misschien heb je hier iets aan."; fm.textContent = ""; melding.textContent = "";
+    f.querySelector("button[type=submit]").disabled = false;
+    var tekst = cadeauBericht(k);
+    v.querySelector(".c-wa").href = "https://wa.me/?text=" + encodeURIComponent(tekst);
+    v.querySelector(".c-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link);
+    var meer = v.querySelector(".c-meer");
+    meer.hidden = !navigator.share;
+    meer.onclick = function () {
+      navigator.share({ title: k.dataset.naam + ", een cadeau van Infofrankrijk", text: tekst.replace(" " + link, ""), url: link })
+        .catch(function (e) { if (e && e.name !== "AbortError") melding.textContent = "Delen lukte hier niet. Kopieer de link."; });
+    };
     v.querySelector(".c-kopie").onclick = function () {
-      kopieer(link).then(function () { melding.textContent = "Gekopieerd"; }, function () { melding.textContent = "Kopiëren lukte niet, selecteer de link in het bericht."; });
+      kopieer(link).then(function () { melding.textContent = "Link gekopieerd: " + link; }, function () { melding.textContent = "Kopiëren lukte niet: " + link; });
+    };
+    v.querySelector(".c-embed").onclick = function () {
+      kopieer(embedCode(k)).then(function () { melding.textContent = "Embedcode gekopieerd. Plak hem als HTML op je website."; }, function () { melding.textContent = "Kopiëren lukte niet."; });
+    };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var knop = f.querySelector("button[type=submit]");
+      var data = { slug: k.dataset.slug, naam: k.dataset.naam, gever_naam: f.gever_naam.value, gever_email: f.gever_email.value, ontvanger_email: f.ontvanger_email.value,
+        bericht: f.bericht.value, website: f.website.value, keuzes: { nieuwsbrief: f.nieuwsbrief.checked, nlfr: f.nlfr.checked, abonnement: f.abonnement.checked } };
+      knop.disabled = true; fm.textContent = "Bezig met versturen…";
+      fetch(COCKPIT + "/api/cadeau", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (b) { return { ok: r.ok && b.ok, b: b }; }); })
+        .then(function (u) {
+          if (u.ok) { fm.textContent = "Verstuurd. " + f.ontvanger_email.value + " krijgt de doos per e-mail."; f.ontvanger_email.value = ""; }
+          else { fm.textContent = (u.b && u.b.fout) || "Versturen lukte niet. Gebruik WhatsApp of kopieer de link."; }
+          knop.disabled = false; hoogteMelden();
+        })
+        .catch(function () { fm.textContent = "Versturen lukte niet. Gebruik WhatsApp of kopieer de link."; knop.disabled = false; });
     };
     /* In een iframe valt een gecentreerd venster buiten beeld: direct onder de knop tonen, niet-modaal, en de hoogte melden. */
     v.style.top = ""; v.style.margin = ""; v.classList.toggle("in-frame", ingebed);
@@ -167,20 +206,28 @@
       v.style.top = Math.round(k.getBoundingClientRect().bottom + window.pageYOffset + 8) + "px";
       v.show();
       hoogteMelden();
-      tekst.focus({ preventScroll: true });
       v.scrollIntoView({ block: "nearest" });
       setTimeout(hoogteMelden, 60);
     } else {
       if (typeof v.showModal === "function") v.showModal(); else v.setAttribute("open", "");
-      tekst.focus();
     }
   }
-  function geefCadeau(k) {
-    if (navigator.share) {
-      var link = cadeauLink(k.dataset.url);
-      navigator.share({ title: k.dataset.naam + ", van Infofrankrijk", text: cadeauBericht(k).replace(" " + link, ""), url: link })
-        .catch(function (e) { if (!e || e.name !== "AbortError") openVenster(k); });
-    } else openVenster(k);
+  function geefCadeau(k) { openVenster(k); }
+  /* Cadeaupagina: de ontvanger kiest zelf of hij iets wil ontvangen. */
+  function cadeauPagina() {
+    var body = document.body; if (!body.classList.contains("cadeau-pagina")) return;
+    try { var van = new URLSearchParams(location.search).get("van"); if (van) body.querySelector(".cadeau-ontvangen span").textContent = "Je hebt een cadeau gekregen van " + van.slice(0, 60); } catch (e) {}
+    var f = body.querySelector(".cadeau-keus"); if (!f) return;
+    var fm = f.querySelector(".cv-melding");
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = { slug: body.dataset.slug, email: f.email.value, website: f.website.value, keuzes: { nieuwsbrief: f.nieuwsbrief.checked, nlfr: f.nlfr.checked, abonnement: f.abonnement.checked } };
+      fm.textContent = "Bezig…";
+      fetch(COCKPIT + "/api/cadeau/aanmelding", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().then(function (b) { return { ok: r.ok && b.ok, b: b }; }); })
+        .then(function (u) { fm.textContent = u.ok ? "Dank je, je keuze is bewaard." : ((u.b && u.b.fout) || "Bewaren lukte niet."); })
+        .catch(function () { fm.textContent = "Bewaren lukte niet. Probeer het later nog eens."; });
+    });
   }
   function cadeauStart() {
     document.querySelectorAll("[data-cadeau]").forEach(function (k) { k.addEventListener("click", function () { geefCadeau(k); }); });
@@ -269,6 +316,7 @@
   function start() {
     verbergVerborgen();
     cadeauStart();
+    cadeauPagina();
     paneelStart();
     var dozen = document.querySelectorAll(".doos");
     dozen.forEach(function (d) {
