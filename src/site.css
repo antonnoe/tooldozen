@@ -78,3 +78,7 @@ body.ingebed{background:transparent}
 .cadeau-keus{max-width:520px;margin:34px auto 0;padding:20px 22px;background:#fff;border-radius:14px;border-top:6px solid #800000;text-align:left}
 .cadeau-keus h2{margin:0 0 4px;font:700 19px Poppins,system-ui,sans-serif;color:#800000}
 .cadeau-venster:modal{max-height:92vh;overflow:auto}
+.cadeau-venster .cv-veld{display:flex;flex-direction:column;align-items:stretch;margin:0}
+.cadeau-venster .cv-veld input,.cadeau-venster .cv-veld textarea{width:100%;display:block}
+.cadeau-venster .cv-vink{display:flex;flex-direction:row;align-items:flex-start;margin:0;font-weight:400}
+.cadeau-venster .cv-vink input{width:20px;height:20px}
