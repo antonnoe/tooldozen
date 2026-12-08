@@ -94,7 +94,7 @@
 
   /* Verborgen dozen: de Cockpit bepaalt welke dozen uit de kast staan. Alleen op / en /embed/kast/. Faalt het ophalen (of na 4 s), dan blijft alles zichtbaar. */
   function verbergVerborgen() {
-    var kast = document.querySelector("ul.kast"); if (!kast || !window.fetch) return;
+    var kast = document.querySelector(".afdelingen") || document.querySelector("ul.kast"); if (!kast || !window.fetch) return;
     var stop = typeof AbortController === "function" ? new AbortController() : null;
     var timer = setTimeout(function () { if (stop) stop.abort(); }, 4000);
     fetch("https://antonnoe-antons-cockpit-private.vercel.app/api/tooldozen/zichtbaar", stop ? { signal: stop.signal } : {})
@@ -105,6 +105,11 @@
         d.verborgen.forEach(function (slug) {
           if (typeof slug !== "string") return;
           kast.querySelectorAll("li[data-slug]").forEach(function (li) { if (li.dataset.slug === slug) li.style.display = "none"; });
+        });
+        kast.querySelectorAll(".afdeling").forEach(function (sec) {
+          var n = 0; sec.querySelectorAll("li[data-slug]").forEach(function (li) { if (li.style.display !== "none") n++; });
+          var t = sec.querySelector("[data-telling]"); if (t) t.textContent = n + (n === 1 ? " doos" : " dozen");
+          sec.style.display = n ? "" : "none";
         });
         hoogteMelden();
       }).catch(function () { clearTimeout(timer); });
@@ -297,7 +302,7 @@
     }).catch(mislukt);
   }
   function paneelStart() {
-    var kast = document.querySelector(".kast-ingebed ul.kast"); if (!kast) return;
+    var kast = document.querySelector(".kast-ingebed main"); if (!kast) return;
     kast.addEventListener("click", function (e) {
       var a = e.target.closest("li > a"); if (!a) return;
       e.preventDefault(); openPaneel(a.parentElement);

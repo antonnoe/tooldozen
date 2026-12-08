@@ -29,6 +29,20 @@ const dozen = readdirSync("dozen").filter((f) => f.endsWith(".json")).sort()
   .map((f) => JSON.parse(readFileSync(`dozen/${f}`, "utf8")))
   .sort((x, y) => (y.status === "premium") - (x.status === "premium"));
 
+// Afdelingen van de cadeaukast (besluit Anton 08-12-2026, als in een boekwinkel). Elke categorie hoort bij precies één afdeling.
+const AFDELINGEN = JSON.parse(readFileSync("afdelingen.json", "utf8"));
+for (const d of dozen.filter((x) => !x.concept)) {
+  if (!AFDELINGEN.some((g) => g.categorieen.includes(d.categorie))) throw new Error(`${d.slug}: categorie "${d.categorie}" staat in geen enkele afdeling (afdelingen.json)`);
+}
+const telDozen = (n) => `${n} ${n === 1 ? "doos" : "dozen"}`;
+function kastHtml(li) {
+  return `<div class="afdelingen">${AFDELINGEN.map((g) => {
+    const hier = dozen.filter((d) => !d.concept && g.categorieen.includes(d.categorie));
+    if (!hier.length) return "";
+    return `<section class="afdeling"><h2 class="bord">${esc(g.naam)} <small data-telling>${telDozen(hier.length)}</small></h2><ul class="kast">${hier.map(li).join("")}</ul></section>`;
+  }).join("")}</div>`;
+}
+
 for (const d of dozen) {
   for (const veld of ["slug", "naam", "kop", "belofte", "aanspreek", "status", "url", "bouwjaar", "model", "badges", "stappen", "inhoud", "bron", "bewaren", "typeplaatje", "regels"]) {
     if (d[veld] === undefined) throw new Error(`${d.slug || "?"}: veld ${veld} ontbreekt`);
@@ -149,12 +163,12 @@ for (const d of dozen) {
 writeFileSync("dist/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "" })}
 <body class="kast-pagina"><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="${ABONNEMENT}">Word abonnee</a></header>
 <main><h1>De cadeaukast</h1><p class="sub">Gratis tools voor wie in Frankrijk woont of er een huis heeft. Aangeboden door de abonnees van Infofrankrijk.com.</p>
-<ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`).join("")}</ul></main>
+${kastHtml((d) => `<li data-slug="${d.slug}"><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`)}</main>
 <script src="/doos.js" defer></script></body></html>`);
 
 mkdirSync("dist/embed/kast", { recursive: true });
 writeFileSync("dist/embed/kast/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "embed/kast", index: false }).replace("<title>", '<base target="_top"><title>')}
-<body class="kast-pagina ingebed kast-ingebed"><main><ul class="kast">${dozen.filter((d) => !d.concept).map((d) => `<li data-slug="${d.slug}"><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`).join("")}</ul></main>
+<body class="kast-pagina ingebed kast-ingebed"><main>${kastHtml((d) => `<li data-slug="${d.slug}"><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`)}</main>
 <script src="/doos.js" defer></script></body></html>`);
 
 // Lijst voor de Cockpit (knop in/uit de kast): alleen niet-concept dozen.
