@@ -188,7 +188,7 @@
     f.onsubmit = function (e) {
       e.preventDefault();
       var knop = f.querySelector("button[type=submit]");
-      var data = { slug: k.dataset.slug, naam: k.dataset.naam, gever_naam: f.gever_naam.value, gever_email: f.gever_email.value, ontvanger_email: f.ontvanger_email.value,
+      var data = { slug: k.dataset.slug, naam: k.dataset.naam, kop: k.dataset.kop, gever_naam: f.gever_naam.value, gever_email: f.gever_email.value, ontvanger_email: f.ontvanger_email.value,
         bericht: f.bericht.value, website: f.website.value, keuzes: { nieuwsbrief: f.nieuwsbrief.checked, nlfr: f.nlfr.checked, abonnement: f.abonnement.checked } };
       knop.disabled = true; fm.textContent = "Bezig met versturen…";
       fetch(COCKPIT + "/api/cadeau", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
