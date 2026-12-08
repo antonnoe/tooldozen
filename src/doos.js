@@ -292,7 +292,7 @@
     var open = p.querySelector(".knop-open"); open.href = url; open.textContent = "Open " + naam;
     if (cadeauKnop) {
       var g = document.createElement("button"); g.type = "button"; g.className = "knop-cadeau";
-      ["naam", "kop", "url", "premium"].forEach(function (k) { g.dataset[k] = cadeauKnop.dataset[k]; });
+      ["slug", "naam", "kop", "url", "premium"].forEach(function (k) { g.dataset[k] = cadeauKnop.dataset[k]; });
       g.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1"></rect><path d="M3 13h18M12 9v12"></path><path d="M12 9C10 5 6 5 6 7.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"></path></svg>Geef dit cadeau';
       g.addEventListener("click", function () { geefCadeau(g); });
       p.querySelector(".groot-acties").appendChild(g);
