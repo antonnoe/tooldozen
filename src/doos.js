@@ -128,7 +128,7 @@
     return "Ik dacht aan je. Dit is " + gratis + " van Infofrankrijk: " + k.dataset.naam + ", " + k.dataset.kop.replace(/\.$/, "") + ". Open de doos: " + cadeauLink(k);
   }
   function embedCode(k) {
-    return '<iframe src="' + DOZEN + '/embed/' + k.dataset.slug + '/" title="' + k.dataset.naam.replace(/"/g, "&quot;") + ', een tool van Infofrankrijk" style="width:100%;max-width:760px;height:600px;border:0" loading="lazy"></iframe>';
+    return '<iframe src="' + DOZEN + '/embed/' + k.dataset.slug + '/" title="' + k.dataset.naam.replace(/"/g, "&quot;") + ', een tool van Infofrankrijk" style="width:100%;max-width:760px;height:700px;border:0" loading="lazy"></iframe>';
   }
   function kopieer(tekst, tekstvak) {
     var oud = function () { return new Promise(function (ok, fout) {

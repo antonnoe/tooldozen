@@ -91,3 +91,6 @@ body.ingebed{background:transparent}
 .cadeau-venster .cv-veld input,.cadeau-venster .cv-veld textarea{width:100%;display:block}
 .cadeau-venster .cv-vink{display:flex;flex-direction:row;align-items:flex-start;margin:0;font-weight:400}
 .cadeau-venster .cv-vink input{width:20px;height:20px}
+
+/* Losse inbedding (zoals in een forumbericht): ruimte boven de doos, die bij het draaien boven zijn vak uitsteekt (08-12-2026) */
+body.ingebed:not(.kast-ingebed) .doos-plek{padding-top:32px}
