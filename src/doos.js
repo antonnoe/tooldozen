@@ -198,8 +198,11 @@
     v.querySelector(".c-li").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(link);
     var meer = v.querySelector(".c-meer"), meerTab = v.querySelector(".c-meer-tab");
     /* In een iframe mag het deelmenu meestal niet (de afnemer moet het toestaan): dan een nieuw tabblad met de doospagina, waar het wel werkt. */
-    meer.hidden = !navigator.share || ingebed;
-    meerTab.hidden = !(navigator.share && ingebed);
+    /* Staat de afnemer het deelmenu toe (allow="web-share" op de iframe), dan gewoon het deelmenu, anders een nieuw tabblad. */
+    var magDelen = !ingebed;
+    try { var pp = document.permissionsPolicy || document.featurePolicy; if (ingebed && pp && pp.allowsFeature) magDelen = pp.allowsFeature("web-share"); } catch (e) {}
+    meer.hidden = !navigator.share || !magDelen;
+    meerTab.hidden = !(navigator.share && !magDelen);
     meerTab.href = DOZEN + "/" + k.dataset.slug + "/?geef=1";
     meer.onclick = function () {
       navigator.share({ title: k.dataset.naam + ", een cadeau van Infofrankrijk", text: tekst.replace(" " + link, ""), url: link })
