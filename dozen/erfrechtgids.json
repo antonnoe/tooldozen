@@ -5,7 +5,7 @@
   "belofte": "Uitleg over erfrecht, testament en rechtskeuze voor Nederlanders en Belgen, met een scanner in drie vragen.",
   "aanspreek": "je",
   "status": "gratis",
-  "url": "https://infofrankrijk.com/erfrecht-in-frankrijk/",
+  "url": "https://recht.infofrankrijk.com/",
   "categorie": "Erfrecht",
   "bouwjaar": 2026,
   "model": 2027,
@@ -96,5 +96,6 @@
     ]
   ],
   "repo": "antonnoe/erfrecht-en-testament",
-  "peil": "index.html"
+  "peil": "index.html",
+  "concept": true
 }

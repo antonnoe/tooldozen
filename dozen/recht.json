@@ -1,0 +1,96 @@
+{
+  "slug": "recht",
+  "naam": "Erfrecht en familierecht NL-FR",
+  "kop": "Goed voorbereid naar de notaris",
+  "belofte": "Vragen in korte stappen over je situatie, met tips die bij je passen en een uitdraai om mee te nemen naar de notaris.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "url": "https://recht.infofrankrijk.com/",
+  "categorie": "Erfrecht",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "5 onderdelen",
+    "Uitdraai als pdf",
+    "Niets opgeslagen",
+    "Geijkt op Peil"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Je relatie",
+    "Waar je woont",
+    "Huwelijk of partnerschap",
+    "Je kinderen",
+    "Woning en testament",
+    "Overzicht en uitdraai"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat je invult",
+      "items": [
+        "Je relatie, woonland en nationaliteit",
+        "Je kinderen, woning en wat je al geregeld hebt",
+        "Alleen aanklikken, geen bedragen"
+      ]
+    },
+    {
+      "kop": "Wat je terugkrijgt",
+      "items": [
+        "Een overzicht van wat waarschijnlijk voor je geldt",
+        "Tips met wat, voor wie, risico en een vraag aan de notaris",
+        "Een uitdraai, in het Nederlands of Nederlands en Frans"
+      ]
+    },
+    {
+      "kop": "Wat de site niet doet",
+      "tekst": "Geen berekening, geen testamentmodel, geen juridisch advies. De uitdraai bereidt je gesprek voor."
+    }
+  ],
+  "bron": {
+    "label": "Peil",
+    "titel": "Geijkt op Peil",
+    "tekst": "De financiële parameters en berekeningsgrondslagen komen uit Peil, het parameterregister van Communities Abroad.",
+    "items": [
+      "Vrijstellingen en tarieven bij erfbelasting",
+      "Wettelijk erfdeel en woonrecht",
+      "Termijnen, zoals bij een wijziging van je huwelijksregime"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Je uitdraai",
+    "teksten": [
+      "Je antwoorden blijven in je browsertabblad. Er wordt niets opgeslagen.",
+      "Bewaar de uitdraai zelf als pdf of druk hem af."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Erfrecht en familierecht NL-FR"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "recht.infofrankrijk.com"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "je antwoorden blijven in je browsertabblad en worden niet opgeslagen."
+    ],
+    [
+      "Geen juridisch advies",
+      "de site geeft uitleg en bereidt je voor, de notaris beslist met jou wat voor je geldt."
+    ]
+  ]
+}
