@@ -9,7 +9,7 @@ function logoVan(d) {
 const BASIS = (process.env.BASIS_URL || "https://tooldozen.vercel.app").replace(/\/$/, "");
 const CADEAU_BASIS = "https://savoirfrance.fr/cadeau";
 const ABONNEMENT = "https://infofrankrijk.com/abonnement/";
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">';
+const FONTS = '<link rel="stylesheet" href="/fonts/fonts.css">';
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const lijst = (items) => "<ul>" + items.map((i) => `<li>${esc(i)}</li>`).join("") + "</ul>";
@@ -126,6 +126,7 @@ rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist", { recursive: true });
 for (const f of ["doos.css", "doos.js", "site.css"]) copyFileSync(`src/${f}`, `dist/${f}`);
 if (existsSync("logos")) { mkdirSync("dist/logos", { recursive: true }); for (const f of readdirSync("logos")) copyFileSync(`logos/${f}`, `dist/logos/${f}`); }
+if (existsSync("fonts")) { mkdirSync("dist/fonts", { recursive: true }); for (const f of readdirSync("fonts")) copyFileSync(`fonts/${f}`, `dist/fonts/${f}`); }
 if (existsSync("og")) { mkdirSync("dist/og", { recursive: true }); for (const f of readdirSync("og")) copyFileSync(`og/${f}`, `dist/og/${f}`); }
 
 for (const d of dozen) {
