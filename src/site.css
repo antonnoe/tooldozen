@@ -23,7 +23,8 @@ body.ingebed{background:transparent}
 .kast>li>a:focus-visible{outline:3px solid #1a5fd0;outline-offset:4px}
 .kast .doos-podium{cursor:pointer}
 .kast a:hover .doos-blok,.kast a:focus-visible .doos-blok{transform:rotateX(-18deg) rotateY(-48deg)}
-.kast-naam{display:block;margin:6px 0 10px;font:700 15px Poppins,system-ui,sans-serif}
+.kast-naam{display:block;margin:6px 0 10px;font:700 15px Poppins,system-ui,sans-serif;min-width:0;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto;text-align:center}
+@media (max-width:600px){.kast-naam{font-size:13.5px;line-height:1.25}}
 .kast-ingebed main{max-width:none;padding-top:12px;padding-bottom:24px}
 .afdelingen{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px;align-items:start}
 .afdeling{margin:48px 0 0}
