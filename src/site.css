@@ -99,3 +99,6 @@ body.ingebed:not(.kast-ingebed) .doos-plek{padding-top:32px}
 /* /embed/kast/?plank=2: altijd twee dozen per plank, één kast per rij (afnemer met een smalle inhoudskolom) */
 .plank-2 .afdelingen{grid-template-columns:minmax(0,1fr)!important}
 .plank-2 .afdeling .kast{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+/* Rondleiding bij hover in de kast: rustige sprongen langs de zes kanten (doos.js, rondleidingInKast) */
+.kast .doos-blok.rondleiding{transition:transform 1100ms cubic-bezier(.45,.05,.25,1)}

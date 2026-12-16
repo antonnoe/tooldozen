@@ -23,6 +23,32 @@
     try { parent.postMessage({ bron: "tooldozen", type: "hoogte", hoogte: h }, "*"); } catch (e) {}
   }
 
+
+  /* Rondleiding in de kast (besluit Anton 16-12-2026): zodra de muis boven een doos komt, springt die rustig langs alle zes kanten,
+     tot de muis weggaat; dan staat hij weer schuin. Alleen met een muis (geen hover op touch) en niet bij prefers-reduced-motion.
+     Een klik blijft eerst de doos zelf openen. */
+  var RONDE = [[0, 0], [0, -90], [0, -180], [0, -270], [-90, -360], [90, -360]];
+  function rondleidingInKast() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(".kast > li > a").forEach(function (a) {
+      var blok = a.querySelector(".doos-blok"); if (!blok) return;
+      var timer = null, stap = 0, ronde = 0;
+      function volgende() {
+        var k = RONDE[stap];
+        blok.style.transform = "rotateX(" + k[0] + "deg) rotateY(" + (k[1] - ronde * 360) + "deg)";
+        stap++; if (stap === RONDE.length) { stap = 0; ronde++; }
+        timer = setTimeout(volgende, 1700);
+      }
+      a.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse" || timer) return;
+        stap = 0; ronde = 0; blok.classList.add("rondleiding"); volgende();
+      });
+      a.addEventListener("pointerleave", function () {
+        clearTimeout(timer); timer = null; blok.style.transform = ""; blok.classList.remove("rondleiding");
+      });
+    });
+  }
+
   function maakDraaibaar(doos) {
     var blok = doos.querySelector(".doos-blok");
     var podium = doos.querySelector(".doos-podium");
@@ -362,6 +388,7 @@
       schaal(d); ververs(d);
       if (d.dataset.modus !== "kast") maakDraaibaar(d);
     });
+    rondleidingInKast();
     window.addEventListener("resize", function () { dozen.forEach(schaal); hoogteMelden(); });
     hoogteMelden();
     if (ingebed && window.ResizeObserver) new ResizeObserver(hoogteMelden).observe(document.body);

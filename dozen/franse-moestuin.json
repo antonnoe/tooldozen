@@ -41,17 +41,17 @@
         "Juridisch: erfgrens, regenwater, droogte, compost, glyfosaat",
         "Traditionele Franse rassen met links naar zaadhandels",
         "Zoekbare woordenlijst Nederlands, Frans en Latijn",
-        "Waterrestricties per departement uit Propluvia"
+        "Waterrestricties per departement uit VigiEau"
       ]
     }
   ],
   "bron": {
     "label": "Bronnen",
     "titel": "Waar het vandaan komt",
-    "tekst": "Wetgeving komt van Légifrance, de waterrestricties van Propluvia.",
+    "tekst": "Wetgeving komt van Légifrance, de waterrestricties van VigiEau.",
     "items": [
       "Légifrance en .gouv.fr, voor het juridisch luik",
-      "Propluvia via data.gouv.fr, voor waterrestricties"
+      "VigiEau, de officiële dienst, voor waterrestricties"
     ]
   },
   "bewaren": {
