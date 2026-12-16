@@ -95,3 +95,7 @@ body.ingebed{background:transparent}
 
 /* Losse inbedding (zoals in een forumbericht): ruimte boven de doos, die bij het draaien boven zijn vak uitsteekt (08-12-2026) */
 body.ingebed:not(.kast-ingebed) .doos-plek{padding-top:32px}
+
+/* /embed/kast/?plank=2: altijd twee dozen per plank, één kast per rij (afnemer met een smalle inhoudskolom) */
+.plank-2 .afdelingen{grid-template-columns:minmax(0,1fr)!important}
+.plank-2 .afdeling .kast{grid-template-columns:repeat(2,minmax(0,1fr))!important}

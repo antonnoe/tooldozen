@@ -352,6 +352,11 @@
     cadeauStart();
     cadeauPagina();
     paneelStart();
+    // Afnemer kiest het aantal dozen per plank in /embed/kast/?plank=2 (voorproef Infofrankrijk, 16-12-2026); zonder parameter blijft alles zoals het was.
+    try {
+      var plank = new URLSearchParams(location.search).get("plank");
+      if (document.body.classList.contains("kast-ingebed") && plank === "2") document.body.classList.add("plank-2");
+    } catch (e) {}
     var dozen = document.querySelectorAll(".doos");
     dozen.forEach(function (d) {
       schaal(d); ververs(d);
