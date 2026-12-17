@@ -90,11 +90,5 @@
       "je telefoonnummer dient alleen om je aanmelding te controleren."
     ]
   ],
-  "concept": true,
-  "soort": "site",
-  "noel": {
-    "voor": "Voor wie aanspraak en raad zoekt",
-    "regel": "Voor wie aanspraak en raad zoekt.",
-    "groet": "Fijne kerst en een mooi nieuwjaar! Dit cadeautje is voor jou, voor wie aanspraak en raad zoekt in Frankrijk."
-  }
+  "soort": "site"
 }

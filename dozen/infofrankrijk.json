@@ -86,11 +86,5 @@
       "een deel van de tools en dossiers hoort bij het abonnement, de rest is gratis."
     ]
   ],
-  "concept": true,
-  "soort": "site",
-  "noel": {
-    "voor": "Voor al je vragen over Frankrijk",
-    "regel": "Voor al je vragen over Frankrijk.",
-    "groet": "Fijne kerst en een mooi nieuwjaar! Dit cadeautje is voor jou, voor al je vragen over Frankrijk."
-  }
+  "soort": "site"
 }

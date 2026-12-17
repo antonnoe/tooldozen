@@ -90,11 +90,5 @@
       "het nummer staat in het officiële register, het is geen aanbeveling."
     ]
   ],
-  "concept": true,
-  "soort": "site",
-  "noel": {
-    "voor": "Voor wie iemand in de buurt zoekt",
-    "regel": "Voor wie iemand in de buurt zoekt.",
-    "groet": "Fijne kerst en een mooi nieuwjaar! Dit cadeautje is voor jou, voor wie iemand in de buurt zoekt in Frankrijk."
-  }
+  "soort": "site"
 }

@@ -29,7 +29,7 @@ const plek = (soort, iso) => `<span data-stand="${soort}">${iso ? datumNL(iso) :
 
 const dozen = readdirSync("dozen").filter((f) => f.endsWith(".json")).sort()
   .map((f) => JSON.parse(readFileSync(`dozen/${f}`, "utf8")))
-  .sort((x, y) => (y.status === "premium") - (x.status === "premium"));
+  .sort((x, y) => (!!y.nieuw - !!x.nieuw) || ((y.status === "premium") - (x.status === "premium")));
 
 // Afdelingen van de cadeaukast (besluit Anton 08-12-2026, als in een boekwinkel). Elke categorie hoort bij precies één afdeling.
 const AFDELINGEN = JSON.parse(readFileSync("afdelingen.json", "utf8"));
@@ -38,10 +38,12 @@ for (const d of dozen.filter((x) => !x.concept)) {
 }
 const telDozen = (n) => `${n} ${n === 1 ? "doos" : "dozen"}`;
 function kastHtml(li) {
-  return `<div class="afdelingen">${AFDELINGEN.map((g) => {
-    const hier = dozen.filter((d) => !d.concept && g.categorieen.includes(d.categorie));
-    if (!hier.length) return "";
-    return `<section class="afdeling"><h2 class="bord">${esc(g.naam)} <small data-telling>${telDozen(hier.length)}</small></h2><ul class="kast">${hier.map(li).join("")}</ul></section>`;
+  /* Nieuwe dozen (veld nieuw) staan vooraan, in een eigen plank "Nieuw"; ze horen verder gewoon bij hun categorie. */
+  const nieuw = dozen.filter((d) => !d.concept && d.nieuw);
+  const groepen = [...(nieuw.length ? [{ naam: "Nieuw", hier: nieuw }] : []), ...AFDELINGEN.map((g) => ({ naam: g.naam, hier: dozen.filter((d) => !d.concept && !d.nieuw && g.categorieen.includes(d.categorie)) }))];
+  return `<div class="afdelingen">${groepen.map((g) => {
+    if (!g.hier.length) return "";
+    return `<section class="afdeling"><h2 class="bord">${esc(g.naam)} <small data-telling>${telDozen(g.hier.length)}</small></h2><ul class="kast">${g.hier.map(li).join("")}</ul></section>`;
   }).join("")}</div>`;
 }
 
@@ -69,8 +71,8 @@ function cadeau(d) {
   return `Dit cadeau wordt ${d.aanspreek === "u" ? "u" : "je"} aangeboden door de abonnees van Infofrankrijk.com`;
 }
 
-function doosHtml(d, modus) {
-  const link = (tekst, cls) => modus === "kast" ? `<span${cls ? ` class="${cls}"` : ""}>${tekst}</span>` : `<a${cls ? ` class="${cls}"` : ""} href="${ABONNEMENT}" target="_blank" rel="noopener">${tekst}</a>`;
+function doosHtml(d, modus, geenLinks = false) {
+  const link = (tekst, cls) => modus === "kast" || geenLinks ? `<span${cls ? ` class="${cls}"` : ""}>${tekst}</span>` : `<a${cls ? ` class="${cls}"` : ""} href="${ABONNEMENT}" target="_blank" rel="noopener">${tekst}</a>`;
   const vanaf = d.stappenVanaf ?? 1;
   const stappen = d.stappen.map((s, i) => `<li><span>${i + vanaf}</span>${esc(s)}</li>`).join("");
   const inhoud = d.inhoud.map((b) => `<div><h3>${esc(b.kop)}</h3>${b.items ? lijst(b.items) : `<p>${esc(b.tekst)}</p>`}</div>`).join("");
@@ -100,9 +102,9 @@ ${premium ? `<div class="zegel ster"><svg viewBox="0 0 24 24" width="30" height=
 </div></div>${modus === "kast" ? `<div class="draai-hint vast"><svg class="icoon-360" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 60C22 60 17 45 17 31S23 4 34 4c5 0 9 3 11 8"/><path d="M40 10l5 3 2-6"/><path d="M60 39c0 6-12 10-28 10S4 45 4 38c0-4 4-7 11-9"/><path d="M10 25l6 4-4 5"/><text x="33" y="37" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="13" font-weight="700" fill="currentColor" stroke="#fff" stroke-width="4" paint-order="stroke">360°</text></svg></div>` : `<div class="draai-hint"><svg class="icoon-360" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 60C22 60 17 45 17 31S23 4 34 4c5 0 9 3 11 8"/><path d="M40 10l5 3 2-6"/><path d="M60 39c0 6-12 10-28 10S4 45 4 38c0-4 4-7 11-9"/><path d="M10 25l6 4-4 5"/><text x="33" y="37" text-anchor="middle" font-family="Poppins,system-ui,sans-serif" font-size="13" font-weight="700" fill="currentColor" stroke="#fff" stroke-width="4" paint-order="stroke">360°</text></svg><span>Draai mij</span></div>`}</div>`;
 }
 
-function knoppenHtml(d) {
+function knoppenHtml(d, zonder = []) {
   const k = [["voor", "Voorkant"], ["achter", "Wat zit erin"], ["links", d.bron.label], ["rechts", d.bewaren.label], ["boven", "Bovenkant"], ["onder", "Typeplaatje"], ["schuin", "Schuin"]];
-  return `<div class="doos-knoppen" role="group" aria-label="Kies een kant van de doos">${k.map(([id, l]) => `<button type="button" data-kant="${id}" aria-pressed="false">${esc(l)}</button>`).join("")}</div>`;
+  return `<div class="doos-knoppen" role="group" aria-label="Kies een kant van de doos">${k.filter(([id]) => !zonder.includes(id)).map(([id, l]) => `<button type="button" data-kant="${id}" aria-pressed="false">${esc(l)}</button>`).join("")}</div>`;
 }
 
 function kopHtml({ titel, beschrijving, pad, index = true, extra = "", basis = BASIS, ogUrl = "", ogAlt = "" }) {
@@ -166,59 +168,77 @@ for (const d of dozen) {
 writeFileSync("dist/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "" })}
 <body class="kast-pagina"><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a><a href="${ABONNEMENT}">Word abonnee</a></header>
 <main><h1>De cadeaukast</h1><p class="sub">Gratis tools voor wie in Frankrijk woont of er een huis heeft. Aangeboden door de abonnees van Infofrankrijk.com.</p>
-${kastHtml((d) => `<li data-slug="${d.slug}"><a href="/${d.slug}/">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`)}</main>
+${kastHtml((d) => `<li data-slug="${d.slug}"><a href="/${d.slug}/">${doosHtml(d, "kast")}${d.nieuw ? '<span class="kast-nieuw">Nieuw</span>' : ""}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`)}</main>
 <script src="/doos.js" defer></script></body></html>`);
 
 mkdirSync("dist/embed/kast", { recursive: true });
 writeFileSync("dist/embed/kast/index.html", `${kopHtml({ titel: "De cadeaukast van Infofrankrijk", beschrijving: "Gratis tools voor Nederlanders en Belgen in Frankrijk, aangeboden door de abonnees van Infofrankrijk.com.", pad: "embed/kast", index: false }).replace("<title>", '<base target="_top"><title>')}
-<body class="kast-pagina ingebed kast-ingebed"><main>${kastHtml((d) => `<li data-slug="${d.slug}"><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`)}</main>
+<body class="kast-pagina ingebed kast-ingebed"><main>${kastHtml((d) => `<li data-slug="${d.slug}"><a href="${esc(d.url)}" target="_top">${doosHtml(d, "kast")}${d.nieuw ? '<span class="kast-nieuw">Nieuw</span>' : ""}<span class="kast-naam">${esc(d.naam)}</span></a><button type="button" class="kast-cadeau" ${cadeauData(d)}>Geef cadeau</button></li>`)}</main>
 <script src="/doos.js" defer></script></body></html>`);
 
 
 /* ===== Kerstroute: Pour Noël (17-12-2026) =====
-   /noel/ kiezen, /noel/geef/<slug>/ doos en groet schrijven, /noel/<slug>/ ontvangen en uitpakken, /embed/noel/ aankondigingsblok.
-   Niets wordt opgeslagen: groet en voornaam bestaan alleen in de browser van de schenker; de voornaam reist achter # mee in de link. */
+   /noel/ kiezen, /noel/gratis/ de rest, /noel/geef/<slug>/ doos en groet schrijven, /noel/<slug>/ ontvangen en uitpakken, /embed/noel/ aankondigingsblok.
+   Niets wordt opgeslagen of verstuurd: groet en voornaam bestaan alleen in de browser van de schenker en reizen achter # in de link mee. */
+const NOEL_TEKSTEN = JSON.parse(readFileSync("noel.json", "utf8"));
 const NOEL_VOLGORDE = ["nederlanders-fr", "infofrankrijk", "nedergids"];
-const noelNieuw = NOEL_VOLGORDE.map((s) => { const d = dozen.find((x) => x.slug === s); if (!d || !d.noel) throw new Error(`kerstroute: doos ${s} mist of heeft geen veld noel`); return d; });
-const noelGratis = dozen.filter((d) => !d.concept && d.status !== "premium" && d.slug !== "financieel-kompas");
+const NOEL_TOP = ["franse-moestuin", "kalender-frankrijk", "energieportaal", "gitekompas", "internetverbinding", "vastgoed-analyse"];
+/* Alleen tools met een adres onder deze domeinen doen mee aan de kerstactie (besluit 17-12-2026). */
+const NOEL_DOMEINEN = ["infofrankrijk.com", "nederlanders.fr", "nedergids.nl", "infopoche.fr"];
+const noelMag = (d) => { const h = new URL(d.url).hostname; return NOEL_DOMEINEN.some((x) => h === x || h.endsWith("." + x)); };
+const noelNieuw = NOEL_VOLGORDE.map((s) => { const d = dozen.find((x) => x.slug === s); if (!d) throw new Error(`kerstroute: doos ${s} ontbreekt`); return d; });
+const noelKeuze = dozen.filter((d) => !d.concept && d.status !== "premium" && d.slug !== "financieel-kompas" && !noelNieuw.includes(d));
+const noelGratis = noelKeuze.filter((d) => noelMag(d));
+console.log("Kerstactie, buiten de selectie (adres):", noelKeuze.filter((d) => !noelMag(d)).map((d) => d.slug).join(", "));
+for (const d of [...noelNieuw, ...noelGratis]) { const t = NOEL_TEKSTEN[d.slug]; if (!t || !t.voor || !t.groet) throw new Error(`kerstroute: noel.json mist voor/groet van ${d.slug}`); if (!noelMag(d)) throw new Error(`kerstroute: ${d.slug} heeft een adres buiten de toegestane domeinen`); }
+const noelTop = NOEL_TOP.map((s) => noelGratis.find((d) => d.slug === s)).filter(Boolean);
+const noelRest = noelGratis.filter((d) => !noelTop.includes(d));
 const NOEL_OG = `${NOEL_BASIS}/og/noel.png`;
 const noelKop = (o) => kopHtml({ basis: NOEL_BASIS, index: false, extra: '<link rel="stylesheet" href="/noel.css">', ...o });
 const IC_PIJL = '<svg class="pijl" width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l7 7-7 7"/></svg>';
 const IC_KRUIS = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>';
-const noelDoosImg = (d, breed) => existsSync(`noel-img/${d.slug}.png`) ? `<img src="/noel/img/${d.slug}.png" alt="" width="480" height="320" loading="lazy">` : "";
+const noelDoosImg = (d) => existsSync(`noel-img/${d.slug}.png`) ? `<img src="/noel/img/${d.slug}.png" alt="" width="480" height="320" loading="lazy">` : "";
 const noelMerk = '<a class="merk" href="https://infofrankrijk.com/">Infofrankrijk</a>';
-const noelVoor = (d) => d.noel ? d.noel.voor : d.kop;
-const noelGroetStandaard = (d) => d.noel ? d.noel.groet : `Fijne kerst en een mooi nieuwjaar! Dit cadeautje is voor jou: ${d.naam}.`;
 const noelAanbod = `<p class="grijs">Gratis dankzij de abonnees.</p><a class="abo" href="${ABONNEMENT}">Word abonnee, € 49 per jaar</a>`;
+const NOEL_KANTEN_UIT = ["onder", "schuin"]; /* Typeplaatje en Schuin alleen op de kerstpagina's verborgen */
 
 mkdirSync("dist/noel/img", { recursive: true });
 copyFileSync("src/noel.css", "dist/noel.css"); copyFileSync("src/noel.js", "dist/noel.js");
 if (existsSync("noel-img")) for (const f of readdirSync("noel-img")) copyFileSync(`noel-img/${f}`, `dist/noel/img/${f}`);
 
-const rijNieuw = (d) => `<li><a class="doosrij" href="/noel/geef/${d.slug}/">${noelDoosImg(d)}<span class="tekst"><span class="nieuw">Nieuw</span><b>${esc(d.naam)}</b><span class="grijs">${esc(noelVoor(d))}</span></span>${IC_PIJL}<span class="bekijk">Bekijk de doos</span></a></li>`;
-const rijTool = (d) => `<li><a class="doosrij klein" href="/noel/geef/${d.slug}/">${noelDoosImg(d)}<span class="tekst"><b>${esc(d.naam)}</b><span class="grijs">${esc(noelVoor(d))}</span></span>${IC_PIJL}</a></li>`;
+const rijNieuw = (d) => `<li><a class="doosrij" href="/noel/geef/${d.slug}/">${noelDoosImg(d)}<span class="tekst"><span class="nieuw">Nieuw</span><b>${esc(d.naam)}</b><span class="grijs">${esc(NOEL_TEKSTEN[d.slug].voor)}</span></span>${IC_PIJL}<span class="bekijk">Bekijk de doos</span></a></li>`;
+const rijTool = (d) => `<li><a class="doosrij klein" href="/noel/geef/${d.slug}/">${noelDoosImg(d)}<span class="tekst"><b>${esc(d.naam)}</b><span class="grijs">${esc(NOEL_TEKSTEN[d.slug].voor)}</span></span>${IC_PIJL}</a></li>`;
 
 writeFileSync("dist/noel/index.html", `${noelKop({ titel: "Pour Noël! Geef elkaar een cadeau | Infofrankrijk", beschrijving: "Kies een doos, schrijf je groet en stuur hem zelf met WhatsApp of e-mail. Gratis.", pad: "noel", ogUrl: NOEL_OG, ogAlt: "Een ingepakt cadeau van Infofrankrijk" })}
 <body class="noel noel-lijst"><header class="nkop">${noelMerk}</header>
 <main class="nhoofd"><div class="ntop"><div><p class="noel-label">Pour Noël!</p><h1>Geef elkaar een cadeau</h1><p class="nu">Kies een doos, schrijf je groet en stuur hem zelf met WhatsApp of e-mail. Gratis.</p></div><img class="ntop-img" src="/noel/img/ingepakt.png" alt="" width="540" height="417"></div>
 <ul class="ndrie">${noelNieuw.map(rijNieuw).join("")}</ul>
-<h2 class="ntools-kop">Of geef een gratis tool</h2><ul class="ntools">${noelGratis.map(rijTool).join("")}</ul>
+<h2 class="ntools-kop">Of geef een gratis tool</h2><ul class="ntools">${noelTop.map(rijTool).join("")}</ul>
+<div class="nalle"><a class="knop" href="/noel/gratis/">Bekijk alle gratis tools</a></div>
 <div class="nvoet">${noelAanbod}</div></main></body></html>`);
 
-for (const d of dozen.filter((x) => noelNieuw.includes(x) || noelGratis.includes(x))) {
-  const basisAttr = `data-basis="${esc(NOEL_BASIS)}"`;
+mkdirSync("dist/noel/gratis", { recursive: true });
+writeFileSync("dist/noel/gratis/index.html", `${noelKop({ titel: "Gratis tools om te geven | Infofrankrijk", beschrijving: "Kies een gratis tool en stuur hem met je eigen groet.", pad: "noel/gratis", ogUrl: NOEL_OG, ogAlt: "Een ingepakt cadeau van Infofrankrijk" })}
+<body class="noel noel-lijst"><header class="nkop">${noelMerk}<a class="sluit" href="/noel/">${IC_KRUIS}Sluiten</a></header>
+<main class="nhoofd"><div class="ntop"><div><h1>Gratis tools om te geven</h1></div></div><ul class="ntools">${noelRest.map(rijTool).join("")}</ul>
+<div class="nvoet">${noelAanbod}</div></main></body></html>`);
+
+for (const d of [...noelNieuw, ...noelGratis]) {
+  const t = NOEL_TEKSTEN[d.slug];
+  const basisAttr = `data-basis="${esc(NOEL_BASIS)}" data-groet="${esc(t.groet)}"`;
   /* Schenker: eerst de doos (bestaand gedrag), dan Geef dit cadeau, dan de groet. */
   mkdirSync(`dist/noel/geef/${d.slug}`, { recursive: true });
   writeFileSync(`dist/noel/geef/${d.slug}/index.html`, `${noelKop({ titel: `${d.naam}: geef dit cadeau | Infofrankrijk`, beschrijving: d.belofte, pad: `noel/geef/${d.slug}`, ogUrl: NOEL_OG })}
-<body class="noel noel-geef" data-slug="${esc(d.slug)}" data-naam="${esc(d.naam)}" data-groet="${esc(noelGroetStandaard(d))}" ${basisAttr}><header class="nkop">${noelMerk}<a class="sluit" href="/noel/">${IC_KRUIS}Sluiten</a></header>
+<body class="noel noel-geef" data-slug="${esc(d.slug)}" data-naam="${esc(d.naam)}" ${basisAttr}><header class="nkop">${noelMerk}<a class="sluit" href="/noel/">${IC_KRUIS}Sluiten</a></header>
 <main class="nsmal"><h1 class="nl">${esc(d.naam)}</h1><p class="grijs mid">Draai de doos met je vinger</p>
-<div class="doos-plek">${doosHtml(d, "pagina")}${knoppenHtml(d)}</div>
+<div class="doos-plek">${doosHtml(d, "pagina", true)}${knoppenHtml(d, NOEL_KANTEN_UIT)}</div>
 <div class="nstapel"><button type="button" class="knop goud" id="geef">${CADEAU_ICOON(24)}Geef dit cadeau</button><a class="knop" href="${esc(d.url)}">Ga naar ${esc(d.naam)}</a></div></main>
 <dialog class="ngroet" aria-labelledby="gt"><div class="dkop"><h2 id="gt">Schrijf je groet</h2><button type="button" class="sluit" id="sluit">${IC_KRUIS}Sluiten</button></div>
-<div class="din"><div class="pak"><img src="/noel/img/ingepakt.png" alt="" width="104" height="80"><div><b>${esc(d.naam)}</b><span class="grijs">Wij pakken hem in</span></div></div>
-<label for="groet">Je groet</label><textarea id="groet" rows="5" maxlength="500"></textarea>
+<div class="din"><div class="pak"><img src="/noel/img/ingepakt.png" alt="" width="104" height="80"><div><b>${esc(d.naam)}</b><span class="grijs">Hij wordt ingepakt verstuurd</span></div></div>
+<label for="groet">Je groet</label><textarea id="groet" rows="5" maxlength="300"></textarea>
 <label for="naam">Je voornaam</label><input id="naam" type="text" maxlength="24" autocomplete="given-name">
 <div class="nstapel"><a class="knop vol" id="wa" target="_blank" rel="noopener">Stuur met WhatsApp</a><a class="knop" id="mail">Stuur met e-mail</a><button type="button" class="knop" id="kopie">Kopieer groet en link</button></div>
+<textarea id="vak" class="vak" rows="5" readonly hidden aria-label="Groet en link, om te kopiëren"></textarea>
 <p class="grijs mid" id="melding" role="status" aria-live="polite">Je stuurt het zelf. Wij bewaren je groet en je naam niet.</p></div></dialog>
 <script src="/doos.js" defer></script><script src="/noel.js" defer></script></body></html>`);
   /* Ontvanger: papier om de bestaande doos. Geen e-mailformulier op deze route. */
@@ -228,7 +248,8 @@ for (const d of dozen.filter((x) => noelNieuw.includes(x) || noelGratis.includes
 <main class="nsmal mid">
 <section id="papier"><h1 id="titel" tabindex="-1">Een cadeau voor je</h1><img class="papier-img" src="/noel/img/ingepakt.png" alt="Een ingepakt cadeau" width="540" height="417"><button type="button" class="knop vol groot" id="uit">Pak het uit</button><p class="grijs">Gratis. Je hoeft niets in te vullen.</p></section>
 <section id="doos" hidden><p class="grijs" id="van">Een cadeau voor jou</p><h1 id="titel2" tabindex="-1">${esc(d.naam)}</h1>
-<div class="doos-plek">${doosHtml(d, "pagina")}${knoppenHtml(d)}</div><p class="regel">${esc(d.noel ? d.noel.regel : d.kop)}</p>
+<p class="groettekst" id="groettekst" hidden></p>
+<div class="doos-plek">${doosHtml(d, "pagina", true)}${knoppenHtml(d, NOEL_KANTEN_UIT)}</div><p class="regel">${esc(t.voor)}.</p>
 <a class="knop vol" href="${esc(d.url)}">Ga naar ${esc(d.naam)}</a>
 <div class="lijn"></div><h2>Geef een cadeau terug</h2><p class="terug">Of maak iemand anders blij.</p><a class="knop goud" href="/noel/">${CADEAU_ICOON(24)}Kies een cadeau</a>
 <div class="lijn"></div>${noelAanbod}</section></main>
@@ -242,7 +263,7 @@ writeFileSync("dist/embed/noel/index.html", `${noelKop({ titel: "Pour Noël! Gee
 <p class="u">Nieuw in de cadeaukast: Nederlanders.fr, Infofrankrijk en Nedergids. Gratis, met je eigen groet.</p><a class="knop vol" href="${NOEL_BASIS}/noel/">Kies een cadeau</a></div><script src="/doos.js" defer></script></body></html>`);
 
 // Lijst voor de Cockpit (knop in/uit de kast): alleen niet-concept dozen.
-writeFileSync("dist/dozen.json", JSON.stringify({ dozen: dozen.filter((d) => !d.concept).map((d) => ({ slug: d.slug, naam: d.naam, status: d.status, categorie: d.categorie || "", url: d.url, pagina: `${BASIS}/${d.slug}/` })) }, null, 1) + "\n");
+writeFileSync("dist/dozen.json", JSON.stringify({ dozen: dozen.filter((d) => !d.concept).map((d) => ({ slug: d.slug, naam: d.naam, status: d.status, categorie: d.categorie || "", ...(d.nieuw ? { nieuw: true } : {}), url: d.url, pagina: `${BASIS}/${d.slug}/` })) }, null, 1) + "\n");
 
 const vandaag = new Date().toISOString().slice(0, 10);
 writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...dozen.filter((d) => !d.concept).map((d) => d.slug + "/")].map((p) => `<url><loc>${BASIS}/${p}</loc><lastmod>${vandaag}</lastmod></url>`).join("")}</urlset>\n`);
