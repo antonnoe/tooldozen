@@ -199,10 +199,10 @@ const IC_PIJL = '<svg class="pijl" width="20" height="22" viewBox="0 0 20 22" fi
 const IC_KRUIS = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>';
 const noelDoosImg = (d) => existsSync(`noel-img/${d.slug}.png`) ? `<img src="/noel/img/${d.slug}.png" alt="" width="480" height="320" loading="lazy">` : "";
 const noelMerk = '<a class="merk" href="https://infofrankrijk.com/">Infofrankrijk</a>';
-const NOEL_ABO = "https://infofrankrijk.com/registreren/";
-const NOEL_ABO_KNOP = "Word abonnee, € 49 per jaar";
-const noelAanbod = `<p class="grijs">Gratis dankzij de abonnees.</p><a class="knop" href="${NOEL_ABO}">${NOEL_ABO_KNOP}</a>`;
-const noelAbonneeVlak = `<aside class="abovlak" aria-label="Abonnement"><h2>Een dossier dat met je meeleeft</h2><p>Bewaar je berekening. Verandert de stookolieprijs, dan zie je dat in je eigen dossier, met het nieuwe bedrag ernaast.</p><p class="klein">Ook Café Claude, Briefhulp en het Financieel Kompas horen erbij.</p><a class="knop vol abo-knop" href="${NOEL_ABO}">${NOEL_ABO_KNOP}</a></aside>`;
+const NOEL_ABO_KNOP = "Meer weten over het abonnement?";
+/* In de kerstactie loopt de weg naar het abonnement altijd via de uitlegpagina (ABONNEMENT), nooit rechtstreeks naar de betaling (besluit Anton 17-12-2026). */
+const noelAanbod = `<p class="grijs">Gratis dankzij de abonnees.</p><a class="knop abo-knop" href="${ABONNEMENT}">${NOEL_ABO_KNOP}</a>`;
+const noelAbonneeVlak = `<aside class="abovlak" aria-label="Abonnement"><h2>Dit cadeau is gratis dankzij onze abonnees</h2><p>Samen dragen we bij aan de instandhouding en het toekomstperspectief van ons netwerk.</p><a class="knop abo-knop" href="${ABONNEMENT}">${NOEL_ABO_KNOP}</a></aside>`;
 const NOEL_KANTEN_UIT = ["onder", "schuin"]; /* Typeplaatje en Schuin alleen op de kerstpagina's verborgen */
 
 mkdirSync("dist/noel/img", { recursive: true });
@@ -253,7 +253,7 @@ for (const d of [...noelNieuw, ...noelGratis]) {
 <section id="doos" hidden><p class="grijs" id="van">Een cadeau voor jou</p><h1 id="titel2" tabindex="-1">${esc(d.naam)}</h1>
 <p class="groettekst" id="groettekst" hidden></p>
 <div class="doos-plek">${doosHtml(d, "pagina", true)}${knoppenHtml(d, NOEL_KANTEN_UIT)}</div><p class="regel">${esc(t.voor)}.</p>
-<a class="knop" href="${esc(d.url)}">Ga naar ${esc(d.naam)}</a>
+<a class="knop vol" href="${esc(d.url)}">Ga naar ${esc(d.naam)}</a>
 ${noelAbonneeVlak}
 <div class="lijn"></div><h2>Geef een cadeau terug</h2><p class="terug">Of maak iemand anders blij.</p><a class="knop goud" href="/noel/">${CADEAU_ICOON(24)}Kies een cadeau</a></section></main>
 <script src="/doos.js" defer></script><script src="/noel.js" defer></script></body></html>`);

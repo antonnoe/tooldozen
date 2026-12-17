@@ -53,3 +53,4 @@ Voor: naam, kop, belofte, badges, Gratis-zegel, stappen. Achter: wat zit er in d
 - Huisstijl: Poppins en Mulish, bordeaux #800000, goud #d4af37. Kopjes met kleine letters, komma's in plaats van lange streepjes.
 - Premiumdozen (status premium, voor abonnees): zwart-bordeaux met bladgoud en glans, gouden sterzegel "Voor abonnees", bovenkant "Inbegrepen bij je abonnement", geen Mijn Dossier-blok. Een doos met concept: true is een mock-up: wel een eigen pagina, maar noindex en niet in de cadeaukast, sitemap of llms.txt, tot Anton akkoord geeft. Premiumdozen staan vooraan in de kast.
 - Veld repo is optioneel (privé-repo's): zonder repo geen datum van laatste wijziging.
+- Kerstactie Pour Noël (besluit Anton 17-12-2026): de weg naar het abonnement loopt altijd via de uitlegpagina https://infofrankrijk.com/abonnement/ (constante ABONNEMENT in build.mjs), nooit rechtstreeks naar de betaling.
