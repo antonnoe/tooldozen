@@ -202,7 +202,7 @@ const noelMerk = '<a class="merk" href="https://infofrankrijk.com/">Infofrankrij
 const NOEL_ABO = "https://infofrankrijk.com/registreren/";
 const NOEL_ABO_KNOP = "Word abonnee, € 49 per jaar";
 const noelAanbod = `<p class="grijs">Gratis dankzij de abonnees.</p><a class="knop" href="${NOEL_ABO}">${NOEL_ABO_KNOP}</a>`;
-const noelAbonneeVlak = `<aside class="abovlak" aria-label="Abonnement"><p>Als abonnee krijg je DossierFrankrijk, je eigen map voor het leven in Frankrijk, plus Briefhulp en het Financieel Kompas.</p><a class="knop abo-knop" href="${NOEL_ABO}">${NOEL_ABO_KNOP}</a></aside>`;
+const noelAbonneeVlak = `<aside class="abovlak" aria-label="Abonnement"><h2>Een dossier dat met je meeleeft</h2><p>Bewaar je berekening. Verandert de stookolieprijs, dan zie je dat in je eigen dossier, met het nieuwe bedrag ernaast.</p><p class="klein">Ook Café Claude, Briefhulp en het Financieel Kompas horen erbij.</p><a class="knop vol abo-knop" href="${NOEL_ABO}">${NOEL_ABO_KNOP}</a></aside>`;
 const NOEL_KANTEN_UIT = ["onder", "schuin"]; /* Typeplaatje en Schuin alleen op de kerstpagina's verborgen */
 
 mkdirSync("dist/noel/img", { recursive: true });
@@ -253,7 +253,7 @@ for (const d of [...noelNieuw, ...noelGratis]) {
 <section id="doos" hidden><p class="grijs" id="van">Een cadeau voor jou</p><h1 id="titel2" tabindex="-1">${esc(d.naam)}</h1>
 <p class="groettekst" id="groettekst" hidden></p>
 <div class="doos-plek">${doosHtml(d, "pagina", true)}${knoppenHtml(d, NOEL_KANTEN_UIT)}</div><p class="regel">${esc(t.voor)}.</p>
-<a class="knop vol" href="${esc(d.url)}">Ga naar ${esc(d.naam)}</a>
+<a class="knop" href="${esc(d.url)}">Ga naar ${esc(d.naam)}</a>
 ${noelAbonneeVlak}
 <div class="lijn"></div><h2>Geef een cadeau terug</h2><p class="terug">Of maak iemand anders blij.</p><a class="knop goud" href="/noel/">${CADEAU_ICOON(24)}Kies een cadeau</a></section></main>
 <script src="/doos.js" defer></script><script src="/noel.js" defer></script></body></html>`);
