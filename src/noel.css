@@ -97,3 +97,4 @@ body.noel-embed{background:transparent}
 .nalle{padding:16px 16px 0}
 @media (min-width:900px){.nalle{padding:24px 0 0;max-width:360px}}
 .noel .doos .df-knop,.noel .doos .knop-abonnee{pointer-events:none}
+.noel .draai-hint{font-size:17px}
