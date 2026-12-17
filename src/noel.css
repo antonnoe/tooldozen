@@ -103,5 +103,5 @@ body.noel-embed{background:transparent}
 .noel .abovlak{margin-top:20px;padding:16px;background:var(--z);border-radius:8px;text-align:left}
 .noel .abovlak p{margin:0 0 14px}
 .noel .abovlak h2{margin:0 0 6px}
-.noel .knop.abo-knop{border:2px solid var(--b);background:#fff;color:var(--b)}
+.noel .knop.abo-knop{border:2px solid var(--b);background:#fff;color:var(--b);padding-left:8px;padding-right:8px;text-align:center}
 .noel .nvoet .knop{margin-top:12px;max-width:360px}
