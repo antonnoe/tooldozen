@@ -1,0 +1,100 @@
+{
+  "slug": "nedergids",
+  "naam": "Nedergids.nl",
+  "kop": "Alles in de buurt, nieuw huis",
+  "belofte": "Hulp bij spoed, overheden, Nederlandse buren, verenigingen en dienstverleners, gevonden op postcode.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "nieuw": true,
+  "url": "https://nedergids.nl",
+  "categorie": "Gemeenschap",
+  "bouwjaar": 2026,
+  "model": 2027,
+  "badges": [
+    "Op postcode",
+    "Heel Frankrijk",
+    "Bron per kaart"
+  ],
+  "stappenTitel": "Wat je vindt",
+  "stappen": [
+    "Spoed en zorg",
+    "Instanties",
+    "Buren",
+    "Dienstverleners",
+    "Mijn gemeente",
+    "Hygiënecontroles"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Als je iets nodig hebt",
+      "items": [
+        "15 en 112, ziekenhuizen, AED's en EHPAD's",
+        "Gemeente, zorg, pensioen, belasting",
+        "Nederlandstalige dienstverleners, van bouw tot vertaling"
+      ]
+    },
+    {
+      "kop": "Bij jou in de buurt",
+      "items": [
+        "Nederlandse buren binnen 150 km",
+        "De vereniging het dichtst bij jou",
+        "Je gemeente: water, risico's, woningprijzen, internet",
+        "Restaurants met hun controle-uitslag"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Waar het vandaan komt",
+    "tekst": "Elke kaart noemt zijn bron.",
+    "items": [
+      "Officiële Franse bronnen, voor overheden, zorg en gemeenten",
+      "FINESS, voor ziekenhuizen en EHPAD's",
+      "Dienstverleners en buren melden zich zelf aan"
+    ]
+  },
+  "bewaren": {
+    "label": "Meedoen",
+    "titel": "Zet jezelf erin",
+    "teksten": [
+      "Een basisvermelding is gratis, ook als buur.",
+      "Je beheert hem met een link uit je mail."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Nedergids.nl"
+    ],
+    [
+      "Bouwjaar",
+      "2026, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "nedergids.nl"
+    ]
+  ],
+  "regels": [
+    [
+      "Privacy",
+      "anderen zien nooit je adres of e-mailadres als je buur bent."
+    ],
+    [
+      "Geverifieerd",
+      "het nummer staat in het officiële register, het is geen aanbeveling."
+    ]
+  ],
+  "concept": true,
+  "soort": "site",
+  "noel": {
+    "voor": "Voor wie iemand in de buurt zoekt",
+    "regel": "Voor wie iemand in de buurt zoekt.",
+    "groet": "Fijne kerst en een mooi nieuwjaar! Dit cadeautje is voor jou, voor wie iemand in de buurt zoekt in Frankrijk."
+  }
+}

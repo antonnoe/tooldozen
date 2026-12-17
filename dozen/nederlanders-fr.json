@@ -1,0 +1,100 @@
+{
+  "slug": "nederlanders-fr",
+  "naam": "Nederlanders.fr",
+  "kop": "Vertrouwd forum, nieuw huis",
+  "belofte": "Leden helpen elkaar met wonen, zorg, belasting en het dagelijks leven. Lezen kan iedereen, meepraten is gratis.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "nieuw": true,
+  "url": "https://www.nederlanders.fr",
+  "categorie": "Gemeenschap",
+  "bouwjaar": 2002,
+  "model": 2027,
+  "badges": [
+    "Sinds 2002",
+    "Gratis lid",
+    "Zonder wachtwoord"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Berichten",
+    "Rubrieken",
+    "Naslagwerk",
+    "Vastgoed",
+    "Verenigingen",
+    "Vervoershub"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Lezen en vragen",
+      "items": [
+        "Berichten van leden, geordend in rubrieken",
+        "Zoeken in berichten",
+        "Naslagwerk: de beste berichten bij elkaar",
+        "Je eigen vraag stellen als lid"
+      ]
+    },
+    {
+      "kop": "Regelen en ontmoeten",
+      "items": [
+        "Vastgoed in Frankrijk",
+        "Agenda van Nederlandse verenigingen",
+        "Vervoershub voor lift en transport",
+        "Nieuws uit Frankrijk"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Van wie",
+    "titel": "Van leden, voor leden",
+    "tekst": "De antwoorden komen van mensen die in Frankrijk wonen of er willen wonen.",
+    "items": [
+      "Berichten en reacties van leden",
+      "Naslagwerk, uitgewerkt door leden en moderatoren"
+    ]
+  },
+  "bewaren": {
+    "label": "Meedoen",
+    "titel": "Word gratis lid",
+    "teksten": [
+      "Stel vragen, reageer en volg onderwerpen.",
+      "Inloggen gaat met een link in je mail."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Nederlanders.fr"
+    ],
+    [
+      "Bouwjaar",
+      "2002, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "nederlanders.fr"
+    ]
+  ],
+  "regels": [
+    [
+      "Aanmelden",
+      "een moderator bekijkt je aanmelding en stuurt je bericht."
+    ],
+    [
+      "Privacy",
+      "je telefoonnummer dient alleen om je aanmelding te controleren."
+    ]
+  ],
+  "concept": true,
+  "soort": "site",
+  "noel": {
+    "voor": "Voor wie aanspraak en raad zoekt",
+    "regel": "Voor wie aanspraak en raad zoekt.",
+    "groet": "Fijne kerst en een mooi nieuwjaar! Dit cadeautje is voor jou, voor wie aanspraak en raad zoekt in Frankrijk."
+  }
+}

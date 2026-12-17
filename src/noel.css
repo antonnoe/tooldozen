@@ -1,0 +1,91 @@
+/* Kerstroute Pour Noël (17-12-2026). Tekst minimaal 17 px, aanraakdoelen minimaal 48 px. */
+body.noel{--b:#800000;--t:#231F1C;--g:#6E655D;--l:#ECE6E0;--r:#D9D1C9;--z:#F3E7E4;--goud:#d4af37;--gd:#3a1c00;margin:0;background:#fff;color:var(--t);font:400 17px/1.5 Mulish,system-ui,sans-serif}
+.noel *{box-sizing:border-box}
+.noel h1,.noel h2,.noel p,.noel ul{margin:0;padding:0}.noel ul{list-style:none}
+.noel h1{font:600 26px/1.2 Poppins,system-ui,sans-serif;color:var(--t);text-align:left}
+.noel h2{font:600 20px/1.25 Poppins,system-ui,sans-serif;color:var(--t)}
+.noel a{color:var(--b)}.noel img{display:block;max-width:100%;height:auto}.noel svg{display:block;flex:none}
+.noel :focus-visible{outline:3px solid #1a5fd0;outline-offset:2px}
+.noel .grijs{color:var(--g)}.noel .mid{text-align:center}
+.nkop{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 16px;border-bottom:1px solid var(--l);background:#fff}
+.nkop.mid-kop{justify-content:center}
+.noel .merk{font:600 21px/1 Poppins,system-ui,sans-serif;color:var(--b);text-decoration:none;display:inline-flex;align-items:center;min-height:48px}
+.noel .sluit,.noel .abo{display:inline-flex;align-items:center;gap:6px;min-height:48px;font:700 17px/1.2 Mulish,system-ui,sans-serif;color:var(--b);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.noel .abo{text-decoration:underline}
+.noel .knop{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 20px;border-radius:8px;font:700 18px/1.25 Mulish,system-ui,sans-serif;text-decoration:none;border:1px solid var(--r);background:#fff;color:var(--b);width:100%;cursor:pointer}
+.noel .knop.vol{background:var(--b);border-color:var(--b);color:#fff}
+.noel .knop.goud{background:var(--goud);border-color:var(--goud);color:var(--gd)}
+.noel .knop.groot{min-height:60px;font-size:20px}
+.noel-label{font:700 19px/1.2 Poppins,system-ui,sans-serif;color:var(--b)}
+.nieuw{display:inline-block;background:var(--goud);color:var(--gd);font-weight:700;line-height:1.2;padding:3px 10px 4px;border-radius:8px;font-size:17px}
+.nhoofd{max-width:1152px;margin:0 auto;padding:0 0 32px}
+.ntop{padding:20px 16px 16px}.ntop-img{display:none}.ntop h1{margin:4px 0 8px}
+.doosrij{display:grid;grid-template-columns:150px 1fr 20px;gap:12px;align-items:center;padding:14px 12px 14px 16px;border-top:1px solid var(--l);text-decoration:none;color:var(--t);min-height:48px}
+.doosrij img{width:100%}.doosrij .tekst{display:block}.doosrij b{display:block;font:600 18px/1.25 Poppins,system-ui,sans-serif;margin-top:6px}.doosrij .grijs{display:block;line-height:1.35}
+.doosrij .pijl{color:var(--g)}.doosrij .bekijk{display:none}
+.doosrij.klein{grid-template-columns:84px 1fr 20px;padding-top:10px;padding-bottom:10px}.doosrij.klein b{margin:0}
+.doosrij:hover b{text-decoration:underline}
+.ntools-kop{padding:22px 16px 14px;border-top:1px solid var(--l)}
+.nvoet{padding:16px;border-top:1px solid var(--l)}
+.nvoet p{display:inline}.nvoet .abo{margin-left:6px}
+.nsmal{max-width:430px;margin:0 auto;padding:20px 16px 40px}
+.nsmal.mid{text-align:center}
+.nl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.noel .doos-plek{margin:16px 0 20px}
+.noel .doos-knoppen button{min-height:48px;font-size:17px;padding:0 16px}
+.nstapel{display:flex;flex-direction:column;gap:10px}
+.lijn{border-top:1px solid var(--l);margin:20px 0}
+.noel-geef .nstapel{margin-top:20px}
+/* ontvangen */
+.noel-ontvang h1{text-align:center;font-size:30px}
+#papier{padding-top:28px}
+.papier-img{width:100%;max-width:346px;margin:40px auto 40px}
+#papier .grijs{margin-top:18px}
+#doos h1{margin-top:2px}
+#doos .regel{margin:2px 0 14px}
+#doos h2{text-align:left;margin-top:0}
+#doos .terug{text-align:left;margin:4px 0 14px}
+#doos .abo{margin-top:2px}
+#papier,#doos{animation:noelin .5s ease-out both}
+@keyframes noelin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#papier.weg{opacity:0;transform:scale(1.04);transition:opacity .35s,transform .35s}
+@media (prefers-reduced-motion:reduce){#papier,#doos{animation:none}#papier.weg{transition:none}}
+/* groet venster */
+dialog.ngroet{width:min(480px,100vw);max-width:100vw;max-height:100dvh;height:auto;margin:auto;padding:0;border:0;border-radius:8px;color:var(--t);font:400 17px/1.5 Mulish,system-ui,sans-serif;overflow:auto}
+dialog.ngroet::backdrop{background:rgba(35,31,28,.55)}
+.ngroet .dkop{display:flex;align-items:center;justify-content:space-between;min-height:68px;padding:0 16px;border-bottom:1px solid var(--l);position:sticky;top:0;background:#fff}
+.ngroet .din{padding:20px 16px 24px}
+.ngroet .pak{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;margin-bottom:18px}.ngroet .pak b{display:block;font:600 18px/1.25 Poppins,system-ui,sans-serif}
+.ngroet label{display:block;font-weight:700;margin:0 0 6px}
+.ngroet textarea,.ngroet input{width:100%;border:1px solid #8f857c;border-radius:8px;padding:12px 14px;min-height:52px;font:400 17px/1.5 Mulish,system-ui,sans-serif;color:var(--t);background:#fff}
+.ngroet textarea{resize:vertical;min-height:138px}
+.ngroet label+input{margin-bottom:0}.ngroet textarea+label{margin-top:16px}
+.ngroet .nstapel{margin-top:24px}.ngroet #melding{margin-top:16px}
+/* aankondiging (ook ingesloten) */
+.aank{margin:16px;padding:18px;background:var(--z);border-radius:8px}
+.aank .boven{display:grid;grid-template-columns:1fr 140px;gap:4px;align-items:center}
+.aank h2{font-size:23px;margin-top:4px}.aank img{width:140px}.aank .u{margin:12px 0 16px}
+body.noel-embed{background:transparent}
+@media (min-width:900px){
+ .noel h1{font-size:40px}
+ .noel .merk{font-size:26px}.nkop{min-height:72px;padding:0 64px}
+ .nhoofd{padding:32px 0 48px}
+ .ntop{display:grid;grid-template-columns:1fr 270px;gap:48px;align-items:center;background:var(--z);border-radius:8px;padding:24px 56px 24px 48px}
+ .ntop .noel-label{font-size:24px}.ntop h1{margin:6px 0 10px}.ntop .nu{font-size:19px;max-width:560px}.ntop-img{display:block;width:270px}
+ .ndrie{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:36px}
+ .ndrie .doosrij{display:flex;flex-direction:column;align-items:flex-start;border:0;padding:0;gap:0}
+ .ndrie .doosrij img{margin-bottom:16px}.ndrie .doosrij b{font-size:22px;margin-top:8px}.ndrie .doosrij .grijs{margin:4px 0 16px}
+ .ndrie .pijl{display:none}.ndrie .bekijk{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;border:1px solid var(--r);border-radius:8px;font-weight:700;font-size:18px;color:var(--b)}
+ .ndrie .doosrij:hover .bekijk{border-color:var(--b)}
+ .ntools-kop{margin-top:44px;padding:24px 0 0;font-size:22px}
+ .ntools{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:12px}
+ .ntools .doosrij{grid-template-columns:120px 1fr 20px;border-top:0;padding:8px 0}
+ .nvoet{margin-top:32px;padding:20px 0 0}
+ .nsmal{max-width:560px}
+}
+.noel .merk{text-transform:none;letter-spacing:0}
+.noel .ntop-img{display:none}
+.noel .ntools-kop{padding:22px 16px 14px;border-top:1px solid var(--l)}
+.noel [tabindex="-1"]:focus{outline:none}
+.doosrij.klein .grijs{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (min-width:900px){.noel .ntop-img{display:block}.noel .ntools-kop{margin-top:44px;padding:24px 0 0;font-size:22px}}

@@ -1,0 +1,96 @@
+{
+  "slug": "infofrankrijk",
+  "naam": "Infofrankrijk.com",
+  "kop": "Vertrouwde kennishub, nieuw huis",
+  "belofte": "Alles over wonen en leven in Frankrijk, per onderwerp bij elkaar, van huis kopen tot zorg en belasting.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "nieuw": true,
+  "url": "https://infofrankrijk.com",
+  "categorie": "Dagelijks leven",
+  "bouwjaar": 2001,
+  "model": 2027,
+  "badges": [
+    "Sinds 2001",
+    "Zeven onderwerpen",
+    "Rekenhulpen"
+  ],
+  "stappenTitel": "Onderdelen",
+  "stappen": [
+    "Onderwerpen",
+    "Toolbox",
+    "Dossiers",
+    "Kalender",
+    "Nieuws",
+    "Huizen van leden"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Zeven onderwerpen",
+      "items": [
+        "Huis kopen en verkopen, verbouwen en klussen",
+        "Wonen en dagelijks leven",
+        "Geld, belasting, zorg en ouder worden",
+        "Werken, emigreren, overheid en recht"
+      ]
+    },
+    {
+      "kop": "Handig erbij",
+      "items": [
+        "Toolbox met rekenhulpen en beslishulpen",
+        "Dossiers: lange gidsen per onderwerp",
+        "Kalender met data en termijnen",
+        "Huizen te koop van leden"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Hoe wij werken",
+    "tekst": "Ons manifest legt uit hoe we informatie actueel en betrouwbaar houden.",
+    "items": [
+      "De mens beslist",
+      "De kalender toont alleen data die tegen de bron zijn gecontroleerd"
+    ]
+  },
+  "bewaren": {
+    "label": "Doorsturen",
+    "titel": "Deel wat je vindt",
+    "teksten": [
+      "Stuur een artikel door met WhatsApp of e-mail.",
+      "Zet de kalender in je eigen agenda-app."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Infofrankrijk.com"
+    ],
+    [
+      "Bouwjaar",
+      "2001, model 2027"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com"
+    ]
+  ],
+  "regels": [
+    [
+      "Voor abonnees",
+      "een deel van de tools en dossiers hoort bij het abonnement, de rest is gratis."
+    ]
+  ],
+  "concept": true,
+  "soort": "site",
+  "noel": {
+    "voor": "Voor al je vragen over Frankrijk",
+    "regel": "Voor al je vragen over Frankrijk.",
+    "groet": "Fijne kerst en een mooi nieuwjaar! Dit cadeautje is voor jou, voor al je vragen over Frankrijk."
+  }
+}
