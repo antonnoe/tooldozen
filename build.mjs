@@ -199,7 +199,10 @@ const IC_PIJL = '<svg class="pijl" width="20" height="22" viewBox="0 0 20 22" fi
 const IC_KRUIS = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>';
 const noelDoosImg = (d) => existsSync(`noel-img/${d.slug}.png`) ? `<img src="/noel/img/${d.slug}.png" alt="" width="480" height="320" loading="lazy">` : "";
 const noelMerk = '<a class="merk" href="https://infofrankrijk.com/">Infofrankrijk</a>';
-const noelAanbod = `<p class="grijs">Gratis dankzij de abonnees.</p><a class="abo" href="${ABONNEMENT}">Word abonnee, € 49 per jaar</a>`;
+const NOEL_ABO = "https://infofrankrijk.com/registreren/";
+const NOEL_ABO_KNOP = "Word abonnee, € 49 per jaar";
+const noelAanbod = `<p class="grijs">Gratis dankzij de abonnees.</p><a class="knop" href="${NOEL_ABO}">${NOEL_ABO_KNOP}</a>`;
+const noelAbonneeVlak = `<aside class="abovlak" aria-label="Abonnement"><p>Als abonnee krijg je DossierFrankrijk, je eigen map voor het leven in Frankrijk, plus Briefhulp en het Financieel Kompas.</p><a class="knop abo-knop" href="${NOEL_ABO}">${NOEL_ABO_KNOP}</a></aside>`;
 const NOEL_KANTEN_UIT = ["onder", "schuin"]; /* Typeplaatje en Schuin alleen op de kerstpagina's verborgen */
 
 mkdirSync("dist/noel/img", { recursive: true });
@@ -251,8 +254,8 @@ for (const d of [...noelNieuw, ...noelGratis]) {
 <p class="groettekst" id="groettekst" hidden></p>
 <div class="doos-plek">${doosHtml(d, "pagina", true)}${knoppenHtml(d, NOEL_KANTEN_UIT)}</div><p class="regel">${esc(t.voor)}.</p>
 <a class="knop vol" href="${esc(d.url)}">Ga naar ${esc(d.naam)}</a>
-<div class="lijn"></div><h2>Geef een cadeau terug</h2><p class="terug">Of maak iemand anders blij.</p><a class="knop goud" href="/noel/">${CADEAU_ICOON(24)}Kies een cadeau</a>
-<div class="lijn"></div>${noelAanbod}</section></main>
+${noelAbonneeVlak}
+<div class="lijn"></div><h2>Geef een cadeau terug</h2><p class="terug">Of maak iemand anders blij.</p><a class="knop goud" href="/noel/">${CADEAU_ICOON(24)}Kies een cadeau</a></section></main>
 <script src="/doos.js" defer></script><script src="/noel.js" defer></script></body></html>`);
 }
 

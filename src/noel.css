@@ -98,3 +98,9 @@ body.noel-embed{background:transparent}
 @media (min-width:900px){.nalle{padding:24px 0 0;max-width:360px}}
 .noel .doos .df-knop,.noel .doos .knop-abonnee{pointer-events:none}
 .noel .draai-hint{font-size:17px}
+
+/* abonneevlak op het uitgepakte scherm: rustig, één zin, één duidelijke knop (omlijnd) */
+.noel .abovlak{margin-top:20px;padding:16px;background:var(--z);border-radius:8px;text-align:left}
+.noel .abovlak p{margin:0 0 14px}
+.noel .knop.abo-knop{border:2px solid var(--b);background:#fff;color:var(--b)}
+.noel .nvoet .knop{margin-top:12px;max-width:360px}

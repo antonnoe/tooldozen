@@ -1,7 +1,7 @@
 {
   "slug": "infofrankrijk",
   "naam": "Infofrankrijk.com",
-  "kop": "Vertrouwde kennishub, nieuw huis",
+  "kop": "Vertrouwde kennishub",
   "belofte": "Alles over wonen en leven in Frankrijk, per onderwerp bij elkaar, van huis kopen tot zorg en belasting.",
   "aanspreek": "je",
   "status": "gratis",
@@ -12,7 +12,7 @@
   "model": 2027,
   "badges": [
     "Sinds 2001",
-    "Zeven onderwerpen",
+    "Per onderwerp",
     "Rekenhulpen"
   ],
   "stappenTitel": "Onderdelen",
@@ -22,12 +22,12 @@
     "Dossiers",
     "Kalender",
     "Nieuws",
-    "Huizen van leden"
+    "Huizen te koop"
   ],
   "stappenVanaf": 1,
   "inhoud": [
     {
-      "kop": "Zeven onderwerpen",
+      "kop": "Onderwerpen",
       "items": [
         "Huis kopen en verkopen, verbouwen en klussen",
         "Wonen en dagelijks leven",
@@ -41,7 +41,7 @@
         "Toolbox met rekenhulpen en beslishulpen",
         "Dossiers: lange gidsen per onderwerp",
         "Kalender met data en termijnen",
-        "Huizen te koop van leden"
+        "Huizen te koop"
       ]
     }
   ],

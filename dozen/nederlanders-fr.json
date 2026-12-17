@@ -1,7 +1,7 @@
 {
   "slug": "nederlanders-fr",
   "naam": "Nederlanders.fr",
-  "kop": "Vertrouwd forum, nieuw huis",
+  "kop": "Vertrouwd forum",
   "belofte": "Leden helpen elkaar met wonen, zorg, belasting en het dagelijks leven. Lezen kan iedereen, meepraten is gratis.",
   "aanspreek": "je",
   "status": "gratis",
@@ -13,13 +13,13 @@
   "badges": [
     "Sinds 2002",
     "Gratis lid",
-    "Zonder wachtwoord"
+    "Lezen zonder account"
   ],
   "stappenTitel": "Onderdelen",
   "stappen": [
     "Berichten",
-    "Rubrieken",
-    "Naslagwerk",
+    "Onderwerpen",
+    "Nieuwsbrief",
     "Vastgoed",
     "Verenigingen",
     "Vervoershub"
@@ -29,9 +29,8 @@
     {
       "kop": "Lezen en vragen",
       "items": [
-        "Berichten van leden, geordend in rubrieken",
+        "Berichten van leden, per onderwerp",
         "Zoeken in berichten",
-        "Naslagwerk: de beste berichten bij elkaar",
         "Je eigen vraag stellen als lid"
       ]
     },
@@ -51,15 +50,15 @@
     "tekst": "De antwoorden komen van mensen die in Frankrijk wonen of er willen wonen.",
     "items": [
       "Berichten en reacties van leden",
-      "Naslagwerk, uitgewerkt door leden en moderatoren"
+      "Huisregels: respect, bienveillance en entraide"
     ]
   },
   "bewaren": {
     "label": "Meedoen",
     "titel": "Word gratis lid",
     "teksten": [
-      "Stel vragen, reageer en volg onderwerpen.",
-      "Inloggen gaat met een link in je mail."
+      "Stel vragen en reageer op berichten van andere leden.",
+      "Lezen kan zonder account."
     ]
   },
   "typeplaatje": [
@@ -83,11 +82,7 @@
   "regels": [
     [
       "Aanmelden",
-      "een moderator bekijkt je aanmelding en stuurt je bericht."
-    ],
-    [
-      "Privacy",
-      "je telefoonnummer dient alleen om je aanmelding te controleren."
+      "je vraagt het lidmaatschap aan, dat is gratis."
     ]
   ],
   "soort": "site"
