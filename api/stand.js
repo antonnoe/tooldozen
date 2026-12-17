@@ -11,6 +11,10 @@ async function metTijd(url, ms = 6000) {
 }
 
 export default async function handler(req, res) {
+  // Openbare gegevens, alleen lezen, geen cookies: elke herkomst mag ze ophalen (de doos staat ook via een iframe op eigen domein, zoals infofrankrijk-next).
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET");
+  if (req.method === "OPTIONS") { res.status(204).end(); return; }
   const { repo = "", peil = "" } = req.query || {};
   if (!REPO.test(repo) || (peil && (!PAD.test(peil) || peil.includes("..")))) {
     res.status(400).json({ fout: "ongeldige vraag" });

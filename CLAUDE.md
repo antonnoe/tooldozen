@@ -23,7 +23,7 @@ De tooldozen van Infofrankrijk: elke gratis tool krijgt een draaibare doos met z
 - build.mjs: bouwt dist/ (node build.mjs). Controleert de verplichte velden.
 - scripts/check.py: controleert na een build of er tekst buiten een kant valt (wacht op lettertypen en logo's, en meet ook afgekapte inhoud). Verplicht na elke wijziging aan een doos; zakt de controle, dan tekst inkorten (niet kleiner zetten). De badges op de voorkant staan op één rij: wat niet past, valt weg (besluit 08-12-2026, de onderkant viel bij veel dozen over de rand).
 - scripts/og.py: maakt de deelplaatjes og/<slug>.png (1200x630) na een build. Plaatjes worden meegecommit.
-- api/stand.js: actuele datum van de laatste wijziging en de Peil-stand, rechtstreeks uit de repo van de tool (veld repo, en peil voor het bestand met PEIL_STAND). doos.js ververst die datums in de pagina; de build vult ze alvast in. Geen sleutel nodig.
+- api/stand.js: actuele datum van de laatste wijziging en de Peil-stand, rechtstreeks uit de repo van de tool (veld repo, en peil voor het bestand met PEIL_STAND). doos.js ververst die datums in de pagina; de build vult ze alvast in. Geen sleutel nodig. CORS open voor GET (`Access-Control-Allow-Origin: *`, OPTIONS geeft 204): openbare gegevens, geen cookies; nodig omdat de doos ook via een iframe op eigen domein draait (infofrankrijk-next, 17-12-2026).
 - vercel.json: build en frame-ancestors voor /embed/.
 
 ## Wat er gebouwd wordt
