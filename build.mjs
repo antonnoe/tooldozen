@@ -51,6 +51,8 @@ for (const d of dozen) {
   if (!/^[a-z0-9-]+$/.test(d.slug)) throw new Error(`${d.slug}: slug alleen kleine letters, cijfers en streepjes`);
 }
 
+for (const d of dozen) if (d.qr && !existsSync(`qr/${d.qr.bestand}`)) throw new Error(`${d.slug}: qr/${d.qr.bestand} ontbreekt`);
+
 for (const d of dozen) d.stand = await stand(d);
 
 
@@ -65,6 +67,17 @@ function cadeauBlok(d, voor = "", zwevend = false) {
 
 function cadeau(d) {
   return `Dit cadeau wordt ${d.aanspreek === "u" ? "u" : "je"} aangeboden door de abonnees van Infofrankrijk.com`;
+}
+
+/* Optioneel veld "installatie": de achterkant toont dan drie installatiestappen per toestel (eigen tekeningen, geen merklogo's). */
+const TOESTEL = {
+  iphone: '<svg viewBox="0 0 24 40" width="20" height="33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="20" height="36" rx="5"/><path d="M9 6.5h6M9 34h6"/></svg>',
+  android: '<svg viewBox="0 0 24 40" width="20" height="33" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="36" rx="3"/><circle cx="12" cy="6.5" r="1"/><path d="M6 33.5h.1M11 32v3M17 32l-2 1.5 2 1.5"/></svg>'
+};
+const DEEL_ICOON = '<svg class="deel-icoon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="de deelknop"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1"/></svg>';
+function installatieHtml(i) {
+  const nr = (n) => `<span class="inst-nr">${n}</span>`;
+  return `<h2>${esc(i.titel)}</h2><div class="inst-vraag">${nr(1)}<p>${esc(i.vraag)}</p>${i.toestellen.map((t) => TOESTEL[t.soort]).join("")}</div><div class="inst-rij">${nr(2)}${i.toestellen.map((t) => `<div class="inst-toestel"><h3>${TOESTEL[t.soort]}${esc(t.naam)}</h3>${t.noot ? `<p>${esc(t.noot)}</p>` : ""}<ul>${t.stappen.map((s) => `<li>${esc(s).replace("{deel}", DEEL_ICOON)}</li>`).join("")}</ul></div>`).join("")}</div><div class="inst-klaar">${nr(3)}<p>${esc(i.klaar)}</p></div>`;
 }
 
 function doosHtml(d, modus) {
@@ -89,9 +102,9 @@ ${premium ? `<div class="zegel ster"><svg viewBox="0 0 24 24" width="30" height=
 <ol class="stappen">${stappen}</ol>${d.stappenNoot ? `<p class="strook-noot">${esc(d.stappenNoot)}</p>` : ""}
 </div>
 </section>
-<section class="kant kant-achter" aria-label="Achterkant"><h2>Wat zit er in de doos</h2><div class="inhoud">${inhoud}</div></section>
+<section class="kant kant-achter" aria-label="Achterkant">${d.installatie ? installatieHtml(d.installatie) : `<h2>Wat zit er in de doos</h2><div class="inhoud">${inhoud}</div>`}</section>
 <section class="kant kant-links" aria-label="${esc(bron.label)}"><h2>${esc(bron.titel)}</h2>${bron.tekst ? `<p>${esc(bron.tekst)}</p>` : ""}${bron.items ? lijst(bron.items) : ""}${d.peil ? `<p class="stand">Stand Peil: ${plek("peil", d.stand.peil)}</p>` : ""}</section>
-<section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}${premium ? "" : `<div class="df"><p>${d.aanspreek === "u" ? "Als abonnee bewaart u uw uitkomst ook in" : "Als abonnee bewaar je je uitkomst ook in"} <strong>Mijn Dossier Frankrijk</strong>, op DossierFrankrijk.nl.</p>${link("Word abonnee", "df-knop")}</div>`}</section>
+<section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.qr ? `<img class="qr" src="/qr/${esc(d.qr.bestand)}" alt="${esc(d.qr.alt)}" width="124" height="124">` : ""}${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}${premium ? "" : `<div class="df"><p>${d.aanspreek === "u" ? "Als abonnee bewaart u uw uitkomst ook in" : "Als abonnee bewaar je je uitkomst ook in"} <strong>Mijn Dossier Frankrijk</strong>, op DossierFrankrijk.nl.</p>${link("Word abonnee", "df-knop")}</div>`}</section>
 <section class="kant kant-boven" aria-label="Bovenkant">${logoVan(d) ? `<div class="logo-boven"><img src="${logoVan(d)}" alt=""></div>` : ""}<p class="boven-naam">${esc(d.naam)}</p><div class="boven-lijn"></div><p>${premium ? "Van Infofrankrijk, voor abonnees" : "Een tool van Infofrankrijk"}</p><p>${esc(premium ? `Inbegrepen bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + d.prijs : ""}` : cadeau(d))}</p>${link("Word abonnee", "knop-abonnee")}</section>
 <section class="kant kant-onder" aria-label="Typeplaatje"><p class="merk">Typeplaatje</p><div class="typeplaatje">${d.typeplaatje.map(([k, v]) => `<div><strong>${esc(k)}</strong> ${esc(v)}</div>`).join("")}${d.repo ? `<div><strong>Laatste wijziging</strong> ${plek("wijziging", d.stand.wijziging)}</div>` : ""}${d.peil ? `<div><strong>Stand Peil</strong> ${plek("peil", d.stand.peil)}</div>` : ""}</div>
 <div class="regels">${d.regels.map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join("")}${premium ? `<p><strong>Inbegrepen:</strong> bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + esc(d.prijs) : ""}. ${link("Word abonnee")}</p>` : `<p><strong>Gratis:</strong> ${esc(cadeau(d))}. ${link("Word abonnee")}</p>`}</div></section>
@@ -99,7 +112,7 @@ ${premium ? `<div class="zegel ster"><svg viewBox="0 0 24 24" width="30" height=
 }
 
 function knoppenHtml(d) {
-  const k = [["voor", "Voorkant"], ["achter", "Wat zit erin"], ["links", d.bron.label], ["rechts", d.bewaren.label], ["boven", "Bovenkant"], ["onder", "Typeplaatje"], ["schuin", "Schuin"]];
+  const k = [["voor", "Voorkant"], ["achter", d.installatie ? "Installeren" : "Wat zit erin"], ["links", d.bron.label], ["rechts", d.bewaren.label], ["boven", "Bovenkant"], ["onder", "Typeplaatje"], ["schuin", "Schuin"]];
   return `<div class="doos-knoppen" role="group" aria-label="Kies een kant van de doos">${k.map(([id, l]) => `<button type="button" data-kant="${id}" aria-pressed="false">${esc(l)}</button>`).join("")}</div>`;
 }
 
@@ -126,6 +139,7 @@ rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist", { recursive: true });
 for (const f of ["doos.css", "doos.js", "site.css"]) copyFileSync(`src/${f}`, `dist/${f}`);
 if (existsSync("logos")) { mkdirSync("dist/logos", { recursive: true }); for (const f of readdirSync("logos")) copyFileSync(`logos/${f}`, `dist/logos/${f}`); }
+if (existsSync("qr")) { mkdirSync("dist/qr", { recursive: true }); for (const f of readdirSync("qr")) copyFileSync(`qr/${f}`, `dist/qr/${f}`); }
 if (existsSync("fonts")) { mkdirSync("dist/fonts", { recursive: true }); for (const f of readdirSync("fonts")) copyFileSync(`fonts/${f}`, `dist/fonts/${f}`); }
 if (existsSync("og")) { mkdirSync("dist/og", { recursive: true }); for (const f of readdirSync("og")) copyFileSync(`og/${f}`, `dist/og/${f}`); }
 
@@ -145,7 +159,7 @@ for (const d of dozen) {
   writeFileSync(`dist/cadeau/${d.slug}/index.html`, `${cadeauKop}
 <body class="cadeau-pagina${d.status === "premium" ? " premium-pagina" : ""}" data-slug="${esc(d.slug)}"><header class="balk"><a href="https://infofrankrijk.com/">Infofrankrijk</a></header>
 <main class="pagina"><p class="cadeau-ontvangen">${CADEAU_ICOON(22)}<span>Je hebt een cadeau gekregen</span></p><h1>${esc(d.naam)}</h1><p class="sub">${esc(d.kop)}</p>
-<div class="doos-plek">${doosHtml(d, "pagina").replace(/src="\/logos\//g, `src="${BASIS}/logos/`)}${knoppenHtml(d)}</div>
+<div class="doos-plek">${doosHtml(d, "pagina").replace(/src="\/(logos|qr)\//g, `src="${BASIS}/$1/`)}${knoppenHtml(d)}</div>
 <div class="open"><a class="knop-open" href="${esc(d.url)}">Open ${esc(d.naam)}</a></div>
 <form class="cadeau-keus" novalidate><h2>Blijf op de hoogte, als je dat wilt</h2>
 <label class="cv-veld">Je e-mailadres<input type="email" name="email" autocomplete="email" required></label>

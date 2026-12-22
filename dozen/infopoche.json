@@ -1,0 +1,66 @@
+{
+  "slug": "infopoche",
+  "naam": "InfoPoche",
+  "concept": true,
+  "kop": "Kennis en ervaring dans la poche",
+  "belofte": "Je gemeente, de kalender, artikelen en het forum in één app op je telefoon.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "url": "https://infopoche.fr",
+  "categorie": "Dagelijks leven",
+  "bouwjaar": 2026,
+  "model": 2026,
+  "badges": ["Geen account", "iPhone", "Android"],
+  "stappenTitel": "Wat erin zit",
+  "stappen": ["Geld", "Overheid", "Gezondheid", "Wonen", "Ondernemen", "Taal", "Verenigingen", "Nieuws en forum"],
+  "inhoud": [],
+  "installatie": {
+    "titel": "Installeren in 3 stappen",
+    "vraag": "Heb je een iPhone of een Android?",
+    "toestellen": [
+      {
+        "soort": "iphone",
+        "naam": "iPhone, in Safari",
+        "stappen": ["Tik op {deel} onderaan in Safari", "Kies 'Zet op beginscherm'", "Tik op 'Voeg toe'"]
+      },
+      {
+        "soort": "android",
+        "naam": "Android, in Chrome",
+        "noot": "Zie je de knop 'Installeer'? Tik daarop. Anders:",
+        "stappen": ["Open het menu (de drie puntjes)", "Kies 'App installeren' of 'Toevoegen aan startscherm'", "Bevestig"]
+      }
+    ],
+    "klaar": "Klaar: InfoPoche staat op je beginscherm"
+  },
+  "qr": {
+    "bestand": "infopoche.svg",
+    "alt": "QR-code naar https://infopoche.fr?cadeau=1"
+  },
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Ons netwerk en Franse bronnen",
+    "items": [
+      "Artikelen van Infofrankrijk.com",
+      "Berichten van Nederlanders.fr",
+      "Kalender Frankrijk",
+      "In Mijn gemeente: Franse overheidsgegevens, zoals Géorisques en DGFiP"
+    ]
+  },
+  "bewaren": {
+    "label": "Op je telefoon",
+    "titel": "Scan de code",
+    "teksten": []
+  },
+  "typeplaatje": [
+    ["Product", "InfoPoche"],
+    ["Soort", "web-app, zonder app store"],
+    ["Bouwjaar", "2026"],
+    ["Uitgever", "Communities Abroad"],
+    ["Adres", "infopoche.fr"]
+  ],
+  "regels": [
+    ["Op je toestel", "je postcode en favorieten bewaart de app op je eigen telefoon."],
+    ["Indicatief", "controleer wat je vindt bij de officiële bron."]
+  ],
+  "repo": "antonnoe/if-mobiel"
+}

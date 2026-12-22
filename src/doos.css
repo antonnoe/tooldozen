@@ -94,3 +94,20 @@
 .logo-boven{width:48px;height:48px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center}
 .logo-boven img{width:34px;height:34px;object-fit:contain}
 .naam-tekst .naam{hyphens:auto;-webkit-hyphens:auto}
+/* Installatiestappen op de achterkant (veld installatie) en QR-code (veld qr). */
+.kant-achter:has(.inst-rij){padding:12px 22px;gap:8px}
+.inst-vraag,.inst-rij,.inst-klaar{display:flex;align-items:center;gap:10px;color:var(--bordeaux)}
+.inst-nr{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;background:var(--bordeaux);color:#fff;font:700 14px Poppins,system-ui,sans-serif}
+.inst-vraag p,.inst-klaar p{font:700 14px Poppins,system-ui,sans-serif}
+.inst-vraag svg{flex:none}
+.inst-rij{align-items:stretch;flex:1 1 auto}
+.inst-rij>.inst-nr{align-self:center}
+.inst-toestel{flex:1 1 0;min-width:0;padding:7px 9px;border:1px solid #d9c9c2;border-radius:8px}
+.inst-toestel h3{display:flex;align-items:center;gap:8px;margin-bottom:3px !important;font:700 13px Poppins,system-ui,sans-serif}
+.inst-toestel h3 svg{width:14px;height:23px}
+.inst-toestel p{font-size:12.5px !important}
+.inst-toestel ul{padding-left:16px;font:600 12.5px/1.4 Mulish,system-ui,sans-serif;color:var(--tekst)}
+.deel-icoon{vertical-align:-3px;color:var(--bordeaux)}
+.inst-klaar{padding:5px 10px 5px 0;background:var(--tint);border-radius:13px}
+.premium .inst-toestel ul,.premium .inst-vraag,.premium .inst-rij,.premium .inst-klaar{color:#e8e3d6}
+.qr{display:block;align-self:center;width:124px;height:124px;flex:none;-webkit-user-drag:none}
