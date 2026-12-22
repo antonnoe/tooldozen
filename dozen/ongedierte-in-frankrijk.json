@@ -1,0 +1,90 @@
+{
+  "slug": "ongedierte-in-frankrijk",
+  "naam": "Ongedierte in Frankrijk",
+  "kop": "Het huis is van jou, maar wie wonen er nog meer?",
+  "belofte": "Klik op wat je ziet of hoort en lees wat je doet: van termieten en mérule tot duizendknoop en frelons, met wet en verzekering.",
+  "aanspreek": "je",
+  "status": "gratis",
+  "url": "https://www.infofrankrijk.com/ongedierte-in-frankrijk/",
+  "categorie": "Wonen",
+  "bouwjaar": 2026,
+  "model": 2026,
+  "badges": [
+    "8 hoofdstukken",
+    "Keuze per signaal",
+    "Checklist",
+    "Bronnen erbij"
+  ],
+  "stappenTitel": "Hoofdstukken",
+  "stappen": [
+    "De wet",
+    "Houtaantasters",
+    "Dieren in huis",
+    "Zomersteken",
+    "Planten en bomen",
+    "Verzekering",
+    "Vóór de aankoop",
+    "Na de aankoop"
+  ],
+  "stappenVanaf": 1,
+  "inhoud": [
+    {
+      "kop": "Wat zie of hoor je?",
+      "items": [
+        "Gaatjes in hout, schimmel of moddergangen",
+        "Geluid op zolder, vleermuizen of een nest",
+        "Steken in de nacht of een onbekende plant"
+      ]
+    },
+    {
+      "kop": "Wat je leest",
+      "items": [
+        "Wat je deze week doet",
+        "Wat je verzekering wel en niet dekt",
+        "Verhaal op de verkoper bij verzwegen gebreken"
+      ]
+    }
+  ],
+  "bron": {
+    "label": "Bronnen",
+    "titel": "Wet en officiële instanties",
+    "tekst": "Juridische verwijzingen zijn nagelopen op Légifrance en rechtspraak van de Cour de cassation.",
+    "items": [
+      "Code civil, vices cachés",
+      "Code de la construction en de l'environnement",
+      "Code des assurances",
+      "Officiële informatieplatforms"
+    ]
+  },
+  "bewaren": {
+    "label": "Bewaren",
+    "titel": "Bij de hand houden",
+    "teksten": [
+      "Achteraan staat een checklist op één pagina, voor bezichtiging, koop en daarna."
+    ]
+  },
+  "typeplaatje": [
+    [
+      "Product",
+      "Gids Ongedierte in Frankrijk"
+    ],
+    [
+      "Bouwjaar",
+      "2026, peildatum april"
+    ],
+    [
+      "Uitgever",
+      "Communities Abroad"
+    ],
+    [
+      "Adres",
+      "infofrankrijk.com/ongedierte-in-frankrijk"
+    ]
+  ],
+  "regels": [
+    [
+      "Indicatief",
+      "laat schade ter plekke beoordelen door een vakman."
+    ]
+  ]
+}
