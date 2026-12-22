@@ -1,7 +1,8 @@
 {
   "slug": "infopoche",
   "naam": "InfoPoche",
-  "concept": true,
+  "vooraan": true,
+  "geenDossierBlok": true,
   "kop": "Kennis en ervaring dans la poche",
   "belofte": "Je gemeente, de kalender, artikelen en het forum in één app op je telefoon.",
   "aanspreek": "je",

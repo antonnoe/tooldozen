@@ -27,7 +27,7 @@ const plek = (soort, iso) => `<span data-stand="${soort}">${iso ? datumNL(iso) :
 
 const dozen = readdirSync("dozen").filter((f) => f.endsWith(".json")).sort()
   .map((f) => JSON.parse(readFileSync(`dozen/${f}`, "utf8")))
-  .sort((x, y) => (y.status === "premium") - (x.status === "premium"));
+  .sort((x, y) => !!y.vooraan - !!x.vooraan || (y.status === "premium") - (x.status === "premium"));
 
 // Afdelingen van de cadeaukast (besluit Anton 08-12-2026, als in een boekwinkel). Elke categorie hoort bij precies één afdeling.
 const AFDELINGEN = JSON.parse(readFileSync("afdelingen.json", "utf8"));
@@ -104,7 +104,7 @@ ${premium ? `<div class="zegel ster"><svg viewBox="0 0 24 24" width="30" height=
 </section>
 <section class="kant kant-achter" aria-label="Achterkant">${d.installatie ? installatieHtml(d.installatie) : `<h2>Wat zit er in de doos</h2><div class="inhoud">${inhoud}</div>`}</section>
 <section class="kant kant-links" aria-label="${esc(bron.label)}"><h2>${esc(bron.titel)}</h2>${bron.tekst ? `<p>${esc(bron.tekst)}</p>` : ""}${bron.items ? lijst(bron.items) : ""}${d.peil ? `<p class="stand">Stand Peil: ${plek("peil", d.stand.peil)}</p>` : ""}</section>
-<section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.qr ? `<img class="qr" src="/qr/${esc(d.qr.bestand)}" alt="${esc(d.qr.alt)}" width="124" height="124">` : ""}${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}${premium ? "" : `<div class="df"><p>${d.aanspreek === "u" ? "Als abonnee bewaart u uw uitkomst ook in" : "Als abonnee bewaar je je uitkomst ook in"} <strong>Mijn Dossier Frankrijk</strong>, op DossierFrankrijk.nl.</p>${link("Word abonnee", "df-knop")}</div>`}</section>
+<section class="kant kant-rechts" aria-label="${esc(d.bewaren.label)}"><h2>${esc(d.bewaren.titel)}</h2>${d.qr ? `<img class="qr" src="/qr/${esc(d.qr.bestand)}" alt="${esc(d.qr.alt)}" width="124" height="124">` : ""}${d.bewaren.teksten.map((t) => `<p>${esc(t)}</p>`).join("")}${premium || d.geenDossierBlok ? "" : `<div class="df"><p>${d.aanspreek === "u" ? "Als abonnee bewaart u uw uitkomst ook in" : "Als abonnee bewaar je je uitkomst ook in"} <strong>Mijn Dossier Frankrijk</strong>, op DossierFrankrijk.nl.</p>${link("Word abonnee", "df-knop")}</div>`}</section>
 <section class="kant kant-boven" aria-label="Bovenkant">${logoVan(d) ? `<div class="logo-boven"><img src="${logoVan(d)}" alt=""></div>` : ""}<p class="boven-naam">${esc(d.naam)}</p><div class="boven-lijn"></div><p>${premium ? "Van Infofrankrijk, voor abonnees" : "Een tool van Infofrankrijk"}</p><p>${esc(premium ? `Inbegrepen bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + d.prijs : ""}` : cadeau(d))}</p>${link("Word abonnee", "knop-abonnee")}</section>
 <section class="kant kant-onder" aria-label="Typeplaatje"><p class="merk">Typeplaatje</p><div class="typeplaatje">${d.typeplaatje.map(([k, v]) => `<div><strong>${esc(k)}</strong> ${esc(v)}</div>`).join("")}${d.repo ? `<div><strong>Laatste wijziging</strong> ${plek("wijziging", d.stand.wijziging)}</div>` : ""}${d.peil ? `<div><strong>Stand Peil</strong> ${plek("peil", d.stand.peil)}</div>` : ""}</div>
 <div class="regels">${d.regels.map(([k, v]) => `<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join("")}${premium ? `<p><strong>Inbegrepen:</strong> bij je abonnement op Infofrankrijk.com${d.prijs ? ", " + esc(d.prijs) : ""}. ${link("Word abonnee")}</p>` : `<p><strong>Gratis:</strong> ${esc(cadeau(d))}. ${link("Word abonnee")}</p>`}</div></section>
